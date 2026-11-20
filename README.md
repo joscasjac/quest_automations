@@ -57,7 +57,7 @@ Access currently requires **System Manager**. Runs execute as the user who publi
 
 ## Install
 
-Requirements: **Frappe v16, ERPNext v16, Python 3.14+**, and an environment that supports the `quickjs-ng` dependency and subprocesses. The native app has been installed and smoke-tested on a Frappe Cloud private bench. Other Frappe versions are not currently supported.
+Requirements: **Frappe v16, ERPNext v16, FAC Model Bridge, Python 3.14+**, and an environment that supports the `quickjs-ng` dependency and subprocesses. The native app has been installed and smoke-tested on a Frappe Cloud private bench. Other Frappe versions are not currently supported.
 
 ### Frappe Cloud private bench
 
@@ -174,7 +174,7 @@ Deleting a saved trigger invalidates its endpoint, clears its captured sample an
 ## Current boundaries
 
 - OAuth2 is not included in this iteration.
-- AI authoring happens through external API clients; there is no built-in model connection or AI writing service.
+- AI authoring of workflows happens through external API clients. AI capabilities and meeting follow-ups call models through FAC Model Bridge Model Connections (capability Model → Quest Automations Model → the AI Command Center default at `/ai`); see [AI capabilities](docs/ai-capabilities.md).
 - Preview runs do not send external API requests or emails. Verify live integrations with a controlled published workflow.
 - JavaScript has a 2-second CPU limit, 32 MB memory limit, and at most five HTTPS calls per action. Imports and filesystem access are unavailable.
 - Use server environment references such as `secret:MY_API_TOKEN` for credentials. Literal values in workflow definitions are stored as workflow data and visible to System Managers.

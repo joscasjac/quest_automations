@@ -15,7 +15,7 @@ frappe.ui.form.on('Quest Meeting Followup', {
       'No follow-up':['No email recommended','Read the recommendation below. You can close this follow-up without contacting them.'],
       'Dismissed':['Closed without sending','This follow-up was dismissed.'],
       'Draft failed':['Draft needs attention','Check the notice below, then try preparing the draft again.'],
-      'Waiting for ChatGPT':['Preparing the draft','Refresh this record shortly to see the recommendation.']
+      'Waiting for ChatGPT':['Preparing the draft','Refresh this record shortly to see the recommendation. If the notice asks for a model, choose one in the AI Command Center (/ai) and prepare the draft again.']
     }[d.status] || [d.status,''];
     const hidden = ['status','event','booking_uid','cancellation_reason','recipient','recommendation','rationale','subject','body','evidence','model','task','last_error','notification_queued','sent_communication','approved_by','approved_at','playbook_snapshot'];
     hidden.filter(key => frm.fields_dict[key]).forEach(key => frm.set_df_property(key,'hidden',1));

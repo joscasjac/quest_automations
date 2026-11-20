@@ -3,8 +3,9 @@ import hashlib
 import html
 import json
 import frappe
-from .chatgpt_connection import OWNER, require_owner, credentials
-from .core import chatgpt
+from .chatgpt_connection import OWNER, require_owner
+from . import model_bridge
+from .core.ai_output import ConnectionError as ModelError, SetupNeeded
 
 DOCTYPE = 'Quest Meeting Followup'
 SENDER = 'joseph@questmediahub.com'
@@ -79,7 +80,7 @@ def generate_draft(name):
         if doc.status not in ('Waiting for ChatGPT', 'Draft failed'):
             return
         try:
-            bundle, model = credentials()
+            conn = model_bridge.resolve()
             event = meeting_current(doc)
             address, person = recipient_for(event)
             if address != doc.recipient:
@@ -88,13 +89,13 @@ def generate_draft(name):
             from .followup_playbook import current
             policy = current()
             context.update(booking_page=policy['booking_url'], signature=policy['signature'])
-            draft = chatgpt.generate(bundle, model, context, guidance=policy['instructions'])
+            draft = model_bridge.generate_followup(conn, context, guidance=policy['instructions'])
             doc.reload()
             meeting_current(doc)
             if doc.status not in ('Waiting for ChatGPT', 'Draft failed'):
                 return
             doc.playbook_snapshot = json.dumps(policy, ensure_ascii=False)
-            doc.model = model
+            doc.model = model_bridge.label(conn)
             doc.recommendation = draft['recommendation']
             doc.rationale = draft['rationale']
             doc.subject = draft['subject']
@@ -117,8 +118,9 @@ def generate_draft(name):
             frappe.db.rollback()
             doc = frappe.get_doc(DOCTYPE, name)
             if doc.status in ('Waiting for ChatGPT', 'Draft failed'):
-                doc.status = 'Waiting for ChatGPT' if isinstance(error, chatgpt.ConnectionError) and 'Connect ChatGPT' in str(error) else 'Draft failed'
-                doc.last_error = str(error)[:300] if isinstance(error, chatgpt.ConnectionError) else 'Draft could not be prepared. Review CRM permissions, meeting state and email settings; nothing was sent.'
+                # 'Waiting for ChatGPT' is the stored status value for "waiting for a model to be chosen".
+                doc.status = 'Waiting for ChatGPT' if isinstance(error, SetupNeeded) else 'Draft failed'
+                doc.last_error = str(error)[:300] if isinstance(error, ModelError) else 'Draft could not be prepared. Review CRM permissions, meeting state and email settings; nothing was sent.'
                 save_internal(doc)
             # No raw provider errors or CRM context in logs or error snapshots.
 

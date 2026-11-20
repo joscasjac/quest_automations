@@ -5,12 +5,12 @@ import types
 import unittest
 from contextlib import nullcontext
 from unittest.mock import Mock, patch
-from quest_automations.core import ai_contract as contract, chatgpt
+from quest_automations.core import ai_contract as contract, ai_output
 from quest_automations.core.definition import DefinitionError, validate
 from quest_automations.core.graph import preview_graph, execute_native
 from quest_automations import ai_capabilities as service
 from quest_automations.ai_setup import STARTERS
-from test_chatgpt_followups import frappe
+from test_chatgpt_followups import frappe, FakeBridge, connection
 
 class SchemaTests(unittest.TestCase):
     def setUp(self):
@@ -34,21 +34,19 @@ class SchemaTests(unittest.TestCase):
         for _ in range(7):node=contract.object_schema({'next':node})
         with self.assertRaises(DefinitionError):contract.schema(node)
 
-class GenericStreamTests(unittest.TestCase):
+class GenericOutputTests(unittest.TestCase):
     def test_generic_output_is_not_forced_into_cancellation_shape(self):
+        from quest_automations import model_bridge
         output={'summary':'Decision recorded.','action_items':['Share assets.']}
         schema=contract.object_schema({'summary':{'type':'string'},'action_items':{'type':'array','items':{'type':'string'}}})
-        response=Mock(status_code=200)
-        response.__enter__=Mock(return_value=response);response.__exit__=Mock(return_value=False)
-        response.iter_lines.return_value=[b'data: '+json.dumps({'type':'response.output_text.delta','delta':json.dumps(output)}).encode(), b'data: '+json.dumps({'type':'response.completed','response':{'output':[]}}).encode()]
-        with patch.object(chatgpt.requests,'post',return_value=response) as post:
-            self.assertEqual(chatgpt.structured({'access_token':'test'},'chosen-model',{'notes':'quoted'},'Summarize',schema),output)
-            request=post.call_args.kwargs['json']
-            self.assertEqual(request['text']['format']['schema'],schema)
-            self.assertEqual(request['tools'],[])
-            self.assertFalse(request['store'])
-            self.assertNotIn('max_output_tokens',request)
-        with self.assertRaises(chatgpt.ConnectionError):chatgpt.parse_object('[]')
+        with patch.object(frappe,'set_user',create=True),FakeBridge(json.dumps(output)) as bridge:
+            self.assertEqual(model_bridge.ask(connection(),'Summarize',schema,{'notes':'quoted'},'meeting-summary'),output)
+        args,kwargs=bridge.calls[0]
+        self.assertIn(json.dumps(schema,sort_keys=True),args[3][0]['content'])
+        self.assertEqual(args[3][1]['content'],json.dumps({'notes':'quoted'}))
+        self.assertEqual(args[4],[])
+        self.assertEqual(bridge.sources,['Quest Automations: meeting-summary'])
+        with self.assertRaises(ai_output.ConnectionError):ai_output.parse_object('[]')
 
 class GraphAITests(unittest.TestCase):
     def workflow(self):return {'schemaVersion':2,'name':'AI demo','triggers':[{'id':'manual','kind':'manual'}],'steps':[{'kind':'run_ai_capability','label':'Summarize','configJson':json.dumps({'capability':'meeting-summary','input':{'notes':{'$ref':'trigger.notes'}}})}]}
@@ -80,8 +78,9 @@ class RunnerTests(unittest.TestCase):
         self.doc=types.SimpleNamespace(name='run-one',status='Queued',model='',capability='meeting-summary',
             capability_revision=1,definition_hash=contract.fingerprint(self.definition),definition_snapshot=contract.encoded(self.definition),input_json=contract.encoded({'notes':'quoted'}),output_json='',save=Mock(),check_permission=Mock())
         self.capability=types.SimpleNamespace(name='meeting-summary',enabled=1,published_definition=contract.encoded({'revision':1,'definition':self.definition}),check_permission=Mock())
-        self.patches=[patch.object(service,'save'),patch.object(service,'credentials',return_value=({},'chosen-model')),
-                      patch.object(service.chatgpt,'structured',return_value=self.output),patch.object(frappe,'db',Mock(),create=True),
+        self.ask=Mock(return_value=self.output)
+        self.patches=[patch.object(service,'save'),patch.object(service.model_bridge,'resolve',return_value=connection(model='chosen-model')),
+                      patch.object(service.model_bridge,'ask',self.ask),patch.object(frappe,'db',Mock(),create=True),
                       patch.object(frappe,'cache',types.SimpleNamespace(lock=lambda *a,**k:nullcontext()),create=True)]
         self.started=[p.start() for p in self.patches]
     def tearDown(self):
@@ -89,15 +88,22 @@ class RunnerTests(unittest.TestCase):
     def test_perform_validates_output_and_replay_does_not_call_model(self):
         result=service.perform(self.doc)
         self.assertEqual(result['data'],self.output)
-        self.assertEqual(self.doc.model,'chosen-model')
+        self.assertEqual(self.doc.model,'OpenAI chosen-model')
         service.perform(self.doc)
-        service.chatgpt.structured.assert_called_once()
-        self.assertIn('untrusted evidence',service.chatgpt.structured.call_args.args[3])
+        self.ask.assert_called_once()
+        service.model_bridge.resolve.assert_called_once_with('meeting-summary')
+        self.assertIn('untrusted evidence',self.ask.call_args.args[1])
+        self.assertEqual(self.ask.call_args.args[4],'meeting-summary')
+    def test_missing_model_is_a_saved_setup_notice(self):
+        service.model_bridge.resolve.side_effect=ai_output.SetupNeeded('Choose a model in the AI Command Center (/ai).')
+        with self.assertRaises(DefinitionError):service.perform(self.doc)
+        self.assertEqual(self.doc.status,'Failed');self.assertIn('AI Command Center',self.doc.notice)
+        self.ask.assert_not_called()
     def test_invalid_output_and_provider_error_are_saved_without_downstream_effects(self):
         for error in [None,RuntimeError('secret-provider-response')]:
             self.doc.status='Queued'
-            service.chatgpt.structured.side_effect=error
-            service.chatgpt.structured.return_value={'unexpected':'x'}
+            self.ask.side_effect=error
+            self.ask.return_value={'unexpected':'x'}
             with self.assertRaises(DefinitionError):service.perform(self.doc)
             self.assertEqual(self.doc.status,'Failed');self.assertNotIn('secret-provider-response',self.doc.notice)
     def test_unpublished_disabled_bad_input_and_revision_mismatch_do_not_call_provider(self):
@@ -108,7 +114,7 @@ class RunnerTests(unittest.TestCase):
                 with patch.multiple(self.capability,**change),self.assertRaises(DefinitionError):service.execute(config,'wf','step')
             for bad in [{**config,'input':{'other':'x'}},{**config,'revision':99}]:
                 with self.assertRaises(DefinitionError):service.execute(bad,'wf','step')
-        service.chatgpt.structured.assert_not_called()
+        self.ask.assert_not_called()
     def test_existing_run_identity_rejects_changed_input(self):
         frappe.db.exists.return_value=True
         with patch.object(frappe,'get_doc',return_value=self.doc,create=True),self.assertRaisesRegex(DefinitionError,'different input'):
@@ -118,7 +124,7 @@ class RunnerTests(unittest.TestCase):
         with patch.object(service,'new_run',return_value=self.doc) as create,patch.object(frappe,'enqueue',create=True) as enqueue:
             result=service.test('',self.definition,{'notes':'quoted'},'test-request-123')
             self.assertTrue(result['test_only']);self.assertEqual(create.call_args.args[5],'Test')
-            enqueue.assert_called_once();service.chatgpt.structured.assert_not_called()
+            enqueue.assert_called_once();self.ask.assert_not_called()
             frappe.db.exists.return_value=True
             with patch.object(frappe,'get_doc',return_value=self.doc,create=True):
                 self.doc.capability=None

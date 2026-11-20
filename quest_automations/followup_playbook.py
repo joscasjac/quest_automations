@@ -3,8 +3,9 @@ import hashlib
 import json
 from urllib.parse import urlsplit
 import frappe
-from .chatgpt_connection import require_owner, credentials
-from .core import chatgpt
+from .chatgpt_connection import require_owner
+from . import model_bridge
+from .core.ai_output import ConnectionError as ModelError
 
 DOCTYPE = 'Quest Followup Playbook'
 FIELDS = ('instructions', 'booking_url', 'signature', 'review_intro')
@@ -50,7 +51,10 @@ def preview(values, scenario):
         policy = snapshot(values)
     except ValueError as error:
         frappe.throw(str(error))
-    bundle, model = credentials()
     context = {'test_scenario': scenario, 'booking_page': policy['booking_url'], 'signature': policy['signature']}
-    return {'draft': chatgpt.generate(bundle, model, context, guidance=policy['instructions']),
-            'revision': policy['revision'], 'model': model, 'sent': False}
+    try:
+        conn = model_bridge.resolve()
+        draft = model_bridge.generate_followup(conn, context, guidance=policy['instructions'])
+    except ModelError as error:
+        frappe.throw(str(error))
+    return {'draft': draft, 'revision': policy['revision'], 'model': model_bridge.label(conn), 'sent': False}

@@ -2,8 +2,10 @@
 import json
 import time
 import frappe
-from .chatgpt_connection import OWNER, require_owner, credentials
-from .core import ai_contract as contract, chatgpt
+from .chatgpt_connection import OWNER, require_owner
+from . import model_bridge
+from .core import ai_contract as contract
+from .core.ai_output import ConnectionError as ModelError
 from .core.definition import DefinitionError, require
 from .protected_changes import internal_change
 
@@ -81,14 +83,15 @@ def perform(doc):
     require(doc.status == 'Queued', 'AI run is already in progress or failed. Inspect its history before starting a new run.')
     started = time.monotonic()
     try:
-        bundle, model = credentials()
+        conn = model_bridge.resolve(doc.capability)
         doc.status = 'Running'
-        doc.model = model
+        doc.model = model_bridge.label(conn)
         save(doc)
         frappe.db.commit()
         definition = contract.definition(json.loads(doc.definition_snapshot))
         input_value = contract.validate_value(json.loads(doc.input_json), definition['input_schema'])
-        output = chatgpt.structured(bundle, model, input_value, GUARD + '\nCapability instructions:\n' + definition['instructions'], definition['output_schema'])
+        output = model_bridge.ask(conn, GUARD + '\nCapability instructions:\n' + definition['instructions'], definition['output_schema'],
+                                  input_value, doc.capability or definition['title'])
         output = contract.parsed(output, 'AI output')
         contract.validate_value(output, definition['output_schema'], 'output')
         doc.status = 'Succeeded'
@@ -96,7 +99,7 @@ def perform(doc):
         doc.notice = ''
     except Exception as error:
         doc.status = 'Failed'
-        doc.notice = str(error)[:500] if isinstance(error, (DefinitionError, chatgpt.ConnectionError)) else 'AI execution failed. Check connection, input and capability settings. No follow-on actions were run.'
+        doc.notice = str(error)[:500] if isinstance(error, (DefinitionError, ModelError)) else 'AI execution failed. Check the model connection, input and capability settings. No follow-on actions were run.'
     doc.duration_ms = round((time.monotonic() - started) * 1000)
     save(doc)
     frappe.db.commit()

@@ -7,35 +7,47 @@
   "track_changes": 0,
   "fields": [
     {
+      "fieldname": "model_connection",
+      "label": "Model",
+      "fieldtype": "Link",
+      "options": "Model Connection",
+      "description": "The FAC Model Bridge Model Connection used by Quest Automations (AI capabilities and meeting follow-ups). It must be shared with everyone on this ERP site or belong to Joseph. Leave empty to use the site default model from the AI Command Center (/ai). A capability can choose its own model. Usage limits are set on the connection."
+    },
+    {
       "fieldname": "status",
       "label": "Status",
       "fieldtype": "Select",
       "options": "Disconnected\nConnected",
-      "read_only": 1
+      "read_only": 1,
+      "hidden": 1
     },
     {
       "fieldname": "account_email",
       "label": "ChatGPT account",
       "fieldtype": "Data",
-      "read_only": 1
+      "read_only": 1,
+      "hidden": 1
     },
     {
       "fieldname": "model",
       "label": "Model",
       "fieldtype": "Data",
-      "read_only": 1
+      "read_only": 1,
+      "hidden": 1
     },
     {
       "fieldname": "host_id",
       "label": "Host ID",
       "fieldtype": "Data",
-      "read_only": 1
+      "read_only": 1,
+      "hidden": 1
     },
     {
       "fieldname": "client_id",
       "label": "Registration ID",
       "fieldtype": "Data",
-      "read_only": 1
+      "read_only": 1,
+      "hidden": 1
     },
     {
       "fieldname": "account_subject",
@@ -56,10 +68,12 @@
       "fieldname": "last_error",
       "label": "Connection notice",
       "fieldtype": "Small Text",
-      "read_only": 1
+      "read_only": 1,
+      "hidden": 1
     }
   ],
   "field_order": [
+    "model_connection",
     "status",
     "account_email",
     "model",
