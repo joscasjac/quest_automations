@@ -11,7 +11,32 @@
       "label": "Model",
       "fieldtype": "Link",
       "options": "Model Connection",
-      "description": "The FAC Model Bridge Model Connection used by Quest Automations (AI capabilities and meeting follow-ups). It must be shared with everyone on this ERP site or belong to Joseph. Leave empty to use the site default model from the AI Command Center (/ai). A capability can choose its own model. Usage limits are set on the connection."
+      "description": "The FAC Model Bridge Model Connection used by Quest Automations (AI capabilities and meeting follow-ups). It must be shared with everyone on this ERP site or belong to the AI manager. Leave empty to use the site default model from the AI Command Center (/ai). A capability can choose its own model. Usage limits are set on the connection."
+    },
+    {
+      "fieldname": "people_section",
+      "fieldtype": "Section Break",
+      "label": "Who runs the AI work"
+    },
+    {
+      "fieldname": "ai_manager",
+      "fieldtype": "Link",
+      "options": "User",
+      "label": "AI manager",
+      "description": "Approves customer follow-ups and gets the review emails. AI work in the background runs as this user. Must be a System Manager. Empty: the first System Manager."
+    },
+    {
+      "fieldname": "sender_email",
+      "fieldtype": "Data",
+      "options": "Email",
+      "label": "Send follow-ups from",
+      "description": "An Email Account with outgoing mail on. Empty: the AI manager's email."
+    },
+    {
+      "fieldname": "internal_domains",
+      "fieldtype": "Small Text",
+      "label": "Our email domains",
+      "description": "One per line, e.g. mybusiness.com. Meetings booked by these addresses (and by any ERP user) never get customer follow-ups, and AI workflows may only email these people."
     },
     {
       "fieldname": "status",
@@ -74,6 +99,10 @@
   ],
   "field_order": [
     "model_connection",
+    "people_section",
+    "ai_manager",
+    "sender_email",
+    "internal_domains",
     "status",
     "account_email",
     "model",
@@ -92,5 +121,6 @@
     }
   ],
   "sort_field": "modified",
-  "sort_order": "DESC"
+  "sort_order": "DESC",
+  "modified": "2026-11-20 10:00:00.000000"
 }

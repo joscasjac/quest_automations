@@ -1,7 +1,7 @@
 /* Live Client Script: Quest Follow-up Review. Saved in the site, no asset build. */
 frappe.ui.form.on('Quest Meeting Followup', {
   async refresh(frm) {
-    if (frm.is_new() || frappe.session.user !== 'joseph@questmediahub.com') return;
+    if (frm.is_new() || !frappe.user.has_role('System Manager')) return;
     const slot = frm.fields_dict.custom_review_panel;
     if (!slot) return; // Standard form remains a functional fallback.
     frm.clear_custom_buttons();
@@ -33,7 +33,7 @@ frappe.ui.form.on('Quest Meeting Followup', {
         ${d.last_error ? `<div class="q-notice" role="status">${e(d.last_error)}</div>`:''}
         <div class="q-layout"><main>
           <h3>Email to your contact</h3>
-          <dl class="q-envelope"><dt>From</dt><dd>${d.sent_communication ? 'See the outgoing email record' : 'joseph@questmediahub.com'}</dd><dt>To</dt><dd>${e(d.recipient)}</dd></dl>
+          <dl class="q-envelope"><dt>From</dt><dd>${d.sent_communication ? 'See the outgoing email record' : __('The address in Quest Automations settings')}</dd><dt>To</dt><dd>${e(d.recipient)}</dd></dl>
           <div class="q-field"><label for="q-review-subject">Subject</label><input id="q-review-subject" maxlength="140" value="${e(d.subject)}" ${editable?'':'disabled'}></div>
           <div class="q-field"><label for="q-review-body">Message</label><textarea id="q-review-body" maxlength="12000" ${editable?'':'disabled'}>${e(d.body)}</textarea></div>
           <div class="q-actions">
@@ -46,7 +46,7 @@ frappe.ui.form.on('Quest Meeting Followup', {
           <section><h3>Why they cancelled</h3><blockquote>${e(d.cancellation_reason || 'No cancellation reason was provided.')}</blockquote></section>
           <p><a href="/desk/event/${encodeURIComponent(d.event)}">Open meeting</a>${d.task?` · <a href="/desk/crm-task/${encodeURIComponent(d.task)}">Review task</a>`:''}</p>
           <details><summary>Evidence behind the draft</summary><div class="q-evidence">${e(d.evidence || 'No supporting records were provided.')}</div></details>
-          <details><summary>Details &amp; troubleshooting</summary><div class="q-debug">Model: ${e(d.model || 'Not yet selected')}<br>Booking: ${e(d.booking_uid)}<br>Review notification: ${d.notification_queued?'Queued':'Not yet queued'}${d.approved_at?`<br>Approved: ${e(d.approved_at)}`:''}${d.sent_communication?`<br><a href="/desk/communication/${encodeURIComponent(d.sent_communication)}">Open outgoing email</a>`:''}<p>Notifications to you come from notifications@noreply.questmediahub.com.</p><a href="/desk/quest-followup-playbook">Edit drafting playbook</a> · <a href="/desk/client-script/Quest%20Follow-up%20Review">Edit this interface</a></div></details>
+          <details><summary>Details &amp; troubleshooting</summary><div class="q-debug">Model: ${e(d.model || 'Not yet selected')}<br>Booking: ${e(d.booking_uid)}<br>Review notification: ${d.notification_queued?'Queued':'Not yet queued'}${d.approved_at?`<br>Approved: ${e(d.approved_at)}`:''}${d.sent_communication?`<br><a href="/desk/communication/${encodeURIComponent(d.sent_communication)}">Open outgoing email</a>`:''}<p>Notifications to you come from the site's default outgoing email account.</p><a href="/desk/quest-followup-playbook">Edit drafting playbook</a> · <a href="/desk/client-script/Quest%20Follow-up%20Review">Edit this interface</a></div></details>
         </aside></div>
       </div>`);
     const root = slot.$wrapper;

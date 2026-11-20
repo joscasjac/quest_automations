@@ -59,12 +59,20 @@ class GraphAITests(unittest.TestCase):
             execute.assert_called_once_with({'capability':'meeting-summary','input':{'notes':'Quoted'}},'run','step')
             self.assertEqual(result['data']['summary'],'yes')
     def test_customer_email_after_ai_requires_human_review(self):
-        graph=self.workflow();email={'kind':'send_email','label':'Email','to':'prospect@example.com','subject':'Draft','body':'{{steps.step_0.data.summary}}'}
+        from quest_automations import chatgpt_connection
+        graph=self.workflow();email={'kind':'send_email','label':'Email','to':'prospect@customer.example','subject':'Draft','body':'{{steps.step_0.data.summary}}'}
         graph['steps'].append(email)
-        with self.assertRaisesRegex(DefinitionError,'human review'):validate(graph)
-        email['to']='joseph@questmediahub.com';validate(graph)
-        email['cc']='prospect@example.com'
-        with self.assertRaises(DefinitionError):validate(graph)
+        internal=lambda address:address.lower().endswith('@ourteam.example')
+        with patch.object(chatgpt_connection,'is_internal',side_effect=internal):
+            with self.assertRaisesRegex(DefinitionError,'human review'):validate(graph)
+            email['to']='manager@ourteam.example';validate(graph)
+            email['to']='manager@ourteam.example, colleague@ourteam.example';validate(graph)
+            email['to']='manager@ourteam.example, prospect@customer.example'
+            with self.assertRaisesRegex(DefinitionError,'human review'):validate(graph)
+            email['to']='';
+            with self.assertRaises(DefinitionError):validate(graph)
+            email['to']='manager@ourteam.example';email['cc']='prospect@customer.example'
+            with self.assertRaises(DefinitionError):validate(graph)
     def test_unknown_action_options_are_rejected(self):
         graph=self.workflow();graph['steps'][0]['configJson']=json.dumps({'capability':'meeting-summary','input':{},'tools':['send_email']})
         with self.assertRaises(DefinitionError):validate(graph)
@@ -149,10 +157,11 @@ class PublishingTests(unittest.TestCase):
             self.assertEqual(json.loads(self.doc.published_definition)['definition'],self.definition)
             second=service.publish('summary',self.doc.modified)
             self.assertTrue(second['unchanged']);self.assertEqual(second['revision'],1)
-    def test_runner_access_requires_owner(self):
+    def test_runner_access_requires_a_system_manager(self):
         from quest_automations.chatgpt_connection import require_owner
         from test_chatgpt_followups import frappe as auth_frappe
-        with patch.object(auth_frappe.session,'user','other-manager@example.com'),self.assertRaises(PermissionError):require_owner()
+        with patch.object(auth_frappe.session,'user','sales-user@example.com'),self.assertRaises(PermissionError):require_owner()
+        with patch.object(auth_frappe.session,'user','second-manager@example.com'):require_owner()
     def test_capability_publication_cannot_be_forged_through_document_fields(self):
         from quest_automations.quest_automations.doctype.quest_ai_capability.quest_ai_capability import QuestAICapability
         values={**self.definition,'capability_key':'meeting-summary','published_revision':99,'published_definition':'forged','last_published_at':None}

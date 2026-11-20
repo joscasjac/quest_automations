@@ -5,11 +5,11 @@ setting (`model_connection` on Quest ChatGPT Connection) → the site default mo
 Command Center (`fac_model_bridge.connections.default_connection()`). The bridge checks the
 connection's usage limits and records usage as "Quest Automations: <what>".
 
-Quest automations spend Joseph's AI allowance, so a connection must be shared with everyone on the
-site or belong to Joseph. Calls run as the connection owner, the same way AI Fields and CRM AI
+Quest automations run as the AI manager (Quest Automations settings), so a connection must be shared
+with everyone on the site or belong to the AI manager. Calls run as the connection owner, the same way AI Fields and CRM AI
 agents do, so background jobs work whoever triggered them."""
 import frappe
-from .chatgpt_connection import OWNER, SETTINGS
+from .chatgpt_connection import SETTINGS, business_name, manager
 from .core import ai_output
 from .core.ai_output import ConnectionError, SetupNeeded
 
@@ -43,7 +43,7 @@ def usable(name):
     conn = frappe.get_doc('Model Connection', name)
     if not conn.enabled:
         raise SetupNeeded('Model connection %s is disabled. Enable it or choose another in the AI Command Center (/ai).' % name)
-    if conn.get('sharing') != connections.SHARED and conn.owner != OWNER:
+    if conn.get('sharing') != connections.SHARED and conn.owner != manager():
         raise SetupNeeded('Model connection %s is private to %s. Share it with everyone or choose another.' % (name, conn.owner))
     if not conn.model:
         raise SetupNeeded('Pick a model in Model Connection %s.' % name)
@@ -93,13 +93,13 @@ def ask(conn, instructions, schema, context, source):
 
 def generate_followup(conn, context, guidance=None):
     """Cancellation follow-up draft, validated."""
-    return ai_output.validate_draft(ask(conn, ai_output.followup_instructions(guidance), ai_output.FOLLOWUP_SCHEMA,
+    return ai_output.validate_draft(ask(conn, ai_output.followup_instructions(guidance, business_name()), ai_output.FOLLOWUP_SCHEMA,
                                         context, 'Meeting follow-ups'))
 
 
 @frappe.whitelist()
 def model_connection_query(doctype, txt, searchfield, start, page_len, filters=None):
-    """Link search: enabled connections Quest Automations may spend (shared, or Joseph's own)."""
+    """Link search: enabled connections Quest Automations may spend (shared, or the AI manager's own)."""
     from .chatgpt_connection import require_owner
     require_owner()
     connections = _bridge()
@@ -108,4 +108,4 @@ def model_connection_query(doctype, txt, searchfield, start, page_len, filters=N
     return frappe.db.sql('''select name, provider, model from `tabModel Connection`
         where enabled=1 and (sharing=%(shared)s or owner=%(owner)s) and (name like %(txt)s or model like %(txt)s)
         order by modified desc limit %(start)s, %(page_len)s''',
-        {'shared': connections.SHARED, 'owner': OWNER, 'txt': like, 'start': start, 'page_len': page_len})
+        {'shared': connections.SHARED, 'owner': manager(), 'txt': like, 'start': start, 'page_len': page_len})

@@ -2,7 +2,7 @@
 import json
 import time
 import frappe
-from .chatgpt_connection import OWNER, require_owner
+from .chatgpt_connection import manager, require_owner
 from . import model_bridge
 from .core import ai_contract as contract
 from .core.ai_output import ConnectionError as ModelError
@@ -111,7 +111,7 @@ def execute(config, run_id, step_id):
     require_owner()
     action_config(config)
     input_value = contract.parsed(config['input'], 'AI input')
-    identity = contract.fingerprint(['workflow', OWNER, run_id, step_id])
+    identity = contract.fingerprint(['workflow', 'site', run_id, step_id])
     with frappe.cache.lock('quest-ai:' + identity, timeout=300, blocking_timeout=2):
         if frappe.db.exists(RUN, identity):
             doc = frappe.get_doc(RUN, identity)
@@ -145,7 +145,7 @@ def test(name, values, input_value, request_id):
         current = frappe.get_doc(CAPABILITY, name)
         current.check_permission('read')
         capability = current.name
-    identity = contract.fingerprint(['test', OWNER, request_id])
+    identity = contract.fingerprint(['test', frappe.session.user, request_id])
     with frappe.cache.lock('quest-ai:' + identity, timeout=30, blocking_timeout=2):
         if frappe.db.exists(RUN, identity):
             doc = frappe.get_doc(RUN, identity)
@@ -156,7 +156,7 @@ def test(name, values, input_value, request_id):
     return {'run':doc.name, 'status':doc.status, 'test_only':True}
 
 def run_test(name):
-    frappe.set_user(OWNER)
+    frappe.set_user(manager())
     with frappe.cache.lock('quest-ai:' + name, timeout=300, blocking_timeout=2):
         doc = frappe.get_doc(RUN, name)
         require(doc.mode == 'Test', 'Only test runs may use this worker.')

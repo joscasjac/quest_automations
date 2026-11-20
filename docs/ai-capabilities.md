@@ -10,7 +10,7 @@ Resolution order, first match wins:
 2. **Model** in Quest Automations AI settings (the **Quest ChatGPT Connection** single; the name is historical, the old ChatGPT sign-in fields are hidden and unused).
 3. The site default model chosen in the AI Command Center (`/ai`).
 
-If none is set the run fails with "Choose a model in the AI Command Center (/ai)." A connection must be enabled, have a model, and be shared with "Everyone on this ERP site" or belong to joseph@questmediahub.com; the call runs as the connection owner, so background jobs work. OpenAI and Anthropic connections with an API key or a subscription both work. The bridge has no JSON-schema mode, so the output schema is stated in the instructions and the reply is parsed and validated locally before anything uses it.
+If none is set the run fails with "Choose a model in the AI Command Center (/ai)." A connection must be enabled, have a model, and be shared with "Everyone on this ERP site" or belong to the **AI manager** (Quest Automations settings; empty means the first System Manager); the call runs as the connection owner, so background jobs work. OpenAI and Anthropic connections with an API key or a subscription both work. The bridge has no JSON-schema mode, so the output schema is stated in the instructions and the reply is parsed and validated locally before anything uses it.
 
 ## Create, test, publish
 
@@ -38,7 +38,7 @@ The action uses the current owner/publishing user and normal document permission
 
 ## Review and debugging
 
-The runner returns content only. Existing note/task/update actions can consume the validated output under the workflow's normal permissions. Customer email drafts need a separate human-reviewed sending process. Workflows containing this AI action cannot use Send email for customers; only a fixed notification to Joseph without CC/BCC is allowed. Cancellation-specific approvals remain enforced by the existing server methods.
+The runner returns content only. Existing note/task/update actions can consume the validated output under the workflow's normal permissions. Customer email drafts need a separate human-reviewed sending process. Workflows containing this AI action cannot use Send email for customers; only email to your own team is allowed (ERP users, or addresses on the domains in **Our email domains** or the sender's domain), without CC/BCC. Cancellation-specific approvals remain enforced by the existing server methods.
 
 AI Run records capture inputs, the exact definition, published revision (zero for an unsaved test), model, duration, validated output and a sanitized notice on failure. Run history cannot be edited or forged through ordinary document updates. A workflow/run/step key prevents duplicate inference; a repeated test request ID returns the same run. Failed or interrupted executions must be inspected rather than silently retried. Never treat queued/running state as completed AI output.
 

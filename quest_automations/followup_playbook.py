@@ -11,8 +11,8 @@ DOCTYPE = 'Quest Followup Playbook'
 FIELDS = ('instructions', 'booking_url', 'signature', 'review_intro')
 DEFAULTS = {
     'instructions': "Write a warm, concise email. If they still want to meet, help them reschedule. Ask a useful question when context is missing. Draft a commercial proposal only when CRM evidence establishes enough scope. Respect requests not to be contacted.",
-    'booking_url': 'https://questmediahub.com/schedule',
-    'signature': 'Best regards,\nJoseph\nQuest Media Hub',
+    'booking_url': '',
+    'signature': '',
     'review_intro': 'A cancelled meeting needs your review. Read the context, edit the email if needed, then approve the exact message.'
 }
 
@@ -21,11 +21,12 @@ def validate(values):
         raise ValueError('Use only the supported playbook fields.')
     result = {key: values.get(key, DEFAULTS[key]) for key in FIELDS}
     for key, maximum in [('instructions', 8000), ('booking_url', 500), ('signature', 1000), ('review_intro', 1000)]:
-        if not isinstance(result[key], str) or len(result[key]) > maximum or not result[key].strip():
+        optional = key in ('booking_url', 'signature')  # each business sets its own
+        if not isinstance(result[key], str) or len(result[key]) > maximum or (not optional and not result[key].strip()):
             raise ValueError('Provide a valid ' + key.replace('_', ' ') + '.')
         result[key] = result[key].strip()
     url = urlsplit(result['booking_url'])
-    if url.scheme != 'https' or not url.hostname or url.username or url.password or '\n' in result['booking_url'] or '\r' in result['booking_url']:
+    if result['booking_url'] and (url.scheme != 'https' or not url.hostname or url.username or url.password or '\n' in result['booking_url'] or '\r' in result['booking_url']):
         raise ValueError('The booking link must be an HTTPS URL without credentials.')
     return result
 
