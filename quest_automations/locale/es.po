@@ -4131,3 +4131,54 @@ msgstr "Sin seguimiento"
 msgctxt "Thinking level"
 msgid "Light"
 msgstr "Ligero"
+
+msgid "Uses the capability's Model Connection, or the default model from the AI Command Center (/ai). Map only the data this job needs. New published instructions apply to future runs."
+msgstr "Usa la conexión de modelo de la capacidad, o el modelo predeterminado del Centro de mando de IA (/ai). Asigna solo los datos que este trabajo necesita. Las instrucciones publicadas nuevas se aplican a las próximas ejecuciones."
+
+msgid "Only a System Manager can manage Quest Automations AI and approve follow-ups."
+msgstr "Solo un System Manager puede administrar la IA de Quest Automations y aprobar seguimientos."
+
+msgid "A debug run was queued. It uses this capability's model connection (or the default model from the AI Command Center), counts toward that connection's usage limits and runs no follow-on actions."
+msgstr "Se puso en cola una ejecución de prueba. Usa la conexión de modelo de esta capacidad (o el modelo predeterminado del Centro de mando de IA), cuenta para los límites de uso de esa conexión y no ejecuta acciones posteriores."
+
+msgid "Refresh this record shortly to see the recommendation. If the notice asks for a model, choose one in the AI Command Center (/ai) and prepare the draft again."
+msgstr "Actualiza este registro en un momento para ver la recomendación. Si el aviso pide un modelo, elige uno en el Centro de mando de IA (/ai) y prepara el borrador de nuevo."
+
+msgid "The address in Quest Automations settings"
+msgstr "La dirección configurada en Quest Automations"
+
+msgid "Set \"Send follow-ups from\" in Quest Automations settings to an email account with outgoing mail on."
+msgstr "En la configuración de Quest Automations, pon en \"Enviar seguimientos desde\" una cuenta de correo con envío activado."
+
+msgid "Optional. A FAC Model Bridge Model Connection for this capability only, shared with everyone or belonging to the AI manager. Empty: the Quest Automations model, else the site default model from the AI Command Center (/ai). Takes effect on the next run without publishing."
+msgstr "Opcional. Una conexión de modelo de FAC Model Bridge solo para esta capacidad, compartida con todos o del responsable de IA. Vacío: el modelo de Quest Automations o, si no hay, el modelo predeterminado del sitio en el Centro de mando de IA (/ai). Se aplica en la próxima ejecución sin publicar."
+
+msgid "Quest Automations uses Model Connections from FAC Model Bridge for every AI request. Choose one here, or leave it empty to use the site default model from the AI Command Center. Usage limits are set on the connection."
+msgstr "Quest Automations usa las conexiones de modelo de FAC Model Bridge para cada solicitud de IA. Elige una aquí, o déjala vacía para usar el modelo predeterminado del sitio en el Centro de mando de IA. Los límites de uso se configuran en la conexión."
+
+msgid "The FAC Model Bridge Model Connection used by Quest Automations (AI capabilities and meeting follow-ups). It must be shared with everyone on this ERP site or belong to the AI manager. Leave empty to use the site default model from the AI Command Center (/ai). A capability can choose its own model. Usage limits are set on the connection."
+msgstr "La conexión de modelo de FAC Model Bridge que usa Quest Automations (capacidades de IA y seguimientos de reuniones). Debe estar compartida con todos en este sitio o ser del responsable de IA. Déjala vacía para usar el modelo predeterminado del sitio en el Centro de mando de IA (/ai). Cada capacidad puede elegir su propio modelo. Los límites de uso se configuran en la conexión."
+
+msgid "Who runs the AI work"
+msgstr "Quién ejecuta el trabajo de IA"
+
+msgid "AI manager"
+msgstr "Responsable de IA"
+
+msgid "Approves customer follow-ups and gets the review emails. AI work in the background runs as this user. Must be a System Manager. Empty: the first System Manager."
+msgstr "Aprueba los seguimientos a clientes y recibe los correos de revisión. El trabajo de IA en segundo plano corre como este usuario. Debe ser System Manager. Vacío: el primer System Manager."
+
+msgid "Send follow-ups from"
+msgstr "Enviar seguimientos desde"
+
+msgid "An Email Account with outgoing mail on. Empty: the AI manager's email."
+msgstr "Una cuenta de correo con envío activado. Vacío: el correo del responsable de IA."
+
+msgid "Our email domains"
+msgstr "Nuestros dominios de correo"
+
+msgid "One per line, e.g. mybusiness.com. Meetings booked by these addresses (and by any ERP user) never get customer follow-ups, and AI workflows may only email these people."
+msgstr "Uno por línea, p. ej. minegocio.com. Las reuniones agendadas por estas direcciones (y por cualquier usuario del ERP) nunca reciben seguimientos a clientes, y los flujos de IA solo pueden escribir a estas personas."
+
+msgid "Only the model connection can be changed here."
+msgstr "Aquí solo se puede cambiar la conexión de modelo."
