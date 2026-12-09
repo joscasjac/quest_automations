@@ -25,5 +25,8 @@ class QuestAICapability(Document):
             sample = contract.parsed(self.sample_input, 'Sample input')
             contract.validate_value(sample, definition['input_schema'])
             self.sample_input = contract.encoded(sample)
+        if self.get('model_connection'):
+            from quest_automations.model_bridge import check_choice
+            check_choice(self.model_connection)
         published = json.loads(self.published_definition)['definition'] if self.published_definition else None
         self.status = 'Published' if published == definition else 'Unpublished changes' if published else 'Draft'

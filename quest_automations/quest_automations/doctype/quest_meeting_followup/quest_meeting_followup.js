@@ -1,6 +1,6 @@
 frappe.ui.form.on('Quest Meeting Followup', {
   refresh(frm) {
-    if (frappe.session.user !== 'joseph@questmediahub.com' || frm.is_new()) return;
+    if (!frappe.user.has_role('System Manager') || frm.is_new()) return;
     if (frm.doc.status === 'Needs review') {
       frm.add_custom_button(__('Review and approve sending'), async () => {
         if (frm.is_dirty()) await frm.save();

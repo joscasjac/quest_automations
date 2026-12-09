@@ -31,6 +31,13 @@
       "default": "1"
     },
     {
+      "fieldname": "model_connection",
+      "label": "Model",
+      "fieldtype": "Link",
+      "options": "Model Connection",
+      "description": "Optional. A FAC Model Bridge Model Connection for this capability only, shared with everyone or belonging to the AI manager. Empty: the Quest Automations model, else the site default model from the AI Command Center (/ai). Takes effect on the next run without publishing."
+    },
+    {
       "fieldname": "status",
       "label": "Publishing status",
       "fieldtype": "Data",
@@ -99,6 +106,7 @@
     "capability_key",
     "description",
     "enabled",
+    "model_connection",
     "status",
     "instructions",
     "contracts",

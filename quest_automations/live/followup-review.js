@@ -1,7 +1,7 @@
 /* Live Client Script: Quest Follow-up Review. Saved in the site, no asset build. */
 frappe.ui.form.on('Quest Meeting Followup', {
   async refresh(frm) {
-    if (frm.is_new() || frappe.session.user !== 'joseph@questmediahub.com') return;
+    if (frm.is_new() || !frappe.user.has_role('System Manager')) return;
     const slot = frm.fields_dict.custom_review_panel;
     if (!slot) return; // Standard form remains a functional fallback.
     frm.clear_custom_buttons();
@@ -15,7 +15,7 @@ frappe.ui.form.on('Quest Meeting Followup', {
       'No follow-up':[__('No email recommended'),__('Read the recommendation below. You can close this follow-up without contacting them.')],
       'Dismissed':[__('Closed without sending'),__('This follow-up was dismissed.')],
       'Draft failed':[__('Draft needs attention'),__('Check the notice below, then try preparing the draft again.')],
-      'Waiting for ChatGPT':[__('Preparing the draft'),__('Refresh this record shortly to see the recommendation.')]
+      'Waiting for ChatGPT':[__('Preparing the draft'),__('Refresh this record shortly to see the recommendation. If the notice asks for a model, choose one in the AI Command Center (/ai) and prepare the draft again.')]
     }[d.status] || [__(d.status),''];
     const hidden = ['status','event','booking_uid','cancellation_reason','recipient','recommendation','rationale','subject','body','evidence','model','task','last_error','notification_queued','sent_communication','approved_by','approved_at','playbook_snapshot'];
     hidden.filter(key => frm.fields_dict[key]).forEach(key => frm.set_df_property(key,'hidden',1));
@@ -33,7 +33,7 @@ frappe.ui.form.on('Quest Meeting Followup', {
         ${d.last_error ? `<div class="q-notice" role="status">${e(d.last_error)}</div>`:''}
         <div class="q-layout"><main>
           <h3>${__('Email to your contact')}</h3>
-          <dl class="q-envelope"><dt>${__('From')}</dt><dd>${d.sent_communication ? __('See the outgoing email record') : 'joseph@questmediahub.com'}</dd><dt>${__('To')}</dt><dd>${e(d.recipient)}</dd></dl>
+          <dl class="q-envelope"><dt>${__('From')}</dt><dd>${d.sent_communication ? __('See the outgoing email record') : __('The address in Quest Automations settings')}</dd><dt>${__('To')}</dt><dd>${e(d.recipient)}</dd></dl>
           <div class="q-field"><label for="q-review-subject">${__('Subject')}</label><input id="q-review-subject" maxlength="140" value="${e(d.subject)}" ${editable?'':'disabled'}></div>
           <div class="q-field"><label for="q-review-body">${__('Message')}</label><textarea id="q-review-body" maxlength="12000" ${editable?'':'disabled'}>${e(d.body)}</textarea></div>
           <div class="q-actions">

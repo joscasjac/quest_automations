@@ -2,8 +2,10 @@
 import json
 import time
 import frappe
-from .chatgpt_connection import OWNER, require_owner, credentials
-from .core import ai_contract as contract, chatgpt
+from .chatgpt_connection import manager, require_owner
+from . import model_bridge
+from .core import ai_contract as contract
+from .core.ai_output import ConnectionError as ModelError
 from .core.definition import DefinitionError, require
 from .protected_changes import internal_change
 
@@ -81,14 +83,15 @@ def perform(doc):
     require(doc.status == 'Queued', 'AI run is already in progress or failed. Inspect its history before starting a new run.')
     started = time.monotonic()
     try:
-        bundle, model = credentials()
+        conn = model_bridge.resolve(doc.capability)
         doc.status = 'Running'
-        doc.model = model
+        doc.model = model_bridge.label(conn)
         save(doc)
         frappe.db.commit()
         definition = contract.definition(json.loads(doc.definition_snapshot))
         input_value = contract.validate_value(json.loads(doc.input_json), definition['input_schema'])
-        output = chatgpt.structured(bundle, model, input_value, GUARD + '\nCapability instructions:\n' + definition['instructions'], definition['output_schema'])
+        output = model_bridge.ask(conn, GUARD + '\nCapability instructions:\n' + definition['instructions'], definition['output_schema'],
+                                  input_value, doc.capability or definition['title'])
         output = contract.parsed(output, 'AI output')
         contract.validate_value(output, definition['output_schema'], 'output')
         doc.status = 'Succeeded'
@@ -96,7 +99,7 @@ def perform(doc):
         doc.notice = ''
     except Exception as error:
         doc.status = 'Failed'
-        doc.notice = str(error)[:500] if isinstance(error, (DefinitionError, chatgpt.ConnectionError)) else 'AI execution failed. Check connection, input and capability settings. No follow-on actions were run.'
+        doc.notice = str(error)[:500] if isinstance(error, (DefinitionError, ModelError)) else 'AI execution failed. Check the model connection, input and capability settings. No follow-on actions were run.'
     doc.duration_ms = round((time.monotonic() - started) * 1000)
     save(doc)
     frappe.db.commit()
@@ -108,7 +111,7 @@ def execute(config, run_id, step_id):
     require_owner()
     action_config(config)
     input_value = contract.parsed(config['input'], 'AI input')
-    identity = contract.fingerprint(['workflow', OWNER, run_id, step_id])
+    identity = contract.fingerprint(['workflow', 'site', run_id, step_id])
     with frappe.cache.lock('quest-ai:' + identity, timeout=300, blocking_timeout=2):
         if frappe.db.exists(RUN, identity):
             doc = frappe.get_doc(RUN, identity)
@@ -142,7 +145,7 @@ def test(name, values, input_value, request_id):
         current = frappe.get_doc(CAPABILITY, name)
         current.check_permission('read')
         capability = current.name
-    identity = contract.fingerprint(['test', OWNER, request_id])
+    identity = contract.fingerprint(['test', frappe.session.user, request_id])
     with frappe.cache.lock('quest-ai:' + identity, timeout=30, blocking_timeout=2):
         if frappe.db.exists(RUN, identity):
             doc = frappe.get_doc(RUN, identity)
@@ -153,7 +156,7 @@ def test(name, values, input_value, request_id):
     return {'run':doc.name, 'status':doc.status, 'test_only':True}
 
 def run_test(name):
-    frappe.set_user(OWNER)
+    frappe.set_user(manager())
     with frappe.cache.lock('quest-ai:' + name, timeout=300, blocking_timeout=2):
         doc = frappe.get_doc(RUN, name)
         require(doc.mode == 'Test', 'Only test runs may use this worker.')

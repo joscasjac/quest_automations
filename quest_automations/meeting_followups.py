@@ -4,12 +4,11 @@ import html
 import json
 import frappe
 from frappe import _
-from .chatgpt_connection import OWNER, require_owner, credentials
-from .core import chatgpt
+from .chatgpt_connection import is_internal, manager, manager_email, require_owner, sender
+from . import model_bridge
+from .core.ai_output import ConnectionError as ModelError, SetupNeeded
 
 DOCTYPE = 'Quest Meeting Followup'
-SENDER = 'joseph@questmediahub.com'
-REVIEW_SENDER = 'notifications@noreply.questmediahub.com'
 
 def save_internal(doc):
     from .protected_changes import internal_change
@@ -39,7 +38,7 @@ def recipient_for(event):
         address = primary[0] if len(primary) == 1 else addresses[0] if len(addresses) == 1 else ''
     from frappe.utils import validate_email_address
     address = validate_email_address(address or '', throw=True).strip().lower()
-    if address == OWNER or address == 'joscasjac24@gmail.com' or address.endswith('@questmediahub.com'):
+    if is_internal(address):
         frappe.throw(_('Internal bookings do not receive customer cancellation follow-ups.'))
     return address, person
 
@@ -50,9 +49,9 @@ def queue_draft(name):
 def create_task(doc):
     url = frappe.utils.get_url('/app/quest-meeting-followup/' + doc.name)
     task = frappe.get_doc({'doctype': 'CRM Task', 'title': 'Review cancelled meeting: ' + doc.booking_uid,
-        'assigned_to': OWNER, 'status': 'Todo', 'priority': 'Medium',
+        'assigned_to': manager(), 'status': 'Todo', 'priority': 'Medium',
         'reference_doctype': 'Event', 'reference_docname': doc.event,
-        'description': '<p>Review the meeting context and proposed follow-up. Send only after Joseph approves.</p><p><a href="' + html.escape(url, quote=True) + '">Review follow-up</a></p>'}).insert()
+        'description': '<p>Review the meeting context and proposed follow-up. Send only after the AI manager approves.</p><p><a href="' + html.escape(url, quote=True) + '">Review follow-up</a></p>'}).insert()
     doc.task = task.name
     save_internal(doc)
 
@@ -74,13 +73,13 @@ def context_for(doc, event, person):
     return context
 
 def generate_draft(name):
-    frappe.set_user(OWNER)
+    frappe.set_user(manager())
     with frappe.cache.lock('quest-followup:' + name, timeout=300, blocking_timeout=1):
         doc = frappe.get_doc(DOCTYPE, name)
         if doc.status not in ('Waiting for ChatGPT', 'Draft failed'):
             return
         try:
-            bundle, model = credentials()
+            conn = model_bridge.resolve()
             event = meeting_current(doc)
             address, person = recipient_for(event)
             if address != doc.recipient:
@@ -89,13 +88,13 @@ def generate_draft(name):
             from .followup_playbook import current
             policy = current()
             context.update(booking_page=policy['booking_url'], signature=policy['signature'])
-            draft = chatgpt.generate(bundle, model, context, guidance=policy['instructions'])
+            draft = model_bridge.generate_followup(conn, context, guidance=policy['instructions'])
             doc.reload()
             meeting_current(doc)
             if doc.status not in ('Waiting for ChatGPT', 'Draft failed'):
                 return
             doc.playbook_snapshot = json.dumps(policy, ensure_ascii=False)
-            doc.model = model
+            doc.model = model_bridge.label(conn)
             doc.recommendation = draft['recommendation']
             doc.rationale = draft['rationale']
             doc.subject = draft['subject']
@@ -110,7 +109,7 @@ def generate_draft(name):
             message += '<p><b>To:</b> ' + html.escape(address) + '<br><b>Subject:</b> ' + html.escape(doc.subject) + '</p>'
             message += '<div style="white-space:pre-wrap">' + html.escape(doc.body) + '</div>'
             message += '<p><a href="' + html.escape(url, quote=True) + '">Review draft and approve sending</a></p><p>Opening this link does not send the email.</p>'
-            frappe.sendmail(recipients=[OWNER], sender=REVIEW_SENDER, subject='Review cancellation follow-up: ' + event.subject[:90],
+            frappe.sendmail(recipients=[manager_email()], subject='Review cancellation follow-up: ' + event.subject[:90],
                 message=message, reference_doctype=DOCTYPE, reference_name=name, delayed=True)
             doc.notification_queued = 1
             save_internal(doc)
@@ -118,20 +117,21 @@ def generate_draft(name):
             frappe.db.rollback()
             doc = frappe.get_doc(DOCTYPE, name)
             if doc.status in ('Waiting for ChatGPT', 'Draft failed'):
-                doc.status = 'Waiting for ChatGPT' if isinstance(error, chatgpt.ConnectionError) and 'Connect ChatGPT' in str(error) else 'Draft failed'
-                doc.last_error = str(error)[:300] if isinstance(error, chatgpt.ConnectionError) else 'Draft could not be prepared. Review CRM permissions, meeting state and email settings; nothing was sent.'
+                # 'Waiting for ChatGPT' is the stored status value for "waiting for a model to be chosen".
+                doc.status = 'Waiting for ChatGPT' if isinstance(error, SetupNeeded) else 'Draft failed'
+                doc.last_error = str(error)[:300] if isinstance(error, ModelError) else 'Draft could not be prepared. Review CRM permissions, meeting state and email settings; nothing was sent.'
                 save_internal(doc)
             # No raw provider errors or CRM context in logs or error snapshots.
 
 def draft_hash(doc):
-    return hashlib.sha256(json.dumps([SENDER, doc.recipient, doc.subject, doc.body, doc.recommendation], ensure_ascii=False).encode()).hexdigest()
+    return hashlib.sha256(json.dumps([sender(), doc.recipient, doc.subject, doc.body, doc.recommendation], ensure_ascii=False).encode()).hexdigest()
 
 @frappe.whitelist(methods=['POST'])
 def review(name):
     require_owner()
     doc = frappe.get_doc(DOCTYPE, name)
     doc.check_permission('read')
-    return {'sender': SENDER, 'recipient': doc.recipient, 'subject': doc.subject, 'body': doc.body, 'hash': draft_hash(doc),
+    return {'sender': sender(), 'recipient': doc.recipient, 'subject': doc.subject, 'body': doc.body, 'hash': draft_hash(doc),
             'can_send': doc.status == 'Needs review' and doc.recommendation != 'no_follow_up'}
 
 @frappe.whitelist(methods=['POST'])
@@ -154,18 +154,19 @@ def approve_and_send(name, expected_hash):
     address, _ignored = recipient_for(event)
     if address != doc.recipient:
         frappe.throw(_('The CRM email changed. Review the recipient before approving.'))
-    if not frappe.db.exists('Email Account', {'email_id': SENDER, 'enable_outgoing': 1}):
-        frappe.throw(_('The Joseph email account must be enabled before sending.'))
+    from_address = sender()
+    if not from_address or not frappe.db.exists('Email Account', {'email_id': from_address, 'enable_outgoing': 1}):
+        frappe.throw(_('Set "Send follow-ups from" in Quest Automations settings to an email account with outgoing mail on.'))
     body = '<div style="white-space:pre-wrap">' + html.escape(doc.body) + '</div>'
     communication = frappe.get_doc({'doctype': 'Communication', 'communication_type': 'Communication',
         'communication_medium': 'Email', 'sent_or_received': 'Sent', 'subject': doc.subject,
-        'content': body, 'sender': SENDER, 'recipients': doc.recipient,
+        'content': body, 'sender': from_address, 'recipients': doc.recipient,
         'reference_doctype': event.reference_doctype, 'reference_name': event.reference_docname}).insert()
-    frappe.sendmail(recipients=[doc.recipient], sender=SENDER, subject=doc.subject, message=body,
+    frappe.sendmail(recipients=[doc.recipient], sender=from_address, subject=doc.subject, message=body,
         communication=communication.name, reference_doctype=DOCTYPE, reference_name=name, delayed=True)
     doc.status = 'Queued'
     doc.sent_communication = communication.name
-    doc.approved_by = OWNER
+    doc.approved_by = frappe.session.user
     doc.approved_at = frappe.utils.now_datetime()
     save_internal(doc)
     if doc.task:

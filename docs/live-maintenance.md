@@ -7,13 +7,13 @@ The site database is the runtime source for site-specific UI and policy. Git con
 | Review layout, labels, CSS, interaction | Client Script: Quest Follow-up Review | Save, refresh the page |
 | Draft instructions, signature, booking link, review introduction | Quest Followup Playbook | Save; applies to future drafts |
 | Trigger, routing, CRM mapping, notification workflow | Quest Automations visual editor | Validate/test, publish |
-| ChatGPT model | Quest ChatGPT Connection | Select available model |
+| AI model | Quest ChatGPT Connection (Model), a capability's Model, or the AI Command Center default (`/ai`) | Save; applies to the next draft or run |
 | New server capability, credentials, approval, permissions, schema | Tested custom app | One batched Frappe Cloud release |
 
 ## Test and recover
 
 1. Read/export the current live document before editing. Keep the original as a backup.
-2. Use **Test instructions** in the playbook to generate from an invented scenario. It uses the connected ChatGPT allowance, but creates no meeting, task, review notification or customer email. Unsaved playbook changes are supported.
+2. Use **Test instructions** in the playbook to generate from an invented scenario. It counts toward the model connection's usage limits, but creates no meeting, task, review notification or customer email. Unsaved playbook changes are supported.
 3. Save a validated playbook when ready. Native change history records changes. To roll back, copy the previous values from that history into the form and save. Existing drafts retain the policy snapshot used for generation.
 4. UI changes live in the native Client Script. Export the script after a verified change. To roll back, restore the previous script backup and refresh. Disable this script to recover the original native record form; server approval protections remain active.
 5. Review failures using the per-draft notice, model, policy revision, linked meeting and supporting evidence. **Prepare draft again** retries waiting/failed drafts only. Queued emails are never regenerated or resent by the retry action.

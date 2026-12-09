@@ -98,9 +98,19 @@ def validate_graph(definition):
     if any(s['kind'] == 'run_ai_capability' or s['kind'] == 'erpnext' and s.get('operation') == 'run_ai_capability' for s in all_steps):
         for step in all_steps:
             if step['kind'] == 'send_email':
-                require(step.get('to') == 'joseph@questmediahub.com' and not step.get('cc') and not step.get('bcc'),
-                        'AI capability workflows may email Joseph internally only. Route customer drafts through human review.')
+                require(_internal_only(step.get('to')) and not step.get('cc') and not step.get('bcc'),
+                        'AI capability workflows may only email people on your own team. Route customer drafts through human review.')
     return deepcopy(definition)
+
+
+def _internal_only(to):
+    """Every recipient is one of our own people (an ERP user or our email domain)."""
+    try:
+        from quest_automations.chatgpt_connection import is_internal
+    except ImportError:  # pure-Python use without Frappe: nothing counts as internal
+        return False
+    addresses = [a.strip() for a in str(to or '').replace(';', ',').split(',') if a.strip()]
+    return bool(addresses) and all(is_internal(a) for a in addresses)
 
 
 def validate_condition(condition):
