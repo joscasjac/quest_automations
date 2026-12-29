@@ -794,8 +794,14 @@ def _ensure_capability(spec):
 # ------------------------------------------------------------------ words
 
 
+LANGUAGES = ('es', 'en', 'de')
+# What the AI falls back to when it can't tell the person's language, by _lang().
+FALLBACK_LANGUAGES = {'es': 'Spanish', 'en': 'English', 'de': 'German (formal "Sie")'}
+
+
 def _lang():
-	return 'es' if str(frappe.local.lang or '').startswith('es') else 'en'
+	lang = str(frappe.local.lang or '')
+	return next((code for code in LANGUAGES if lang.startswith(code)), 'en')
 
 
 def _t(key, *args):

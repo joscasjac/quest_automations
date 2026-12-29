@@ -1,0 +1,4395 @@
+# German translations for quest-automations-release.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the quest-automations-release project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: quest-automations-release VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-28 18:58+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: de\n"
+"Language-Team: de <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "AI assistant"
+msgstr "KI-Assistent"
+
+msgid "Working on"
+msgstr "Arbeit an"
+
+msgid "this workflow"
+msgstr "diesem Ablauf"
+
+msgid "New conversation"
+msgstr "Neue Unterhaltung"
+
+msgid "Close (Esc)"
+msgstr "Schließen (Esc)"
+
+msgid "Close"
+msgstr "Schließen"
+
+msgid "Conversation with the AI assistant"
+msgstr "Unterhaltung mit dem KI-Assistenten"
+
+msgid "The assistant uses your AI models. No model is available to you yet."
+msgstr "Der Assistent verwendet Ihre KI-Modelle. Für Sie ist noch kein Modell verfügbar."
+
+msgid "The assistant needs FAC Model Bridge. Ask your administrator to install it."
+msgstr "Der Assistent benötigt FAC Model Bridge. Bitten Sie Ihren Administrator, es zu installieren."
+
+msgid "Open AI Command Center"
+msgstr "KI-Zentrale öffnen"
+
+msgid "Describe it and I will build it"
+msgstr "Beschreiben Sie es, und ich baue es"
+
+msgid "Ask for any change to this workflow"
+msgstr "Bitten Sie um jede Änderung an diesem Ablauf"
+
+msgid "Triggers, steps, wording, waits, conditions. You see the list of changes first, and one click on Undo takes the whole thing back. Nothing is saved until you press Save."
+msgstr "Auslöser, Schritte, Formulierungen, Wartezeiten, Bedingungen. Sie sehen zuerst die Liste der Änderungen, und ein Klick auf „Rückgängig“ nimmt alles zurück. Nichts wird gespeichert, bis Sie auf „Speichern“ klicken."
+
+msgid "Stopped, nothing changed"
+msgstr "Gestoppt, nichts wurde geändert"
+
+msgid "A newer request replaced this question"
+msgstr "Eine neuere Anfrage hat diese Frage ersetzt"
+
+#, python-brace-format
+msgid "Apply ({0})"
+msgstr "Anwenden ({0})"
+
+msgid "Discard"
+msgstr "Verwerfen"
+
+msgid "The workflow changed since this was proposed. Ask again."
+msgstr "Der Ablauf hat sich seit diesem Vorschlag geändert. Fragen Sie erneut."
+
+#, python-brace-format
+msgid "Applied ({0})"
+msgstr "Angewendet ({0})"
+
+msgid "Undo"
+msgstr "Rückgängig"
+
+msgid "Press Save to keep it."
+msgstr "Klicken Sie auf „Speichern“, um es zu behalten."
+
+msgid "Discarded, nothing changed"
+msgstr "Verworfen, nichts wurde geändert"
+
+msgid "Undone, the workflow is back as it was"
+msgstr "Rückgängig gemacht, der Ablauf ist wieder wie zuvor"
+
+msgid "A newer request replaced this proposal, nothing changed"
+msgstr "Eine neuere Anfrage hat diesen Vorschlag ersetzt, nichts wurde geändert"
+
+msgid "From an earlier visit, nothing changed"
+msgstr "Von einem früheren Besuch, nichts wurde geändert"
+
+msgid "Cancel"
+msgstr "Abbrechen"
+
+msgid "Message to the AI assistant"
+msgstr "Nachricht an den KI-Assistenten"
+
+msgid "Send (Enter)"
+msgstr "Senden (Eingabe)"
+
+msgid "Type your answer…"
+msgstr "Geben Sie Ihre Antwort ein…"
+
+msgid "What should change here?"
+msgstr "Was soll sich hier ändern?"
+
+msgid "Describe the automation you want…"
+msgstr "Beschreiben Sie die gewünschte Automatisierung…"
+
+msgid "Ask for any change to this workflow…"
+msgstr "Bitten Sie um jede Änderung an diesem Ablauf…"
+
+msgid "Something went wrong. Try again."
+msgstr "Etwas ist schiefgelaufen. Versuchen Sie es erneut."
+
+msgid "The AI took too long. Try again."
+msgstr "Die KI hat zu lange gebraucht. Versuchen Sie es erneut."
+
+msgid "Reading the workflow…"
+msgstr "Ablauf wird gelesen…"
+
+msgid "When a new lead comes in, create a call task for its owner"
+msgstr "Wenn ein neuer Interessent eingeht, eine Anrufaufgabe für den Verantwortlichen erstellen"
+
+msgid "Every Monday, remind me of deals with no activity"
+msgstr "Jeden Montag an Deals ohne Aktivität erinnern"
+
+msgid "When a booking is completed, have the AI summarize the notes"
+msgstr "Wenn eine Buchung abgeschlossen ist, die Notizen von der KI zusammenfassen lassen"
+
+msgid "Explain what this workflow does"
+msgstr "Erklären, was dieser Ablauf tut"
+
+msgid "Add a reminder one day later"
+msgstr "Eine Erinnerung einen Tag später hinzufügen"
+
+msgid "Notify me when it finishes"
+msgstr "Mich benachrichtigen, wenn er fertig ist"
+
+msgid "Make the messages friendlier"
+msgstr "Die Nachrichten freundlicher formulieren"
+
+msgid "Model"
+msgstr "Modell"
+
+#, python-brace-format
+msgid "Model: {0}"
+msgstr "Modell: {0}"
+
+msgid "Use the default model"
+msgstr "Standardmodell verwenden"
+
+msgid "Thinking"
+msgstr "Denken"
+
+msgid "Could not switch models. Try again."
+msgstr "Das Modell konnte nicht gewechselt werden. Versuchen Sie es erneut."
+
+msgid "Default"
+msgstr "Standard"
+
+msgid "Minimal"
+msgstr "Minimal"
+
+msgid "Medium"
+msgstr "Mittel"
+
+msgid "High"
+msgstr "Hoch"
+
+msgid "Extra high"
+msgstr "Sehr hoch"
+
+msgid "Max"
+msgstr "Maximal"
+
+msgid "Shared with everyone"
+msgstr "Für alle freigegeben"
+
+msgid "Your connections"
+msgstr "Ihre Verbindungen"
+
+msgid "Choose a model that is available to you."
+msgstr "Wählen Sie ein Modell, das Ihnen zur Verfügung steht."
+
+msgid "This model does not offer that thinking level."
+msgstr "Dieses Modell bietet diese Denkstufe nicht."
+
+msgid "Choose an AI model in the AI Command Center (/ai) first."
+msgstr "Wählen Sie zuerst ein KI-Modell in der KI-Zentrale (/ai)."
+
+msgid "Your model provider says the usage limit is reached. Try again later or pick another model."
+msgstr "Ihr Modellanbieter meldet, dass das Nutzungslimit erreicht ist. Versuchen Sie es später erneut oder wählen Sie ein anderes Modell."
+
+msgid "Your model provider rejected the connection. Reconnect it in the AI Command Center (/ai)."
+msgstr "Ihr Modellanbieter hat die Verbindung abgelehnt. Verbinden Sie sie in der KI-Zentrale (/ai) erneut."
+
+msgid "Your model provider did not answer. Wait a minute and try again."
+msgstr "Ihr Modellanbieter hat nicht geantwortet. Warten Sie eine Minute und versuchen Sie es erneut."
+
+msgid "The AI returned an unreadable answer. Try rephrasing."
+msgstr "Die KI hat eine unlesbare Antwort zurückgegeben. Formulieren Sie es anders."
+
+#, python-brace-format
+msgid "Added {0} steps"
+msgstr "{0} Schritte hinzugefügt"
+
+msgid "Changed a step"
+msgstr "Einen Schritt geändert"
+
+#, python-brace-format
+msgid "Changed {0}"
+msgstr "{0} geändert"
+
+#, python-brace-format
+msgid "Removed {0}"
+msgstr "{0} entfernt"
+
+msgid "a step"
+msgstr "einen Schritt"
+
+#, python-brace-format
+msgid "Moved {0}"
+msgstr "{0} verschoben"
+
+#, python-brace-format
+msgid "Some steps read fields that {0} does not have: {1}. Check those steps."
+msgstr "Einige Schritte lesen Felder, die {0} nicht hat: {1}. Prüfen Sie diese Schritte."
+
+msgid "Changed when it starts"
+msgstr "Den Startzeitpunkt geändert"
+
+msgid "Added another way to start it"
+msgstr "Eine weitere Startmöglichkeit hinzugefügt"
+
+msgid "Removed a trigger"
+msgstr "Einen Auslöser entfernt"
+
+#, python-brace-format
+msgid "Renamed it to {0}"
+msgstr "In {0} umbenannt"
+
+msgid "Changed the description"
+msgstr "Die Beschreibung geändert"
+
+msgid "Type a request first."
+msgstr "Geben Sie zuerst eine Anfrage ein."
+
+msgid "That message is too long. Keep it under 4,000 characters."
+msgstr "Diese Nachricht ist zu lang. Halten Sie sie unter 4.000 Zeichen."
+
+msgid "Writing…"
+msgstr "Wird geschrieben…"
+
+msgid "Thinking…"
+msgstr "Denkt nach…"
+
+msgid "Fixing the changes…"
+msgstr "Änderungen werden korrigiert…"
+
+msgid "Checking the changes…"
+msgstr "Änderungen werden geprüft…"
+
+#, python-brace-format
+msgid "Not done: {0}"
+msgstr "Nicht erledigt: {0}"
+
+msgid "Waiting for the AI…"
+msgstr "Warten auf die KI…"
+
+msgid "This answer expired. Ask again."
+msgstr "Diese Antwort ist abgelaufen. Fragen Sie erneut."
+
+msgid "This proposal expired. Ask again."
+msgstr "Dieser Vorschlag ist abgelaufen. Fragen Sie erneut."
+
+msgid "Deal"
+msgstr "Deal"
+
+msgid "Project"
+msgstr "Projekt"
+
+msgid "Task"
+msgstr "Aufgabe"
+
+msgid "Company"
+msgstr "Unternehmen"
+
+msgid "Contact"
+msgstr "Kontakt"
+
+msgid "Note"
+msgstr "Notiz"
+
+msgid "Created"
+msgstr "Erstellt"
+
+msgid "Updated"
+msgstr "Aktualisiert"
+
+msgid "Stage changed"
+msgstr "Phase geändert"
+
+msgid "Status changed"
+msgstr "Status geändert"
+
+msgid "Qualified"
+msgstr "Qualifiziert"
+
+msgid "Meeting"
+msgstr "Besprechung"
+
+msgid "Proposal"
+msgstr "Vorschlag"
+
+msgid "Negotiation"
+msgstr "Verhandlung"
+
+msgid "Closed won"
+msgstr "Abgeschlossen (gewonnen)"
+
+msgid "Closed lost"
+msgstr "Abgeschlossen (verloren)"
+
+msgid "Planned"
+msgstr "Geplant"
+
+msgid "Active"
+msgstr "Aktiv"
+
+msgid "On hold"
+msgstr "Pausiert"
+
+msgid "Completed"
+msgstr "Abgeschlossen"
+
+msgid "Archived"
+msgstr "Archiviert"
+
+msgid "Backlog"
+msgstr "Ausstehend"
+
+msgid "To do"
+msgstr "Zu erledigen"
+
+msgid "In progress"
+msgstr "In Arbeit"
+
+msgid "Blocked"
+msgstr "Blockiert"
+
+msgid "Done"
+msgstr "Erledigt"
+
+msgid "Canceled"
+msgstr "Storniert"
+
+msgid "Minutes"
+msgstr "Minuten"
+
+msgid "Hours"
+msgstr "Stunden"
+
+msgid "Days"
+msgstr "Tage"
+
+msgid "Company name"
+msgstr "Unternehmensname"
+
+msgid "Industry"
+msgstr "Branche"
+
+msgid "Description"
+msgstr "Beschreibung"
+
+msgid "Domain"
+msgstr "Domain"
+
+msgid "Contact name"
+msgstr "Kontaktname"
+
+msgid "Email"
+msgstr "E-Mail"
+
+msgid "Title"
+msgstr "Titel"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Tags"
+msgstr "Tags"
+
+msgid "Deal name"
+msgstr "Deal-Name"
+
+msgid "Stage"
+msgstr "Phase"
+
+msgid "Amount"
+msgstr "Betrag"
+
+msgid "Currency"
+msgstr "Währung"
+
+msgid "Project name"
+msgstr "Projektname"
+
+msgid "Task title"
+msgstr "Aufgabentitel"
+
+msgid "Priority"
+msgstr "Priorität"
+
+msgid "Note title"
+msgstr "Notiztitel"
+
+msgid "Body"
+msgstr "Inhalt"
+
+msgid "ERPNext / Webhook Status"
+msgstr "ERPNext / Webhook-Status"
+
+msgid "ERPNext / Webhook Customer"
+msgstr "ERPNext / Webhook-Kunde"
+
+msgid "ERPNext DocType"
+msgstr "ERPNext-DocType"
+
+msgid "Current Day of Week"
+msgstr "Aktueller Wochentag"
+
+msgid "Contact Name"
+msgstr "Kontaktname"
+
+msgid "Contact Email"
+msgstr "Kontakt-E-Mail"
+
+msgid "Contact Title"
+msgstr "Kontakttitel"
+
+msgid "Company Name"
+msgstr "Unternehmensname"
+
+msgid "Opportunity Stage"
+msgstr "Opportunity-Phase"
+
+msgid "Task Status"
+msgstr "Aufgabenstatus"
+
+msgid "Is"
+msgstr "Ist"
+
+msgid "Is not"
+msgstr "Ist nicht"
+
+msgid "Contains"
+msgstr "Enthält"
+
+msgid "Does not contain"
+msgstr "Enthält nicht"
+
+msgid "Is empty"
+msgstr "Ist leer"
+
+msgid "Is not empty"
+msgstr "Ist nicht leer"
+
+msgid "Run AI Capability"
+msgstr "KI-Funktion ausführen"
+
+msgid "Run a published AI capability with mapped inputs and a structured result."
+msgstr "Eine veröffentlichte KI-Funktion mit zugeordneten Eingaben ausführen und ein strukturiertes Ergebnis erhalten."
+
+msgid "AI"
+msgstr "KI"
+
+msgid "API request"
+msgstr "API-Anfrage"
+
+msgid "Call an API with a URL, method, headers, and body."
+msgstr "Eine API mit URL, Methode, Headern und Body aufrufen."
+
+msgid "Get document"
+msgstr "Dokument abrufen"
+
+msgid "Fetch any ERPNext document and use its fields in later actions."
+msgstr "Ein beliebiges ERPNext-Dokument abrufen und seine Felder in späteren Aktionen verwenden."
+
+msgid "Run Code"
+msgstr "Code ausführen"
+
+msgid "Transform incoming data and return a result."
+msgstr "Eingehende Daten umwandeln und ein Ergebnis zurückgeben."
+
+msgid "Flow"
+msgstr "Flow"
+
+msgid "ERPNext document"
+msgstr "ERPNext-Dokument"
+
+msgid "Read, create, update, or approve a document."
+msgstr "Ein Dokument lesen, erstellen, aktualisieren oder genehmigen."
+
+msgid "Create note"
+msgstr "Notiz erstellen"
+
+msgid "Write a CRM note linked to a record."
+msgstr "Eine CRM-Notiz schreiben, die mit einem Datensatz verknüpft ist."
+
+msgid "Records"
+msgstr "Datensätze"
+
+msgid "Create task"
+msgstr "Aufgabe erstellen"
+
+msgid "Open a follow-up task with an optional due offset."
+msgstr "Eine Folgeaufgabe mit optionalem Fälligkeitsversatz anlegen."
+
+msgid "Update record"
+msgstr "Datensatz aktualisieren"
+
+msgid "Change a safe whitelisted field on a CRM record."
+msgstr "Ein zulässiges, freigegebenes Feld eines CRM-Datensatzes ändern."
+
+msgid "Send email"
+msgstr "E-Mail senden"
+
+msgid "Send a one-recipient notification email."
+msgstr "Eine Benachrichtigungs-E-Mail an einen Empfänger senden."
+
+msgid "Communication"
+msgstr "Kommunikation"
+
+msgid "Send notification"
+msgstr "Benachrichtigung senden"
+
+msgid "Record an activity or queue a Slack alert."
+msgstr "Eine Aktivität erfassen oder eine Slack-Meldung in die Warteschlange stellen."
+
+msgid "Log event"
+msgstr "Ereignis protokollieren"
+
+msgid "Write an audit entry when the workflow runs."
+msgstr "Einen Prüfeintrag schreiben, wenn der Ablauf läuft."
+
+msgid "Condition (If / Else)"
+msgstr "Bedingung (Wenn / Sonst)"
+
+msgid "Route documents through named branches."
+msgstr "Dokumente über benannte Zweige leiten."
+
+msgid "Wait"
+msgstr "Warten"
+
+msgid "Pause before continuing to the next action."
+msgstr "Pausieren, bevor es mit der nächsten Aktion weitergeht."
+
+msgid "Go To"
+msgstr "Gehe zu"
+
+msgid "Jump to another action in this workflow."
+msgstr "Zu einer anderen Aktion in diesem Ablauf springen."
+
+msgid "No operation"
+msgstr "Keine Operation"
+
+msgid "Keep a placeholder step in the version."
+msgstr "Einen Platzhalterschritt in der Version behalten."
+
+msgid "Pulse task created"
+msgstr "Pulse-Aufgabe erstellt"
+
+msgid "Start from a permission-checked Task event."
+msgstr "Mit einem berechtigungsgeprüften Aufgabenereignis starten."
+
+msgid "Pulse task updated"
+msgstr "Pulse-Aufgabe aktualisiert"
+
+msgid "Pulse task completed"
+msgstr "Pulse-Aufgabe abgeschlossen"
+
+msgid "Pulse project created"
+msgstr "Pulse-Projekt erstellt"
+
+msgid "Start from a permission-checked Project event."
+msgstr "Mit einem berechtigungsgeprüften Projektereignis starten."
+
+msgid "Pulse project updated"
+msgstr "Pulse-Projekt aktualisiert"
+
+msgid "Pulse task assigned"
+msgstr "Pulse-Aufgabe zugewiesen"
+
+msgid "Start from a permission-checked ToDo event."
+msgstr "Mit einem berechtigungsgeprüften ToDo-Ereignis starten."
+
+msgid "Pulse due or overdue reminder"
+msgstr "Pulse-Erinnerung für fällige oder überfällige Aufgaben"
+
+msgid "Start from a permission-checked Pulse Notification event."
+msgstr "Mit einem berechtigungsgeprüften Pulse-Benachrichtigungsereignis starten."
+
+msgid "Pulse mention"
+msgstr "Pulse-Erwähnung"
+
+msgid "Pulse task comment"
+msgstr "Pulse-Aufgabenkommentar"
+
+msgid "Start from a permission-checked Pulse Comment event."
+msgstr "Mit einem berechtigungsgeprüften Pulse-Kommentarereignis starten."
+
+msgid "Pulse module updated"
+msgstr "Pulse-Modul aktualisiert"
+
+msgid "Start from a permission-checked Pulse Module event."
+msgstr "Mit einem berechtigungsgeprüften Pulse-Modulereignis starten."
+
+msgid "Pulse module membership changed"
+msgstr "Pulse-Modulmitgliedschaft geändert"
+
+msgid "Start from a permission-checked Pulse Activity Log event."
+msgstr "Mit einem berechtigungsgeprüften Pulse-Aktivitätsprotokollereignis starten."
+
+msgid "Pulse page updated"
+msgstr "Pulse-Seite aktualisiert"
+
+msgid "Start from a permission-checked Pulse Document event."
+msgstr "Mit einem berechtigungsgeprüften Pulse-Dokumentereignis starten."
+
+msgid "Pulse request submitted"
+msgstr "Pulse-Anfrage eingereicht"
+
+msgid "Start from a permission-checked Pulse Request event."
+msgstr "Mit einem berechtigungsgeprüften Pulse-Anfrageereignis starten."
+
+msgid "Pulse request reviewed"
+msgstr "Pulse-Anfrage geprüft"
+
+msgid "Pulse approval decision"
+msgstr "Pulse-Genehmigungsentscheidung"
+
+msgid "Start from a permission-checked Pulse Task Approval event."
+msgstr "Mit einem berechtigungsgeprüften Pulse-Aufgabengenehmigungsereignis starten."
+
+msgid "Pulse delivery handoff"
+msgstr "Pulse-Lieferübergabe"
+
+msgid "Start from a permission-checked Pulse Business Handoff event."
+msgstr "Mit einem berechtigungsgeprüften Pulse-Geschäftsübergabeereignis starten."
+
+msgid "Pulse external discussion"
+msgstr "Pulse-Externe Diskussion"
+
+msgid "Start from a permission-checked Pulse External Comment event."
+msgstr "Mit einem berechtigungsgeprüften Pulse-Ereignis für externe Kommentare starten."
+
+msgid "Sales order submitted"
+msgstr "Auftrag gebucht"
+
+msgid "Start from a permission-checked Sales Order event."
+msgstr "Mit einem berechtigungsgeprüften Auftragsereignis starten."
+
+msgid "CRM deal updated"
+msgstr "CRM-Deal aktualisiert"
+
+msgid "Start from a permission-checked CRM Deal event."
+msgstr "Mit einem berechtigungsgeprüften CRM-Deal-Ereignis starten."
+
+msgid "Incoming webhook"
+msgstr "Eingehender Webhook"
+
+msgid "Receive JSON from another app."
+msgstr "JSON von einer anderen App empfangen."
+
+msgid "ERPNext document event"
+msgstr "ERPNext-Dokumentereignis"
+
+msgid "Start on an ERPNext document event."
+msgstr "Bei einem ERPNext-Dokumentereignis starten."
+
+msgid "Contact Changed"
+msgstr "Kontakt geändert"
+
+msgid "Runs when a contact record is updated."
+msgstr "Läuft, wenn ein Kontaktdatensatz aktualisiert wird."
+
+msgid "Contact Created"
+msgstr "Kontakt erstellt"
+
+msgid "Runs when a new contact is added."
+msgstr "Läuft, wenn ein neuer Kontakt hinzugefügt wird."
+
+msgid "Note Added"
+msgstr "Notiz hinzugefügt"
+
+msgid "Runs when a note is added."
+msgstr "Läuft, wenn eine Notiz hinzugefügt wird."
+
+msgid "Note Changed"
+msgstr "Notiz geändert"
+
+msgid "Runs when a note is updated."
+msgstr "Läuft, wenn eine Notiz aktualisiert wird."
+
+msgid "Task Added"
+msgstr "Aufgabe hinzugefügt"
+
+msgid "Runs when a task is added."
+msgstr "Läuft, wenn eine Aufgabe hinzugefügt wird."
+
+msgid "Task Completed"
+msgstr "Aufgabe abgeschlossen"
+
+msgid "Runs when a task status changes."
+msgstr "Läuft, wenn sich der Status einer Aufgabe ändert."
+
+msgid "Custom Date Reminder"
+msgstr "Individuelle Datumserinnerung"
+
+msgid "Run it on a recurring interval."
+msgstr "In einem wiederkehrenden Intervall ausführen."
+
+msgid "Date & time"
+msgstr "Datum und Uhrzeit"
+
+msgid "Launch manually"
+msgstr "Manuell starten"
+
+msgid "Run it intentionally from the workflow page."
+msgstr "Gezielt von der Ablaufseite aus ausführen."
+
+msgid "Opportunity Created"
+msgstr "Opportunity erstellt"
+
+msgid "Runs when an opportunity is created for a contact."
+msgstr "Läuft, wenn für einen Kontakt eine Opportunity erstellt wird."
+
+msgid "Opportunities"
+msgstr "Chancen"
+
+msgid "Opportunity Stage Changed"
+msgstr "Opportunity-Phase geändert"
+
+msgid "Runs when a deal moves to another stage."
+msgstr "Läuft, wenn ein Deal in eine andere Phase wechselt."
+
+msgid "Workflows"
+msgstr "Abläufe"
+
+msgid "Automations sorted by the last change."
+msgstr "Automatisierungen, sortiert nach der letzten Änderung."
+
+msgid "New Workflow"
+msgstr "Neuer Ablauf"
+
+msgid "Build with AI"
+msgstr "Mit KI erstellen"
+
+msgid "Name"
+msgstr "Name"
+
+msgid "Trigger"
+msgstr "Auslöser"
+
+msgid "Runs"
+msgstr "Ausführungen"
+
+msgid "Last update"
+msgstr "Letzte Aktualisierung"
+
+msgid "Loading..."
+msgstr "Wird geladen..."
+
+msgid "No workflows yet"
+msgstr "Noch keine Abläufe"
+
+msgid "No description"
+msgstr "Keine Beschreibung"
+
+msgid "Workflow name is required."
+msgstr "Ein Ablaufname ist erforderlich."
+
+msgid "Workflow trigger is required."
+msgstr "Ein Ablaufauslöser ist erforderlich."
+
+msgid "Workflow failed validation."
+msgstr "Die Prüfung des Ablaufs ist fehlgeschlagen."
+
+msgid "Could not change workflow status."
+msgstr "Der Status des Ablaufs konnte nicht geändert werden."
+
+msgid "Could not start workflow run."
+msgstr "Die Ablaufausführung konnte nicht gestartet werden."
+
+msgid "Loading workflow..."
+msgstr "Ablauf wird geladen..."
+
+msgid "Workflow not found"
+msgstr "Ablauf nicht gefunden"
+
+msgid "Back to Workflows"
+msgstr "Zurück zu Abläufe"
+
+msgid "Deleting removes this workflow, its webhook endpoints, captured samples, schedules, versions, and run history."
+msgstr "Beim Löschen werden dieser Ablauf, seine Webhook-Endpunkte, erfasste Beispiele, Zeitpläne, Versionen und der Ausführungsverlauf entfernt."
+
+msgid "Delete this workflow and all its stored automation records? This cannot be undone."
+msgstr "Diesen Ablauf und alle zugehörigen gespeicherten Automatisierungsdatensätze löschen? Dies kann nicht rückgängig gemacht werden."
+
+msgid "Delete workflow"
+msgstr "Ablauf löschen"
+
+#, python-brace-format
+msgid "Delete the workflow «{0}» with its webhook endpoints, captured samples, schedules, versions and run history? This cannot be undone."
+msgstr "Den Ablauf „{0}“ mit seinen Webhook-Endpunkten, erfassten Beispielen, Zeitplänen, Versionen und dem Ausführungsverlauf löschen? Dies kann nicht rückgängig gemacht werden."
+
+#, python-brace-format
+msgid "Delete the workflow «{0}»"
+msgstr "Den Ablauf „{0}“ löschen"
+
+#, python-brace-format
+msgid "Remove the trigger «{0}»? Its webhook address, captured samples and schedule are deleted too. This cannot be undone."
+msgstr "Den Auslöser „{0}“ entfernen? Seine Webhook-Adresse, erfasste Beispiele und der Zeitplan werden ebenfalls gelöscht. Dies kann nicht rückgängig gemacht werden."
+
+#, python-brace-format
+msgid "Remove the trigger «{0}»?"
+msgstr "Den Auslöser „{0}“ entfernen?"
+
+msgid "Enrollment History"
+msgstr "Anmeldeverlauf"
+
+msgid "Execution Logs"
+msgstr "Ausführungsprotokolle"
+
+msgid "Untitled workflow"
+msgstr "Unbenannter Ablauf"
+
+msgid "Edit workflow settings"
+msgstr "Ablaufeinstellungen bearbeiten"
+
+msgid "Refresh workflow builder"
+msgstr "Ablauf-Builder aktualisieren"
+
+msgid "Save"
+msgstr "Speichern"
+
+msgid "Builder"
+msgstr "Builder"
+
+msgid "Settings"
+msgstr "Einstellungen"
+
+msgid "Test Workflow"
+msgstr "Ablauf testen"
+
+msgid "Draft"
+msgstr "Entwurf"
+
+msgid "Publish"
+msgstr "Veröffentlichen"
+
+msgid "draft"
+msgstr "Entwurf"
+
+#, python-brace-format
+msgid "{0} options"
+msgstr "{0} Optionen"
+
+msgid "Disconnect Go To"
+msgstr "„Gehe zu“ trennen"
+
+msgid "Actions"
+msgstr "Aktionen"
+
+msgid "Close actions menu"
+msgstr "Aktionsmenü schließen"
+
+msgid "Notes"
+msgstr "Notizen"
+
+msgid "No notes yet"
+msgstr "Noch keine Notizen"
+
+msgid "Copy"
+msgstr "Kopieren"
+
+msgid "Copy Action"
+msgstr "Aktion kopieren"
+
+msgid "Copy All Actions From Here"
+msgstr "Alle Aktionen ab hier kopieren"
+
+msgid "Paste Below"
+msgstr "Darunter einfügen"
+
+msgid "Move"
+msgstr "Verschieben"
+
+msgid "Move Action"
+msgstr "Aktion verschieben"
+
+msgid "Move All Actions From Here"
+msgstr "Alle Aktionen ab hier verschieben"
+
+msgid "Set Go To Destination"
+msgstr "Ziel für „Gehe zu“ festlegen"
+
+msgid "Disconnect Goto"
+msgstr "„Gehe zu“ trennen"
+
+msgid "Delete"
+msgstr "Löschen"
+
+msgid "Delete Action"
+msgstr "Aktion löschen"
+
+msgid "Delete Trigger"
+msgstr "Auslöser löschen"
+
+#, python-brace-format
+msgid "Move here after {0}"
+msgstr "Hierher verschieben nach {0}"
+
+msgid "Move Here"
+msgstr "Hierher verschieben"
+
+#, python-brace-format
+msgid "Add step after {0}"
+msgstr "Schritt nach {0} hinzufügen"
+
+#, python-brace-format
+msgid "Paste after {0}"
+msgstr "Nach {0} einfügen"
+
+msgid "Paste here"
+msgstr "Hier einfügen"
+
+#, python-brace-format
+msgid "Trigger {0}"
+msgstr "Auslöser {0}"
+
+msgid "Add New Trigger"
+msgstr "Neuen Auslöser hinzufügen"
+
+msgid "Start this workflow another way"
+msgstr "Diesen Ablauf auf andere Weise starten"
+
+msgid "Choose how this workflow starts"
+msgstr "Wählen Sie, wie dieser Ablauf startet"
+
+#, python-brace-format
+msgid "Action {0}"
+msgstr "Aktion {0}"
+
+msgid "Branch"
+msgstr "Zweig"
+
+msgid "None"
+msgstr "Keine"
+
+msgid "When none of the conditions are met"
+msgstr "Wenn keine der Bedingungen erfüllt ist"
+
+#, python-brace-format
+msgid "Any of {0} conditions match"
+msgstr "Eine von {0} Bedingungen trifft zu"
+
+#, python-brace-format
+msgid "All of {0} conditions match"
+msgstr "Alle {0} Bedingungen treffen zu"
+
+#, python-brace-format
+msgid "If {0} {1}"
+msgstr "Wenn {0} {1}"
+
+#, python-brace-format
+msgid "If {0} {1} \"{2}\""
+msgstr "Wenn {0} {1} \"{2}\""
+
+msgid "value"
+msgstr "Wert"
+
+msgid "Search Actions"
+msgstr "Aktionen suchen"
+
+msgid "Search Triggers"
+msgstr "Auslöser suchen"
+
+msgid "No matches"
+msgstr "Keine Treffer"
+
+msgid "Soon"
+msgstr "Demnächst"
+
+msgid "Workflow settings"
+msgstr "Ablaufeinstellungen"
+
+msgid "Select a trigger or action to edit its settings."
+msgstr "Wählen Sie einen Auslöser oder eine Aktion, um die Einstellungen zu bearbeiten."
+
+msgid "Add action"
+msgstr "Aktion hinzufügen"
+
+msgid "Search actions and flow blocks."
+msgstr "Aktionen und Ablaufblöcke suchen."
+
+msgid "Workflow Trigger"
+msgstr "Ablaufauslöser"
+
+msgid "Adds a workflow trigger and enrolls matching records into the workflow."
+msgstr "Fügt einen Ablaufauslöser hinzu und nimmt passende Datensätze in den Ablauf auf."
+
+msgid "Trigger settings"
+msgstr "Auslöser-Einstellungen"
+
+msgid "Choose how the workflow starts."
+msgstr "Wählen Sie, wie der Ablauf startet."
+
+msgid "Action settings"
+msgstr "Aktionseinstellungen"
+
+msgid "Configure the selected action."
+msgstr "Die gewählte Aktion konfigurieren."
+
+msgid "Every"
+msgstr "Alle"
+
+msgid "Filters"
+msgstr "Filter"
+
+msgid "AND filters: all conditions must match."
+msgstr "UND-Filter: Alle Bedingungen müssen zutreffen."
+
+msgid "Add"
+msgstr "Hinzufügen"
+
+msgid "No filters"
+msgstr "Keine Filter"
+
+msgid "Trigger filter field"
+msgstr "Auslöser-Filterfeld"
+
+msgid "Remove trigger filter"
+msgstr "Auslöser-Filter entfernen"
+
+msgid "Trigger filter operator"
+msgstr "Auslöser-Filteroperator"
+
+msgid "Value"
+msgstr "Wert"
+
+msgid "Trigger filter value"
+msgstr "Auslöser-Filterwert"
+
+msgid "Action"
+msgstr "Aktion"
+
+msgid "Action type"
+msgstr "Aktionstyp"
+
+msgid "Step name"
+msgstr "Schrittname"
+
+msgid "Up"
+msgstr "Nach oben"
+
+msgid "Down"
+msgstr "Nach unten"
+
+msgid "Wait for"
+msgstr "Warten auf"
+
+msgid "Unit"
+msgstr "Einheit"
+
+msgid "Wait unit"
+msgstr "Wartezeit-Einheit"
+
+msgid "Conditional logic"
+msgstr "Bedingte Logik"
+
+msgid "Route actions using conditions"
+msgstr "Aktionen anhand von Bedingungen leiten"
+
+msgid "Scenario recipe"
+msgstr "Szenario-Rezept"
+
+msgid "Branches"
+msgstr "Zweige"
+
+#, python-brace-format
+msgid "Branch {0} name"
+msgstr "Name von Zweig {0}"
+
+#, python-brace-format
+msgid "Delete branch {0}"
+msgstr "Zweig {0} löschen"
+
+msgid "Add Branch"
+msgstr "Zweig hinzufügen"
+
+msgid "Else Branch"
+msgstr "Sonst-Zweig"
+
+msgid "None branch label"
+msgstr "Bezeichnung des Keine-Zweigs"
+
+msgid "Destination"
+msgstr "Ziel"
+
+msgid "Select destination"
+msgstr "Ziel auswählen"
+
+#, python-brace-format
+msgid "Action {0}: {1}"
+msgstr "Aktion {0}: {1}"
+
+msgid "Go To destination"
+msgstr "Ziel für „Gehe zu“"
+
+msgid "Message"
+msgstr "Nachricht"
+
+msgid "Log message"
+msgstr "Protokollnachricht"
+
+msgid "Note body"
+msgstr "Notizinhalt"
+
+msgid "Task description"
+msgstr "Aufgabenbeschreibung"
+
+msgid "Due offset"
+msgstr "Fälligkeitsversatz"
+
+msgid "Days from run"
+msgstr "Tage ab Ausführung"
+
+msgid "Object"
+msgstr "Objekt"
+
+msgid "Update record type"
+msgstr "Datensatztyp aktualisieren"
+
+msgid "Field"
+msgstr "Feld"
+
+msgid "Update field"
+msgstr "Feld aktualisieren"
+
+msgid "Fixed record id"
+msgstr "Feste Datensatz-ID"
+
+msgid "Paste a Convex record id"
+msgstr "Eine Convex-Datensatz-ID einfügen"
+
+msgid "Channel"
+msgstr "Kanal"
+
+msgid "Activity"
+msgstr "Aktivität"
+
+msgid "Notification channel"
+msgstr "Benachrichtigungskanal"
+
+msgid "Notification message"
+msgstr "Benachrichtigungstext"
+
+msgid "Deal stage"
+msgstr "Deal-Phase"
+
+msgid "Project status"
+msgstr "Projektstatus"
+
+msgid "Task status"
+msgstr "Aufgabenstatus"
+
+msgid "Name the recipe and keep a short internal note for the workflow list."
+msgstr "Benennen Sie das Rezept und halten Sie eine kurze interne Notiz für die Ablaufliste fest."
+
+msgid "Recipe name"
+msgstr "Rezeptname"
+
+msgid "What this workflow does"
+msgstr "Was dieser Ablauf tut"
+
+msgid "Select a workflow"
+msgstr "Einen Ablauf auswählen"
+
+msgid "No runs recorded"
+msgstr "Keine Ausführungen aufgezeichnet"
+
+#, python-brace-format
+msgid "{0} run"
+msgstr "{0} Ausführung(en)"
+
+msgid "No output"
+msgstr "Keine Ausgabe"
+
+msgid "Versions"
+msgstr "Versionen"
+
+msgid "No versions recorded"
+msgstr "Keine Versionen aufgezeichnet"
+
+#, python-brace-format
+msgid "{0} actions"
+msgstr "{0} Aktionen"
+
+msgid "Paused"
+msgstr "Pausiert"
+
+msgid "Queued"
+msgstr "In der Warteschlange"
+
+msgid "Running"
+msgstr "Läuft"
+
+msgid "Succeeded"
+msgstr "Erfolgreich"
+
+msgid "Failed"
+msgstr "Fehlgeschlagen"
+
+#, python-brace-format
+msgid "New Workflow : {0}"
+msgstr "Neuer Ablauf : {0}"
+
+msgid "Outgoing webhook"
+msgstr "Ausgehender Webhook"
+
+msgid "Workflow note"
+msgstr "Ablaufnotiz"
+
+msgid "Workflow task"
+msgstr "Ablaufaufgabe"
+
+msgid "Workflow notification."
+msgstr "Ablaufbenachrichtigung."
+
+msgid "Workflow notification"
+msgstr "Ablaufbenachrichtigung"
+
+msgid "This workflow sent an email."
+msgstr "Dieser Ablauf hat eine E-Mail gesendet."
+
+msgid "If / Else"
+msgstr "Wenn / Sonst"
+
+msgid "Record workflow event"
+msgstr "Ablaufereignis erfassen"
+
+msgid "Workflow executed."
+msgstr "Ablauf ausgeführt."
+
+msgid "1 day"
+msgstr "1 Tag"
+
+#, python-brace-format
+msgid "{0} days"
+msgstr "{0} Tage"
+
+msgid "1 hour"
+msgstr "1 Stunde"
+
+#, python-brace-format
+msgid "{0} hours"
+msgstr "{0} Stunden"
+
+msgid "1 minute"
+msgstr "1 Minute"
+
+#, python-brace-format
+msgid "{0} minutes"
+msgstr "{0} Minuten"
+
+msgid "Workflow supports up to 8 triggers."
+msgstr "Ein Ablauf unterstützt bis zu 8 Auslöser."
+
+#, python-brace-format
+msgid "{0} schedule interval must be at least 5 minutes."
+msgstr "Das Zeitplanintervall von {0} muss mindestens 5 Minuten betragen."
+
+#, python-brace-format
+msgid "{0} stage/status changes only apply to deals, projects, or tasks."
+msgstr "Phasen- oder Statusänderungen bei {0} gelten nur für Deals, Projekte oder Aufgaben."
+
+#, python-brace-format
+msgid "{0} supports up to 10 filters."
+msgstr "{0} unterstützt bis zu 10 Filter."
+
+#, python-brace-format
+msgid "{0} filter {1} needs a field."
+msgstr "Filter {1} von {0} benötigt ein Feld."
+
+#, python-brace-format
+msgid "{0} filter {1} needs a value."
+msgstr "Filter {1} von {0} benötigt einen Wert."
+
+msgid "Add at least one action before testing or publishing."
+msgstr "Fügen Sie mindestens eine Aktion hinzu, bevor Sie testen oder veröffentlichen."
+
+#, python-brace-format
+msgid "{0} needs a name."
+msgstr "{0} benötigt einen Namen."
+
+#, python-brace-format
+msgid "{0} needs a log message."
+msgstr "{0} benötigt eine Protokollnachricht."
+
+#, python-brace-format
+msgid "{0} needs note content."
+msgstr "{0} benötigt einen Notizinhalt."
+
+#, python-brace-format
+msgid "{0} needs a task title."
+msgstr "{0} benötigt einen Aufgabentitel."
+
+#, python-brace-format
+msgid "{0} due offset must be between 0 and 3650 days."
+msgstr "Der Fälligkeitsversatz von {0} muss zwischen 0 und 3650 Tagen liegen."
+
+#, python-brace-format
+msgid "{0} targets an unsupported field."
+msgstr "{0} zielt auf ein nicht unterstütztes Feld."
+
+#, python-brace-format
+msgid "{0} needs a record id."
+msgstr "{0} benötigt eine Datensatz-ID."
+
+#, python-brace-format
+msgid "{0} needs a value."
+msgstr "{0} benötigt einen Wert."
+
+#, python-brace-format
+msgid "{0} needs a notification message."
+msgstr "{0} benötigt einen Benachrichtigungstext."
+
+#, python-brace-format
+msgid "{0} needs an email recipient."
+msgstr "{0} benötigt einen E-Mail-Empfänger."
+
+#, python-brace-format
+msgid "{0} needs an email subject."
+msgstr "{0} benötigt einen E-Mail-Betreff."
+
+#, python-brace-format
+msgid "{0} needs an email body."
+msgstr "{0} benötigt einen E-Mail-Text."
+
+#, python-brace-format
+msgid "{0} wait must be at least 1 minute."
+msgstr "Die Wartezeit von {0} muss mindestens 1 Minute betragen."
+
+#, python-brace-format
+msgid "{0} wait cannot be longer than 365 days."
+msgstr "Die Wartezeit von {0} darf nicht länger als 365 Tage sein."
+
+#, python-brace-format
+msgid "{0} needs at least one branch."
+msgstr "{0} benötigt mindestens einen Zweig."
+
+#, python-brace-format
+msgid "{0} supports up to 10 branches."
+msgstr "{0} unterstützt bis zu 10 Zweige."
+
+#, python-brace-format
+msgid "{0} branch {1} needs a name."
+msgstr "Zweig {1} von {0} benötigt einen Namen."
+
+#, python-brace-format
+msgid "{0} branch {1} needs a field."
+msgstr "Zweig {1} von {0} benötigt ein Feld."
+
+#, python-brace-format
+msgid "{0} branch {1} needs a value."
+msgstr "Zweig {1} von {0} benötigt einen Wert."
+
+#, python-brace-format
+msgid "{0} branch {1}"
+msgstr "{0} Zweig {1}"
+
+#, python-brace-format
+msgid "{0} needs a None branch label."
+msgstr "{0} benötigt eine Bezeichnung für den Keine-Zweig."
+
+#, python-brace-format
+msgid "{0} None branch"
+msgstr "{0} Keine-Zweig"
+
+#, python-brace-format
+msgid "{0} needs a Go To destination."
+msgstr "{0} benötigt ein Ziel für „Gehe zu“."
+
+#, python-brace-format
+msgid "{0} has an invalid Go To destination."
+msgstr "{0} hat ein ungültiges Ziel für „Gehe zu“."
+
+#, python-brace-format
+msgid "{0} cannot go to itself."
+msgstr "{0} kann nicht zu sich selbst springen."
+
+#, python-brace-format
+msgid "{0} action {1}"
+msgstr "{0} Aktion {1}"
+
+msgid "Select or create a workflow to test."
+msgstr "Wählen oder erstellen Sie einen Ablauf zum Testen."
+
+msgid "Update deal"
+msgstr "Deal aktualisieren"
+
+msgid "Update project"
+msgstr "Projekt aktualisieren"
+
+msgid "Update task"
+msgstr "Aufgabe aktualisieren"
+
+#, python-brace-format
+msgid "Update {0}"
+msgstr "{0} aktualisieren"
+
+#, python-brace-format
+msgid "{0} event"
+msgstr "{0}-Ereignis"
+
+msgid "Add a Trigger"
+msgstr "Auslöser hinzufügen"
+
+#, python-brace-format
+msgid "{0} Added"
+msgstr "{0} hinzugefügt"
+
+#, python-brace-format
+msgid "{0} Changed"
+msgstr "{0} geändert"
+
+#, python-brace-format
+msgid "{0} {1}"
+msgstr "{0} {1}"
+
+msgid "Receive a JSON payload"
+msgstr "Eine JSON-Nutzlast empfangen"
+
+msgid "Submitted"
+msgstr "Gebucht"
+
+msgid "Cancelled"
+msgstr "Storniert"
+
+msgid "Updated after submission"
+msgstr "Nach dem Buchen aktualisiert"
+
+#, python-brace-format
+msgid "Every {0}m"
+msgstr "Alle {0} Min."
+
+msgid "1 filter"
+msgstr "1 Filter"
+
+#, python-brace-format
+msgid "{0} filters"
+msgstr "{0} Filter"
+
+msgid "Manual"
+msgstr "Manuell"
+
+msgid "Opportunity"
+msgstr "Chance"
+
+msgid "Choose an AI capability"
+msgstr "Eine KI-Funktion auswählen"
+
+msgid "Configure request"
+msgstr "Anfrage konfigurieren"
+
+msgid "Configure API request"
+msgstr "API-Anfrage konfigurieren"
+
+msgid "Transform data with JavaScript"
+msgstr "Daten mit JavaScript umwandeln"
+
+#, python-brace-format
+msgid "Get {0}"
+msgstr "{0} abrufen"
+
+msgid "Get an ERPNext document"
+msgstr "Ein ERPNext-Dokument abrufen"
+
+msgid "Write the message"
+msgstr "Die Nachricht schreiben"
+
+msgid "This booking"
+msgstr "Diese Buchung"
+
+msgid "Booking"
+msgstr "Buchung"
+
+msgid "ERPNext action"
+msgstr "ERPNext-Aktion"
+
+msgid "Configure HTTP request"
+msgstr "HTTP-Anfrage konfigurieren"
+
+msgid "Untitled note"
+msgstr "Unbenannte Notiz"
+
+msgid "Untitled task"
+msgstr "Unbenannte Aufgabe"
+
+msgid "1 branch + none"
+msgstr "1 Zweig + keine"
+
+#, python-brace-format
+msgid "{0} branches + none"
+msgstr "{0} Zweige + keine"
+
+msgid "Choose destination"
+msgstr "Ziel auswählen"
+
+#, python-brace-format
+msgid "Go to Action {0}"
+msgstr "Gehe zu Aktion {0}"
+
+msgid "Automation"
+msgstr "Automatisierung"
+
+msgid "Enter a key for each value."
+msgstr "Geben Sie für jeden Wert einen Schlüssel ein."
+
+msgid "Each key must be unique."
+msgstr "Jeder Schlüssel muss eindeutig sein."
+
+#, python-brace-format
+msgid "{0} key {1}"
+msgstr "{0} Schlüssel {1}"
+
+msgid "Key"
+msgstr "Schlüssel"
+
+#, python-brace-format
+msgid "{0} value {1}"
+msgstr "{0} Wert {1}"
+
+#, python-brace-format
+msgid "Remove {0} {1}"
+msgstr "{0} {1} entfernen"
+
+msgid "Add another item"
+msgstr "Weiteren Eintrag hinzufügen"
+
+msgid "Form field"
+msgstr "Formularfeld"
+
+msgid "Raw body"
+msgstr "Roher Body"
+
+msgid "Correct the JSON body before running this action."
+msgstr "Korrigieren Sie den JSON-Body, bevor Sie diese Aktion ausführen."
+
+msgid "Add a field to the incoming document"
+msgstr "Ein Feld zum eingehenden Dokument hinzufügen"
+
+msgid "Call an API"
+msgstr "Eine API aufrufen"
+
+msgid "Transform child table rows"
+msgstr "Zeilen der untergeordneten Tabelle umwandeln"
+
+msgid "Use <code>input</code> for the incoming document and <code>steps</code> for earlier action results. Return a value for the next action."
+msgstr "Verwenden Sie <code>input</code> für das eingehende Dokument und <code>steps</code> für die Ergebnisse früherer Aktionen. Geben Sie einen Wert für die nächste Aktion zurück."
+
+msgid "Snippets"
+msgstr "Snippets"
+
+msgid "Code snippets"
+msgstr "Code-Snippets"
+
+msgid "Code"
+msgstr "Code"
+
+msgid "API request example"
+msgstr "Beispiel für eine API-Anfrage"
+
+msgid "2-second CPU limit, 32 MB memory, up to 5 HTTPS calls. No imports or filesystem access. Test Workflow does not send API requests. Use secret:ENV_NAME in headers for server-held credentials."
+msgstr "2 Sekunden CPU-Limit, 32 MB Speicher, bis zu 5 HTTPS-Aufrufe. Keine Imports oder Dateisystemzugriffe. „Ablauf testen“ sendet keine API-Anfragen. Verwenden Sie secret:ENV_NAME in Headern für serverseitig gespeicherte Zugangsdaten."
+
+msgid "From name"
+msgstr "Absendername"
+
+msgid "From email"
+msgstr "Absender-E-Mail"
+
+msgid "Choose account"
+msgstr "Konto auswählen"
+
+msgid "Custom values"
+msgstr "Eigene Werte"
+
+msgid "ERPNext default sender"
+msgstr "ERPNext-Standardabsender"
+
+msgid "Saved selection · verify connection"
+msgstr "Gespeicherte Auswahl · Verbindung prüfen"
+
+msgid "Loading accounts…"
+msgstr "Konten werden geladen…"
+
+msgid "Refresh accounts"
+msgstr "Konten aktualisieren"
+
+msgid "Leave From name and From email empty to use ERPNext defaults."
+msgstr "Lassen Sie Absendername und Absender-E-Mail leer, um die ERPNext-Standards zu verwenden."
+
+msgid "Connect the automation server to ERPNext to load outgoing email accounts. Set ERPNEXT_URL, ERPNEXT_API_KEY and ERPNEXT_API_SECRET on the server."
+msgstr "Verbinden Sie den Automatisierungsserver mit ERPNext, um Konten für ausgehende E-Mails zu laden. Legen Sie ERPNEXT_URL, ERPNEXT_API_KEY und ERPNEXT_API_SECRET auf dem Server fest."
+
+msgid "To"
+msgstr "An"
+
+msgid "Subject"
+msgstr "Betreff"
+
+msgid "Pre-header (preview text)"
+msgstr "Vorschautext (Pre-Header)"
+
+msgid "Shown as preview text in email clients that support it."
+msgstr "Wird in E-Mail-Programmen, die dies unterstützen, als Vorschautext angezeigt."
+
+msgid "Add attachments"
+msgstr "Anhänge hinzufügen"
+
+msgid "ERPNext attachment"
+msgstr "ERPNext-Anhang"
+
+msgid "Choose an ERPNext file…"
+msgstr "Eine ERPNext-Datei auswählen…"
+
+msgid "Choose a file already uploaded to ERPNext."
+msgstr "Wählen Sie eine Datei, die bereits in ERPNext hochgeladen wurde."
+
+#, python-brace-format
+msgid "Attachment {0}"
+msgstr "Anhang {0}"
+
+#, python-brace-format
+msgid "Remove attachment {0}"
+msgstr "Anhang {0} entfernen"
+
+msgid "Hide preview"
+msgstr "Vorschau ausblenden"
+
+msgid "Preview email"
+msgstr "E-Mail-Vorschau"
+
+msgid "Email preview"
+msgstr "E-Mail-Vorschau"
+
+msgid "Email body"
+msgstr "E-Mail-Text"
+
+msgid "Visual editor"
+msgstr "Visueller Editor"
+
+msgid "HTML source"
+msgstr "HTML-Quelltext"
+
+msgid "Email HTML"
+msgstr "E-Mail-HTML"
+
+msgid "Bold"
+msgstr "Fett"
+
+msgid "Italic"
+msgstr "Kursiv"
+
+msgid "Underline"
+msgstr "Unterstrichen"
+
+msgid "Strike"
+msgstr "Durchgestrichen"
+
+msgid "Bullets"
+msgstr "Aufzählung"
+
+msgid "Numbered"
+msgstr "Nummeriert"
+
+msgid "Redo"
+msgstr "Wiederholen"
+
+msgid "Align left"
+msgstr "Linksbündig"
+
+msgid "Center"
+msgstr "Zentriert"
+
+msgid "Link"
+msgstr "Link"
+
+msgid "Image"
+msgstr "Bild"
+
+msgid "Email font"
+msgstr "E-Mail-Schriftart"
+
+msgid "Email font size"
+msgstr "E-Mail-Schriftgröße"
+
+msgid "Small"
+msgstr "Klein"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Large"
+msgstr "Groß"
+
+msgid "Extra large"
+msgstr "Sehr groß"
+
+msgid "Email paragraph style"
+msgstr "E-Mail-Absatzformat"
+
+msgid "Paragraph"
+msgstr "Absatz"
+
+msgid "Text color"
+msgstr "Textfarbe"
+
+msgid "Highlight"
+msgstr "Hervorheben"
+
+msgid "Highlight color"
+msgstr "Hervorhebungsfarbe"
+
+msgid "Image URL"
+msgstr "Bild-URL"
+
+msgid "Link URL"
+msgstr "Link-URL"
+
+msgid "Insert"
+msgstr "Einfügen"
+
+msgid "Email body custom values"
+msgstr "Eigene Werte für den E-Mail-Text"
+
+msgid "Email body editor"
+msgstr "Editor für den E-Mail-Text"
+
+#, python-brace-format
+msgid "{0} characters · {1} words"
+msgstr "{0} Zeichen · {1} Wörter"
+
+msgid "Choose…"
+msgstr "Auswählen…"
+
+#, python-brace-format
+msgid "Search {0}"
+msgstr "{0} suchen"
+
+msgid "Search by name or module…"
+msgstr "Nach Name oder Modul suchen…"
+
+msgid "No matches. Try a different name."
+msgstr "Keine Treffer. Versuchen Sie einen anderen Namen."
+
+#, python-brace-format
+msgid "{0} results"
+msgstr "{0} Ergebnisse"
+
+msgid "Could not generate the endpoint. Resolve the workflow validation message, then save."
+msgstr "Der Endpunkt konnte nicht erzeugt werden. Beheben Sie die Meldung zur Ablaufprüfung und speichern Sie dann."
+
+msgid "Webhook URL & test event"
+msgstr "Webhook-URL und Testereignis"
+
+msgid "Generating your webhook URL…"
+msgstr "Ihre Webhook-URL wird erzeugt…"
+
+msgid "Webhook URL"
+msgstr "Webhook-URL"
+
+msgid "Copy URL"
+msgstr "URL kopieren"
+
+msgid "Use this same URL for testing and live events. No custom headers are needed. Keep the URL private—it includes the webhook secret."
+msgstr "Verwenden Sie dieselbe URL für Tests und Live-Ereignisse. Es sind keine benutzerdefinierten Header nötig. Halten Sie die URL geheim – sie enthält das Webhook-Secret."
+
+msgid "Capture a test event"
+msgstr "Ein Testereignis erfassen"
+
+msgid "Click Listen, then send JSON to the URL above. The next event is captured without running actions, even if this workflow is published. After capture or five minutes, published workflows resume processing live events."
+msgstr "Klicken Sie auf „Zuhören“ und senden Sie dann JSON an die obige URL. Das nächste Ereignis wird erfasst, ohne Aktionen auszuführen, auch wenn dieser Ablauf veröffentlicht ist. Nach der Erfassung oder nach fünf Minuten verarbeiten veröffentlichte Abläufe wieder Live-Ereignisse."
+
+msgid "Waiting for a test event…"
+msgstr "Warten auf ein Testereignis…"
+
+msgid "Listen for test event"
+msgstr "Auf Testereignis warten"
+
+msgid "Listening for 5 minutes."
+msgstr "Zuhören für 5 Minuten."
+
+msgid "Test event received. Its fields are available in the data picker."
+msgstr "Testereignis empfangen. Seine Felder stehen in der Datenauswahl bereit."
+
+msgid "View captured payload"
+msgstr "Erfasste Nutzlast anzeigen"
+
+msgid "Save any new trigger before capturing a test event."
+msgstr "Speichern Sie jeden neuen Auslöser, bevor Sie ein Testereignis erfassen."
+
+#, python-brace-format
+msgid "Custom values for {0}"
+msgstr "Eigene Werte für {0}"
+
+#, python-brace-format
+msgid "Choose custom value for {0}"
+msgstr "Eigenen Wert für {0} auswählen"
+
+msgid "Choose a custom value…"
+msgstr "Einen eigenen Wert auswählen…"
+
+msgid "Incoming trigger data"
+msgstr "Eingehende Auslöserdaten"
+
+msgid "Earlier action results"
+msgstr "Ergebnisse früherer Aktionen"
+
+msgid "Call an HTTPS API"
+msgstr "Eine HTTPS-API aufrufen"
+
+msgid "Formatting…"
+msgstr "Wird formatiert…"
+
+msgid "Format code"
+msgstr "Code formatieren"
+
+msgid "Heading"
+msgstr "Überschrift"
+
+msgid "List"
+msgstr "Liste"
+
+msgid "Choose a field…"
+msgstr "Ein Feld auswählen…"
+
+msgid "Tab indents · Shift+Tab outdents · Ctrl/⌘+F searches · Alt+Shift+F formats. Press Esc then Tab to leave the editor."
+msgstr "Tab rückt ein · Umschalt+Tab rückt aus · Strg/⌘+F sucht · Alt+Umschalt+F formatiert. Drücken Sie Esc und dann Tab, um den Editor zu verlassen."
+
+msgid "CRM: send campaign email"
+msgstr "CRM: Kampagnen-E-Mail senden"
+
+msgid "Email the lead or deal, as a campaign or from the owner’s mailbox. Opens, clicks and replies can steer later steps."
+msgstr "Dem Interessenten oder Deal eine E-Mail senden, als Kampagne oder aus dem Postfach des Verantwortlichen. Öffnungen, Klicks und Antworten können spätere Schritte steuern."
+
+msgid "CRM: send WhatsApp template"
+msgstr "CRM: WhatsApp-Vorlage senden"
+
+msgid "Send an approved WhatsApp template. It shows in the lead’s Conversations."
+msgstr "Eine genehmigte WhatsApp-Vorlage senden. Sie erscheint in den Unterhaltungen des Interessenten."
+
+msgid "Send WhatsApp"
+msgstr "WhatsApp senden"
+
+msgid "CRM: send SMS"
+msgstr "CRM: SMS senden"
+
+msgid "Send an SMS with the opt-out line. It shows in the lead’s Conversations."
+msgstr "Eine SMS mit der Abmeldezeile senden. Sie erscheint in den Unterhaltungen des Interessenten."
+
+msgid "Send SMS"
+msgstr "SMS senden"
+
+msgid "Lead added from the CRM"
+msgstr "Interessent aus dem CRM hinzugefügt"
+
+msgid "Start when someone adds a lead from the CRM, an agent or the API."
+msgstr "Startet, wenn jemand einen Interessenten aus dem CRM, von einem Agenten oder über die API hinzufügt."
+
+msgid "Deal added from the CRM"
+msgstr "Deal aus dem CRM hinzugefügt"
+
+msgid "Start when someone adds a deal from the CRM, an agent or the API."
+msgstr "Startet, wenn jemand einen Deal aus dem CRM, von einem Agenten oder über die API hinzufügt."
+
+msgid "Write the person’s fields the ERPNext way, such as {{ first_name }}, or pick them from Custom values."
+msgstr "Schreiben Sie die Felder der Person auf ERPNext-Art, etwa {{ first_name }}, oder wählen Sie sie unter „Eigene Werte“ aus."
+
+msgid "Send as"
+msgstr "Senden als"
+
+msgid "From the owner’s own mailbox (Gmail, Outlook or the ERP account), like a one-to-one email. No campaign layout; a small unsubscribe line is added."
+msgstr "Aus dem eigenen Postfach des Verantwortlichen (Gmail, Outlook oder das ERP-Konto), wie eine Einzel-E-Mail. Kein Kampagnenlayout; eine kleine Abmeldezeile wird hinzugefügt."
+
+msgid "As a campaign, with the campaign email provider. Your business address and an unsubscribe link are added."
+msgstr "Als Kampagne, mit dem E-Mail-Anbieter für Kampagnen. Ihre Geschäftsadresse und ein Abmeldelink werden hinzugefügt."
+
+#, python-brace-format
+msgid "As a campaign, with {0} from {1}. Your business address and an unsubscribe link are added."
+msgstr "Als Kampagne, mit {0} von {1}. Ihre Geschäftsadresse und ein Abmeldelink werden hinzugefügt."
+
+#, python-brace-format
+msgid "As a campaign, with {0}. Your business address and an unsubscribe link are added."
+msgstr "Als Kampagne, mit {0}. Ihre Geschäftsadresse und ein Abmeldelink werden hinzugefügt."
+
+msgid "the ERP email account"
+msgstr "das ERP-E-Mail-Konto"
+
+msgid "Campaign email"
+msgstr "Kampagnen-E-Mail"
+
+msgid "Personal email from the owner"
+msgstr "Persönliche E-Mail des Verantwortlichen"
+
+msgid "Designed with blocks in the CRM (Campaigns → Templates). Each email uses the template as it is when it is sent, so edits there apply to the next emails."
+msgstr "Mit Blöcken im CRM gestaltet (Kampagnen → Vorlagen). Jede E-Mail verwendet die Vorlage so, wie sie beim Senden ist; Änderungen dort gelten also für die nächsten E-Mails."
+
+msgid "A regular email saved in the CRM. Each email uses the template as it is when it is sent."
+msgstr "Eine normale, im CRM gespeicherte E-Mail. Jede E-Mail verwendet die Vorlage so, wie sie beim Senden ist."
+
+msgid "Write it here, or pick a template made in the CRM: Campaigns → Templates, where emails can also be designed by dragging blocks."
+msgstr "Schreiben Sie sie hier oder wählen Sie eine im CRM erstellte Vorlage: Kampagnen → Vorlagen, wo E-Mails auch per Ziehen von Blöcken gestaltet werden können."
+
+msgid "Email template"
+msgstr "E-Mail-Vorlage"
+
+msgid "Free text"
+msgstr "Freitext"
+
+#, python-brace-format
+msgid "{0} · designed"
+msgstr "{0} · gestaltet"
+
+#, python-brace-format
+msgid "The template “{0}” is no longer in the CRM. Pick another one or write the email."
+msgstr "Die Vorlage „{0}“ ist nicht mehr im CRM vorhanden. Wählen Sie eine andere oder schreiben Sie die E-Mail."
+
+msgid "Subject (optional: empty uses the template’s)"
+msgstr "Betreff (optional: leer verwendet den der Vorlage)"
+
+#, python-brace-format
+msgid "Template subject: {0}"
+msgstr "Betreff der Vorlage: {0}"
+
+msgid "Preview text (optional)"
+msgstr "Vorschautext (optional)"
+
+msgid "People who unsubscribed from email are skipped."
+msgstr "Personen, die sich von E-Mails abgemeldet haben, werden übersprungen."
+
+msgid "Choose a field"
+msgstr "Feld auswählen"
+
+msgid "Template"
+msgstr "Vorlage"
+
+msgid "Only templates Meta approved can start a WhatsApp conversation. Create them in the CRM: Campaigns → Templates."
+msgstr "Nur von Meta genehmigte Vorlagen können eine WhatsApp-Unterhaltung beginnen. Erstellen Sie sie im CRM: Kampagnen → Vorlagen."
+
+msgid "WhatsApp template"
+msgstr "WhatsApp-Vorlage"
+
+msgid "Choose a template"
+msgstr "Vorlage auswählen"
+
+msgid "No approved templates yet"
+msgstr "Noch keine genehmigten Vorlagen"
+
+#, python-brace-format
+msgid "Fill {0} with"
+msgstr "{0} füllen mit"
+
+#, python-brace-format
+msgid "Field for {0}"
+msgstr "Feld für {0}"
+
+msgid "It shows in the lead’s Conversations. People who opted out of WhatsApp are skipped."
+msgstr "Sie erscheint in den Unterhaltungen des Interessenten. Personen, die WhatsApp abgelehnt haben, werden übersprungen."
+
+#, python-brace-format
+msgid "The line “{0}” is added at the end."
+msgstr "Die Zeile „{0}“ wird am Ende hinzugefügt."
+
+#, python-brace-format
+msgid "About {0} characters ({1} SMS per person). It shows in the lead’s Conversations."
+msgstr "Etwa {0} Zeichen ({1} SMS pro Person). Sie erscheint in den Unterhaltungen des Interessenten."
+
+msgid "Who can be added"
+msgstr "Wer hinzugefügt werden kann"
+
+msgid "Record type"
+msgstr "Datensatztyp"
+
+msgid "Leads"
+msgstr "Interessenten"
+
+msgid "Deals"
+msgstr "Deals"
+
+msgid "People join from the CRM (a lead or deal, ticked rows or a filtered list), from an agent (FAC) or the API. Someone already in this workflow is not added twice."
+msgstr "Personen kommen aus dem CRM (ein Interessent oder Deal, markierte Zeilen oder eine gefilterte Liste), von einem Agenten (FAC) oder über die API in den Ablauf. Wer bereits in diesem Ablauf ist, wird nicht doppelt hinzugefügt."
+
+msgid "Leave the workflow"
+msgstr "Den Ablauf verlassen"
+
+msgid "When they reply"
+msgstr "Wenn sie antworten"
+
+msgid "A WhatsApp, SMS or email from them ends it, even during a wait, so a person takes over."
+msgstr "Eine WhatsApp-Nachricht, SMS oder E-Mail von ihnen beendet den Ablauf, auch während einer Wartezeit, damit eine Person übernimmt."
+
+msgid "Always: when they unsubscribe, their email bounces, or someone takes them out from the CRM."
+msgstr "Immer: wenn sie sich abmelden, ihre E-Mail nicht zustellbar ist oder jemand sie im CRM entfernt."
+
+msgid "When the record matches"
+msgstr "Wenn der Datensatz passt"
+
+msgid "For example: status is Qualified. Checked before every step."
+msgstr "Zum Beispiel: Status ist Qualifiziert. Wird vor jedem Schritt geprüft."
+
+msgid "When the lead or deal matches, it leaves before its next step."
+msgstr "Wenn der Interessent oder Deal passt, verlässt er den Ablauf vor seinem nächsten Schritt."
+
+msgid "Keeps going after a reply"
+msgstr "Läuft nach einer Antwort weiter"
+
+msgid "Leaves when they reply"
+msgstr "Verlässt den Ablauf bei einer Antwort"
+
+msgid "exit condition"
+msgstr "Ausstiegsbedingung"
+
+msgid "Delivered"
+msgstr "Zugestellt"
+
+msgid "Opened"
+msgstr "Geöffnet"
+
+msgid "Clicked a link"
+msgstr "Auf einen Link geklickt"
+
+msgid "Replied"
+msgstr "Geantwortet"
+
+msgid "Bounced"
+msgstr "Nicht zustellbar"
+
+msgid "Skipped (no address or opted out)"
+msgstr "Übersprungen (keine Adresse oder abgemeldet)"
+
+msgid "Sent, Delivered, Read, Clicked, Replied, Failed or Skipped"
+msgstr "Gesendet, Zugestellt, Gelesen, Geklickt, Geantwortet, Fehlgeschlagen oder Übersprungen"
+
+msgid "true or false"
+msgstr "wahr oder falsch"
+
+msgid "Opted out of any channel"
+msgstr "Bei einem Kanal abgemeldet"
+
+msgid "Opted out of email"
+msgstr "Von E-Mail abgemeldet"
+
+msgid "Opted out of WhatsApp"
+msgstr "Von WhatsApp abgemeldet"
+
+msgid "Opted out of SMS"
+msgstr "Von SMS abgemeldet"
+
+msgid "Replied since joining"
+msgstr "Seit dem Beitritt geantwortet"
+
+msgid "Person (CRM)"
+msgstr "Person (CRM)"
+
+#, python-brace-format
+msgid "Trigger · {0}"
+msgstr "Auslöser · {0}"
+
+msgid "Entire incoming document"
+msgstr "Gesamtes eingehendes Dokument"
+
+msgid "Data received by the trigger"
+msgstr "Vom Auslöser empfangene Daten"
+
+msgid "Document ID"
+msgstr "Dokument-ID"
+
+msgid "Name of the incoming document"
+msgstr "Name des eingehenden Dokuments"
+
+msgid "Document type"
+msgstr "Dokumenttyp"
+
+msgid "Incoming document type"
+msgstr "Typ des eingehenden Dokuments"
+
+#, python-brace-format
+msgid "Webhook · {0}"
+msgstr "Webhook · {0}"
+
+msgid "Empty value"
+msgstr "Leerer Wert"
+
+#, python-brace-format
+msgid "Entire {0} document"
+msgstr "Gesamtes {0}-Dokument"
+
+msgid "Document data"
+msgstr "Dokumentdaten"
+
+msgid "Custom field"
+msgstr "Benutzerdefiniertes Feld"
+
+#, python-brace-format
+msgid "{0} HTTP status"
+msgstr "HTTP-Status von {0}"
+
+msgid "HTTP status code"
+msgstr "HTTP-Statuscode"
+
+#, python-brace-format
+msgid "{0} response body"
+msgstr "Antwort-Body von {0}"
+
+msgid "Entire saved API response"
+msgstr "Gesamte gespeicherte API-Antwort"
+
+#, python-brace-format
+msgid "{0} response"
+msgstr "Antwort von {0}"
+
+msgid "Empty"
+msgstr "Leer"
+
+#, python-brace-format
+msgid "{0} result"
+msgstr "Ergebnis von {0}"
+
+msgid "Validated AI result"
+msgstr "Geprüftes KI-Ergebnis"
+
+msgid "Previous actions"
+msgstr "Vorherige Aktionen"
+
+msgid "Value returned by JavaScript"
+msgstr "Von JavaScript zurückgegebener Wert"
+
+msgid "Workflow name"
+msgstr "Ablaufname"
+
+msgid "Current workflow"
+msgstr "Aktueller Ablauf"
+
+msgid "Today"
+msgstr "Heute"
+
+msgid "System"
+msgstr "System"
+
+msgid "Current date"
+msgstr "Aktuelles Datum"
+
+msgid "API request failed"
+msgstr "API-Anfrage fehlgeschlagen"
+
+msgid "Child table"
+msgstr "Untergeordnete Tabelle"
+
+msgid "Custom"
+msgstr "Benutzerdefiniert"
+
+msgid "Could not load the catalog."
+msgstr "Der Katalog konnte nicht geladen werden."
+
+#, python-brace-format
+msgid "Row {0}"
+msgstr "Zeile {0}"
+
+msgid "Remove row"
+msgstr "Zeile entfernen"
+
+msgid "Add row"
+msgstr "Zeile hinzufügen"
+
+#, python-brace-format
+msgid "Item {0}"
+msgstr "Eintrag {0}"
+
+msgid "Add item"
+msgstr "Eintrag hinzufügen"
+
+msgid "Enter value"
+msgstr "Wert eingeben"
+
+msgid "Use trigger data"
+msgstr "Auslöserdaten verwenden"
+
+#, python-brace-format
+msgid "Data for {0}"
+msgstr "Daten für {0}"
+
+msgid "Choose an incoming field…"
+msgstr "Ein eingehendes Feld auswählen…"
+
+msgid "Choose a field above or insert a merge field"
+msgstr "Wählen Sie oben ein Feld oder fügen Sie ein Serienfeld ein"
+
+msgid "No"
+msgstr "Nein"
+
+msgid "Yes"
+msgstr "Ja"
+
+#, python-brace-format
+msgid "Choose {0} using trigger data, or enter its ID"
+msgstr "{0} anhand der Auslöserdaten auswählen oder seine ID eingeben"
+
+msgid "Remove field"
+msgstr "Feld entfernen"
+
+msgid "Add a field"
+msgstr "Feld hinzufügen"
+
+msgid "Search fields"
+msgstr "Felder suchen"
+
+msgid "Search by field label…"
+msgstr "Nach Feldbezeichnung suchen…"
+
+msgid "Field to add"
+msgstr "Hinzuzufügendes Feld"
+
+msgid "Connect the ERPNext server to load fields for this document type."
+msgstr "Verbinden Sie den ERPNext-Server, um die Felder für diesen Dokumenttyp zu laden."
+
+#, python-brace-format
+msgid "Remove {0}"
+msgstr "{0} entfernen"
+
+msgid "New field name"
+msgstr "Neuer Feldname"
+
+msgid "Field name"
+msgstr "Feldname"
+
+msgid "Add field"
+msgstr "Feld hinzufügen"
+
+msgid "Starts when another app sends JSON. Its URL is generated automatically. Capture a test event to map incoming fields."
+msgstr "Startet, wenn eine andere App JSON sendet. Die URL wird automatisch erzeugt. Erfassen Sie ein Testereignis, um eingehende Felder zuzuordnen."
+
+msgid "Webhook name"
+msgstr "Webhook-Name"
+
+msgid "For example, Website enquiries"
+msgstr "Zum Beispiel Website-Anfragen"
+
+msgid "Start when the document is"
+msgstr "Starten, wenn das Dokument"
+
+msgid "Document event"
+msgstr "Dokumentereignis"
+
+#, python-brace-format
+msgid "Runs only when these fields change: {0}. Creating a record or editing other fields does not enroll it."
+msgstr "Läuft nur, wenn sich diese Felder ändern: {0}. Das Erstellen eines Datensatzes oder das Bearbeiten anderer Felder nimmt ihn nicht auf."
+
+msgid "This action has an unreadable configuration. Its content is preserved below so you can repair it."
+msgstr "Diese Aktion hat eine unlesbare Konfiguration. Ihr Inhalt bleibt unten erhalten, damit Sie sie reparieren können."
+
+msgid "What should happen?"
+msgstr "Was soll geschehen?"
+
+msgid "Find a document"
+msgstr "Ein Dokument suchen"
+
+msgid "Create a document"
+msgstr "Dokument erstellen"
+
+msgid "Update a document"
+msgstr "Ein Dokument aktualisieren"
+
+msgid "Apply an approval action"
+msgstr "Eine Genehmigungsaktion anwenden"
+
+msgid "Check a condition"
+msgstr "Eine Bedingung prüfen"
+
+msgid "Uses Pulse on this ERPNext site. Permissions and assignment rules apply. Use native record IDs."
+msgstr "Verwendet Pulse auf dieser ERPNext-Website. Berechtigungen und Zuweisungsregeln gelten. Verwenden Sie native Datensatz-IDs."
+
+msgid "Which document?"
+msgstr "Welches Dokument?"
+
+msgid "Use trigger data to use the document that started this workflow."
+msgstr "Verwenden Sie Auslöserdaten, um das Dokument zu verwenden, das diesen Ablauf gestartet hat."
+
+msgid "Approval action"
+msgstr "Genehmigungsaktion"
+
+msgid "Advanced: view or edit JSON"
+msgstr "Erweitert: JSON anzeigen oder bearbeiten"
+
+msgid "Save this workflow to get webhook endpoints."
+msgstr "Speichern Sie diesen Ablauf, um Webhook-Endpunkte zu erhalten."
+
+msgid "Trigger endpoint"
+msgstr "Auslöser-Endpunkt"
+
+msgid "Show webhook details"
+msgstr "Webhook-Details anzeigen"
+
+msgid "Document events are connected directly inside ERPNext. Publishing enables the selected trigger."
+msgstr "Dokumentereignisse werden direkt in ERPNext verbunden. Mit dem Veröffentlichen wird der gewählte Auslöser aktiviert."
+
+msgid "Webhook endpoint"
+msgstr "Webhook-Endpunkt"
+
+msgid "Test payload"
+msgstr "Test-Nutzlast"
+
+msgid "Test payload must be valid JSON"
+msgstr "Die Test-Nutzlast muss gültiges JSON sein"
+
+msgid "Test Workflow previews the full graph without sending external requests. Results appear in Enrollment History."
+msgstr "„Ablauf testen“ zeigt den gesamten Graphen in der Vorschau, ohne externe Anfragen zu senden. Die Ergebnisse erscheinen im Anmeldeverlauf."
+
+msgid "Equals"
+msgstr "Ist gleich"
+
+msgid "Does not equal"
+msgstr "Ist nicht gleich"
+
+msgid "Match"
+msgstr "Übereinstimmung"
+
+msgid "Condition matching"
+msgstr "Bedingungsabgleich"
+
+msgid "All conditions (AND)"
+msgstr "Alle Bedingungen (UND)"
+
+msgid "Any condition (OR)"
+msgstr "Eine beliebige Bedingung (ODER)"
+
+#, python-brace-format
+msgid "Condition {0}"
+msgstr "Bedingung {0}"
+
+msgid "Remove condition"
+msgstr "Bedingung entfernen"
+
+#, python-brace-format
+msgid "Condition {0} field"
+msgstr "Feld von Bedingung {0}"
+
+msgid "Current day of week"
+msgstr "Aktueller Wochentag"
+
+msgid "Trigger data"
+msgstr "Auslöserdaten"
+
+#, python-brace-format
+msgid "Condition {0} operator"
+msgstr "Operator von Bedingung {0}"
+
+#, python-brace-format
+msgid "Condition {0} value"
+msgstr "Wert von Bedingung {0}"
+
+msgid "Value to compare"
+msgstr "Vergleichswert"
+
+msgid "Add condition"
+msgstr "Bedingung hinzufügen"
+
+msgid "Only matching documents start a run. Other events are ignored."
+msgstr "Nur passende Dokumente starten eine Ausführung. Andere Ereignisse werden ignoriert."
+
+msgid "The first matching branch runs. Otherwise, the Else branch runs."
+msgstr "Der erste passende Zweig wird ausgeführt. Andernfalls läuft der Sonst-Zweig."
+
+msgid "Trigger filters"
+msgstr "Auslöserfilter"
+
+msgid "Clear all"
+msgstr "Alle löschen"
+
+#, python-brace-format
+msgid "Choose which {0} can start this workflow."
+msgstr "Wählen Sie, welche {0} diesen Ablauf starten können."
+
+msgid "Choose which documents can start this workflow."
+msgstr "Wählen Sie, welche Dokumente diesen Ablauf starten können."
+
+msgid "Add filters"
+msgstr "Filter hinzufügen"
+
+msgid "Filter matching"
+msgstr "Filterabgleich"
+
+msgid "Match all filters (AND)"
+msgstr "Alle Filter müssen zutreffen (UND)"
+
+msgid "Match any filter (OR)"
+msgstr "Ein beliebiger Filter muss zutreffen (ODER)"
+
+#, python-brace-format
+msgid "Filter {0}"
+msgstr "Filter {0}"
+
+#, python-brace-format
+msgid "Remove filter {0}"
+msgstr "Filter {0} entfernen"
+
+msgid "Remove filter"
+msgstr "Filter entfernen"
+
+#, python-brace-format
+msgid "Filter {0} field"
+msgstr "Feld von Filter {0}"
+
+msgid "Comparison"
+msgstr "Vergleich"
+
+#, python-brace-format
+msgid "Filter {0} comparison"
+msgstr "Vergleich von Filter {0}"
+
+#, python-brace-format
+msgid "Filter {0} value"
+msgstr "Wert von Filter {0}"
+
+msgid "Enter a value"
+msgstr "Einen Wert eingeben"
+
+msgid "Add filter"
+msgstr "Filter hinzufügen"
+
+msgid "Only documents matching at least one filter start a run."
+msgstr "Nur Dokumente, die mindestens einem Filter entsprechen, starten eine Ausführung."
+
+msgid "Only documents matching every filter start a run."
+msgstr "Nur Dokumente, die jedem Filter entsprechen, starten eine Ausführung."
+
+msgid "Request URL"
+msgstr "Anfrage-URL"
+
+msgid "Method"
+msgstr "Methode"
+
+msgid "HTTP method"
+msgstr "HTTP-Methode"
+
+msgid "Authorization"
+msgstr "Autorisierung"
+
+msgid "Authorization type"
+msgstr "Autorisierungstyp"
+
+msgid "Basic Auth"
+msgstr "Basic Auth"
+
+msgid "Bearer Token"
+msgstr "Bearer-Token"
+
+msgid "API Key"
+msgstr "API-Schlüssel"
+
+msgid "Token"
+msgstr "Token"
+
+msgid "Bearer token"
+msgstr "Bearer-Token"
+
+msgid "Username"
+msgstr "Benutzername"
+
+msgid "Authorization username"
+msgstr "Autorisierungs-Benutzername"
+
+msgid "Password"
+msgstr "Passwort"
+
+msgid "Authorization password"
+msgstr "Autorisierungs-Passwort"
+
+msgid "Send API key in"
+msgstr "API-Schlüssel senden in"
+
+msgid "API key location"
+msgstr "Ort des API-Schlüssels"
+
+msgid "Header"
+msgstr "Header"
+
+msgid "Query parameter"
+msgstr "Abfrageparameter"
+
+msgid "Key name"
+msgstr "Schlüsselname"
+
+msgid "API key name"
+msgstr "Name des API-Schlüssels"
+
+msgid "Key value"
+msgstr "Schlüsselwert"
+
+msgid "API key value"
+msgstr "Wert des API-Schlüssels"
+
+msgid "Use secret:VARIABLE_NAME to read a credential stored on the server."
+msgstr "Verwenden Sie secret:VARIABLE_NAME, um Zugangsdaten zu lesen, die auf dem Server gespeichert sind."
+
+msgid "Query parameters"
+msgstr "Abfrageparameter"
+
+msgid "Headers"
+msgstr "Header"
+
+msgid "Content type"
+msgstr "Inhaltstyp"
+
+msgid "Plain text"
+msgstr "Nur Text"
+
+msgid "Save response"
+msgstr "Antwort speichern"
+
+msgid "Use the response body and its fields in later actions. Fields are discovered after a successful live run, or from an example response below."
+msgstr "Den Antwort-Body und seine Felder in späteren Aktionen verwenden. Felder werden nach einer erfolgreichen Live-Ausführung oder anhand einer Beispielantwort unten erkannt."
+
+msgid "Only the HTTP status will be kept. The response body will not be available to later actions."
+msgstr "Nur der HTTP-Status wird behalten. Der Antwort-Body steht späteren Aktionen nicht zur Verfügung."
+
+msgid "Add an example response"
+msgstr "Eine Beispielantwort hinzufügen"
+
+msgid "Paste an example JSON response to make its fields available before running the API."
+msgstr "Fügen Sie eine JSON-Beispielantwort ein, damit ihre Felder vor dem Ausführen der API verfügbar sind."
+
+msgid "Example API response"
+msgstr "Beispiel für eine API-Antwort"
+
+msgid "Enter valid JSON for the example response."
+msgstr "Geben Sie gültiges JSON für die Beispielantwort ein."
+
+msgid "AI capability"
+msgstr "KI-Funktion"
+
+#, python-brace-format
+msgid "Published revision {0}"
+msgstr "Veröffentlichte Revision {0}"
+
+msgid "Loading published capabilities…"
+msgstr "Veröffentlichte Funktionen werden geladen…"
+
+msgid "Publish a capability in ERPNext to make it available here."
+msgstr "Veröffentlichen Sie eine Funktion in ERPNext, damit sie hier verfügbar ist."
+
+msgid "This capability is unpublished, disabled or unavailable. Publish and enable it before running."
+msgstr "Diese Funktion ist nicht veröffentlicht, deaktiviert oder nicht verfügbar. Veröffentlichen und aktivieren Sie sie vor dem Ausführen."
+
+msgid "Refresh capabilities"
+msgstr "Funktionen aktualisieren"
+
+msgid "Manage capabilities"
+msgstr "Funktionen verwalten"
+
+msgid "Uses the connected ChatGPT account. Map only the data this job needs. New published instructions apply to future runs."
+msgstr "Verwendet das verbundene ChatGPT-Konto. Ordnen Sie nur die Daten zu, die diese Aufgabe benötigt. Neue veröffentlichte Anweisungen gelten für künftige Ausführungen."
+
+msgid "Inputs"
+msgstr "Eingaben"
+
+msgid "Result fields"
+msgstr "Ergebnisfelder"
+
+msgid "Use the result in later actions through the data picker. This action produces data; it does not send email or change CRM records. Use Test draft on the capability to run AI without follow-on actions."
+msgstr "Verwenden Sie das Ergebnis in späteren Aktionen über die Datenauswahl. Diese Aktion erzeugt Daten; sie sendet keine E-Mails und ändert keine CRM-Datensätze. Verwenden Sie „Entwurf testen“ bei der Funktion, um die KI ohne Folgeaktionen auszuführen."
+
+msgid "Advanced: inputs and optional revision pin"
+msgstr "Erweitert: Eingaben und optionale Revisionsfixierung"
+
+msgid "This Pulse operation is unavailable in this editor version. Its JSON is preserved below."
+msgstr "Diese Pulse-Operation ist in dieser Editor-Version nicht verfügbar. Ihr JSON bleibt unten erhalten."
+
+#, python-brace-format
+msgid "{0} (required)"
+msgstr "{0} (erforderlich)"
+
+msgid "This action requires no inputs."
+msgstr "Diese Aktion benötigt keine Eingaben."
+
+msgid "Optional input"
+msgstr "Optionale Eingabe"
+
+msgid "Optional Pulse input"
+msgstr "Optionale Pulse-Eingabe"
+
+msgid "Choose an optional input…"
+msgstr "Eine optionale Eingabe auswählen…"
+
+msgid "Add input"
+msgstr "Eingabe hinzufügen"
+
+msgid "Use native IDs for records. Objects contain field names and values; arrays contain IDs or rule objects. Advanced JSON supports structured inputs and data references."
+msgstr "Verwenden Sie native IDs für Datensätze. Objekte enthalten Feldnamen und Werte; Arrays enthalten IDs oder Regelobjekte. Erweitertes JSON unterstützt strukturierte Eingaben und Datenverweise."
+
+#, python-brace-format
+msgid "Remove rule {0}"
+msgstr "Regel {0} entfernen"
+
+msgid "Add field rule"
+msgstr "Feldregel hinzufügen"
+
+msgid "Reservas: booking page link"
+msgstr "Buchungen: Link zur Buchungsseite"
+
+msgid "Get the link where the customer picks a time, to send in an email or WhatsApp."
+msgstr "Den Link abrufen, über den der Kunde einen Termin wählt, um ihn per E-Mail oder WhatsApp zu senden."
+
+msgid "Booking link"
+msgstr "Buchungslink"
+
+msgid "Reservas: find free times"
+msgstr "Buchungen: freie Termine finden"
+
+msgid "Look up open times for a service. Later steps can use the earliest one."
+msgstr "Freie Zeiten für eine Leistung abfragen. Spätere Schritte können die früheste verwenden."
+
+msgid "Find free times"
+msgstr "Freie Zeiten finden"
+
+msgid "Reservas: book a time"
+msgstr "Buchungen: einen Termin buchen"
+
+msgid "Book a service for someone. Paid services hold the time and return a payment link."
+msgstr "Eine Leistung für jemanden buchen. Bei kostenpflichtigen Leistungen wird der Termin reserviert und ein Zahlungslink zurückgegeben."
+
+msgid "Book a time"
+msgstr "Einen Termin buchen"
+
+msgid "Reservas: move a booking"
+msgstr "Buchungen: eine Buchung verschieben"
+
+msgid "Move a booking to another time. The customer is emailed the change."
+msgstr "Eine Buchung auf einen anderen Termin verschieben. Der Kunde erhält die Änderung per E-Mail."
+
+msgid "Move booking"
+msgstr "Buchung verschieben"
+
+msgid "Reservas: cancel a booking"
+msgstr "Buchungen: eine Buchung stornieren"
+
+msgid "Cancel a booking. A paid one is flagged so someone decides the refund."
+msgstr "Eine Buchung stornieren. Eine bezahlte wird markiert, damit jemand über die Erstattung entscheidet."
+
+msgid "Cancel booking"
+msgstr "Buchung stornieren"
+
+msgid "Reservas: mark completed or no-show"
+msgstr "Buchungen: als abgeschlossen oder nicht erschienen markieren"
+
+msgid "Close a confirmed booking as completed or as a no-show."
+msgstr "Eine bestätigte Buchung als abgeschlossen oder als nicht erschienen beenden."
+
+msgid "Mark booking"
+msgstr "Buchung markieren"
+
+msgid "Booking made"
+msgstr "Buchung erstellt"
+
+msgid "Someone booked, on the page, through an agent, in Desk or from a workflow. Paid services are still awaiting payment."
+msgstr "Jemand hat gebucht, auf der Seite, über einen Agenten, im Desk oder aus einem Ablauf. Kostenpflichtige Leistungen warten noch auf die Zahlung."
+
+msgid "Booking confirmed"
+msgstr "Buchung bestätigt"
+
+msgid "Free bookings right away; paid ones once the bank approves."
+msgstr "Kostenlose Buchungen sofort; kostenpflichtige, sobald die Bank zustimmt."
+
+msgid "Booking moved"
+msgstr "Buchung verschoben"
+
+msgid "The customer or staff moved it to another time."
+msgstr "Der Kunde oder das Team hat sie auf einen anderen Termin verschoben."
+
+msgid "Booking cancelled"
+msgstr "Buchung storniert"
+
+msgid "The customer or staff cancelled it."
+msgstr "Der Kunde oder das Team hat sie storniert."
+
+msgid "Hold expired"
+msgstr "Reservierung abgelaufen"
+
+msgid "The customer did not pay in time and the time was released."
+msgstr "Der Kunde hat nicht rechtzeitig bezahlt, und der Termin wurde freigegeben."
+
+msgid "Reminder sent"
+msgstr "Erinnerung gesendet"
+
+msgid "The reminder email went out, before the booking."
+msgstr "Die Erinnerungs-E-Mail wurde vor der Buchung versendet."
+
+msgid "Booking completed"
+msgstr "Buchung abgeschlossen"
+
+msgid "The booking took place (marked by staff, or 12 hours after it ended)."
+msgstr "Die Buchung hat stattgefunden (vom Team markiert oder 12 Stunden nach ihrem Ende)."
+
+msgid "Customer did not show"
+msgstr "Kunde nicht erschienen"
+
+msgid "Staff marked it as a no-show."
+msgstr "Das Team hat sie als nicht erschienen markiert."
+
+msgid "Booking needs attention"
+msgstr "Buchung erfordert Aufmerksamkeit"
+
+msgid "Paid after the hold ran out, or cancelled after paying: someone has to decide."
+msgstr "Nach Ablauf der Reservierung bezahlt oder nach der Zahlung storniert: Jemand muss entscheiden."
+
+msgid "Reservas booking event"
+msgstr "Buchungsereignis"
+
+msgid "Reservas · any booking page"
+msgstr "Buchungen · jede Buchungsseite"
+
+msgid "Booking page"
+msgstr "Buchungsseite"
+
+msgid "Choose a booking page"
+msgstr "Eine Buchungsseite auswählen"
+
+#, python-brace-format
+msgid "{0} (off)"
+msgstr "{0} (aus)"
+
+#, python-brace-format
+msgid "{0} (not found)"
+msgstr "{0} (nicht gefunden)"
+
+msgid "When"
+msgstr "Wann"
+
+msgid "Booking event"
+msgstr "Buchungsereignis"
+
+msgid "Only bookings for this page, or any."
+msgstr "Nur Buchungen für diese Seite oder für jede."
+
+msgid "Any booking page"
+msgstr "Jede Buchungsseite"
+
+#, python-brace-format
+msgid "Later steps can use the booking’s fields: {0}. Use {1} for “this booking” in Reservas steps."
+msgstr "Spätere Schritte können die Felder der Buchung verwenden: {0}. Verwenden Sie {1} für „diese Buchung“ in Schritten von Buchungen."
+
+msgid "Which booking"
+msgstr "Welche Buchung"
+
+msgid "The booking that started this workflow, or another booking ID from an earlier step."
+msgstr "Die Buchung, die diesen Ablauf gestartet hat, oder eine andere Buchungs-ID aus einem früheren Schritt."
+
+msgid "The booking that started the workflow"
+msgstr "Die Buchung, die den Ablauf gestartet hat"
+
+msgid "Another booking"
+msgstr "Eine andere Buchung"
+
+#, python-brace-format
+msgid "Use the link in a later step as {0}."
+msgstr "Verwenden Sie den Link in einem späteren Schritt als {0}."
+
+msgid "All booking pages"
+msgstr "Alle Buchungsseiten"
+
+msgid "From date (YYYY-MM-DD, empty for today)"
+msgstr "Ab Datum (JJJJ-MM-TT, leer für heute)"
+
+msgid "Days to look ahead"
+msgstr "Tage im Voraus"
+
+msgid "Returns first (the earliest start), count and days. If nothing is free, next_free has the next day with times."
+msgstr "Gibt first (den frühesten Beginn), count und days zurück. Ist nichts frei, enthält next_free den nächsten Tag mit freien Zeiten."
+
+msgid "Start (YYYY-MM-DD HH:MM, site time)"
+msgstr "Beginn (JJJJ-MM-TT HH:MM, Zeit der Website)"
+
+msgid "Customer name"
+msgstr "Kundenname"
+
+msgid "Phone (WhatsApp)"
+msgstr "Telefon (WhatsApp)"
+
+msgid "Notes (optional)"
+msgstr "Notizen (optional)"
+
+msgid "The time must be free, exactly like on the booking page. A paid service holds the time; send payment_url to the customer. url is their booking page."
+msgstr "Der Termin muss frei sein, genau wie auf der Buchungsseite. Eine kostenpflichtige Leistung reserviert den Termin; senden Sie payment_url an den Kunden. url ist seine Buchungsseite."
+
+msgid "Booking ID"
+msgstr "Buchungs-ID"
+
+msgid "New start (YYYY-MM-DD HH:MM, site time)"
+msgstr "Neuer Beginn (JJJJ-MM-TT HH:MM, Zeit der Website)"
+
+msgid "Reason (optional, shown on the booking)"
+msgstr "Grund (optional, wird bei der Buchung angezeigt)"
+
+msgid "Mark as"
+msgstr "Markieren als"
+
+msgid "No-show"
+msgstr "Nicht erschienen"
+
+msgid "Document name"
+msgstr "Dokumentname"
+
+msgid "ERPNext / Webhook"
+msgstr "ERPNext / Webhook"
+
+msgid "Name from the incoming payload"
+msgstr "Name aus der eingehenden Nutzlast"
+
+msgid "Customer"
+msgstr "Kunde"
+
+msgid "Customer from the incoming payload"
+msgstr "Kunde aus der eingehenden Nutzlast"
+
+msgid "DocType"
+msgstr "DocType"
+
+msgid "Incoming document status"
+msgstr "Status des eingehenden Dokuments"
+
+msgid "Full contact name"
+msgstr "Vollständiger Kontaktname"
+
+msgid "Contact first name"
+msgstr "Vorname des Kontakts"
+
+msgid "First word of the contact name"
+msgstr "Erstes Wort des Kontaktnamens"
+
+msgid "Contact last name"
+msgstr "Nachname des Kontakts"
+
+msgid "Remaining contact name"
+msgstr "Restlicher Kontaktname"
+
+msgid "Contact email"
+msgstr "Kontakt-E-Mail"
+
+msgid "Primary email address"
+msgstr "Primäre E-Mail-Adresse"
+
+msgid "Contact title"
+msgstr "Kontakttitel"
+
+msgid "Role or job title"
+msgstr "Rolle oder Berufsbezeichnung"
+
+msgid "Contact custom field"
+msgstr "Benutzerdefiniertes Kontaktfeld"
+
+msgid "Replace FIELD_KEY with the custom field key"
+msgstr "Ersetzen Sie FIELD_KEY durch den Schlüssel des benutzerdefinierten Felds"
+
+msgid "Linked company name"
+msgstr "Name des verknüpften Unternehmens"
+
+msgid "Company domain"
+msgstr "Domain des Unternehmens"
+
+msgid "Website domain"
+msgstr "Website-Domain"
+
+msgid "Company industry"
+msgstr "Branche des Unternehmens"
+
+msgid "Industry value"
+msgstr "Branchenwert"
+
+msgid "Company custom field"
+msgstr "Benutzerdefiniertes Unternehmensfeld"
+
+msgid "Opportunity name"
+msgstr "Opportunity-Name"
+
+msgid "Current deal stage"
+msgstr "Aktuelle Deal-Phase"
+
+msgid "Deal amount"
+msgstr "Deal-Betrag"
+
+msgid "Formatted amount and currency"
+msgstr "Formatierter Betrag und Währung"
+
+msgid "Current task title"
+msgstr "Aktueller Aufgabentitel"
+
+msgid "Task due date"
+msgstr "Fälligkeitsdatum der Aufgabe"
+
+msgid "Due date when set"
+msgstr "Fälligkeitsdatum, falls festgelegt"
+
+msgid "Current task status"
+msgstr "Aktueller Aufgabenstatus"
+
+msgid "Owner name"
+msgstr "Name des Verantwortlichen"
+
+msgid "Owner"
+msgstr "Verantwortlich"
+
+msgid "Assigned teammate name"
+msgstr "Name des zugewiesenen Teammitglieds"
+
+msgid "Owner email"
+msgstr "E-Mail des Verantwortlichen"
+
+msgid "Assigned teammate email"
+msgstr "E-Mail des zugewiesenen Teammitglieds"
+
+msgid "Running workflow name"
+msgstr "Name des laufenden Ablaufs"
+
+msgid "just now"
+msgstr "gerade eben"
+
+#, python-brace-format
+msgid "{0}m ago"
+msgstr "vor {0} Min."
+
+#, python-brace-format
+msgid "{0}h ago"
+msgstr "vor {0} Std."
+
+#, python-brace-format
+msgid "{0}d ago"
+msgstr "vor {0} T."
+
+msgid "Pick a date"
+msgstr "Datum auswählen"
+
+msgid "Previous month"
+msgstr "Vorheriger Monat"
+
+msgid "Next month"
+msgstr "Nächster Monat"
+
+msgid "Insert custom value"
+msgstr "Eigenen Wert einfügen"
+
+msgid "Choose custom value"
+msgstr "Eigenen Wert auswählen"
+
+msgid "Use native ERPNext records with Pulse permissions and validation."
+msgstr "Native ERPNext-Datensätze mit Pulse-Berechtigungen und -Validierung verwenden."
+
+msgid "Back to ERPNext"
+msgstr "Zurück zu ERPNext"
+
+msgid "Quest Automations"
+msgstr "Quest Automations"
+
+msgid "Appearance"
+msgstr "Darstellung"
+
+msgid "ERPNext Automations"
+msgstr "ERPNext-Automatisierungen"
+
+msgid "Automation API token"
+msgstr "Automatisierungs-API-Token"
+
+msgid "Connect"
+msgstr "Verbinden"
+
+msgid "Dismiss"
+msgstr "Schließen"
+
+msgid "Light mode"
+msgstr "Heller Modus"
+
+msgid "Dark mode"
+msgstr "Dunkler Modus"
+
+msgid "Pulse: create project"
+msgstr "Pulse: Projekt erstellen"
+
+msgid "Pulse: create task"
+msgstr "Pulse: Aufgabe erstellen"
+
+msgid "Pulse: get task"
+msgstr "Pulse: Aufgabe abrufen"
+
+msgid "Pulse: update task"
+msgstr "Pulse: Aufgabe aktualisieren"
+
+msgid "Pulse: set status"
+msgstr "Pulse: Status setzen"
+
+msgid "Pulse: assign task"
+msgstr "Pulse: Aufgabe zuweisen"
+
+msgid "Pulse: unassign task"
+msgstr "Pulse: Aufgabenzuweisung aufheben"
+
+msgid "Pulse: add comment"
+msgstr "Pulse: Kommentar hinzufügen"
+
+msgid "Pulse: add dependency"
+msgstr "Pulse: Abhängigkeit hinzufügen"
+
+msgid "Pulse: create module"
+msgstr "Pulse: Modul erstellen"
+
+msgid "Pulse: find tasks"
+msgstr "Pulse: Aufgaben suchen"
+
+msgid "Pulse: get project"
+msgstr "Pulse: Projekt abrufen"
+
+msgid "Pulse: update project"
+msgstr "Pulse: Projekt aktualisieren"
+
+msgid "Pulse: archive task"
+msgstr "Pulse: Aufgabe archivieren"
+
+msgid "Pulse: restore task"
+msgstr "Pulse: Aufgabe wiederherstellen"
+
+msgid "Pulse: add subtask"
+msgstr "Pulse: Unteraufgabe hinzufügen"
+
+msgid "Pulse: remove dependency"
+msgstr "Pulse: Abhängigkeit entfernen"
+
+msgid "Pulse: add checklist item"
+msgstr "Pulse: Checklistenpunkt hinzufügen"
+
+msgid "Pulse: set checklist item"
+msgstr "Pulse: Checklistenpunkt setzen"
+
+msgid "Pulse: bulk update tasks"
+msgstr "Pulse: Aufgaben massenhaft aktualisieren"
+
+msgid "Pulse: list modules"
+msgstr "Pulse: Module auflisten"
+
+msgid "Pulse: get module"
+msgstr "Pulse: Modul abrufen"
+
+msgid "Pulse: update module"
+msgstr "Pulse: Modul aktualisieren"
+
+msgid "Pulse: add module tasks"
+msgstr "Pulse: Modulaufgaben hinzufügen"
+
+msgid "Pulse: remove module tasks"
+msgstr "Pulse: Modulaufgaben entfernen"
+
+msgid "Pulse: list pages"
+msgstr "Pulse: Seiten auflisten"
+
+msgid "Pulse: get page"
+msgstr "Pulse: Seite abrufen"
+
+msgid "Pulse: create page"
+msgstr "Pulse: Seite erstellen"
+
+msgid "Pulse: update page"
+msgstr "Pulse: Seite aktualisieren"
+
+msgid "Pulse: add page comment"
+msgstr "Pulse: Seitenkommentar hinzufügen"
+
+msgid "Pulse: list requests"
+msgstr "Pulse: Anfragen auflisten"
+
+msgid "Pulse: get request"
+msgstr "Pulse: Anfrage abrufen"
+
+msgid "Pulse: create request"
+msgstr "Pulse: Anfrage erstellen"
+
+msgid "Pulse: review request"
+msgstr "Pulse: Anfrage prüfen"
+
+msgid "Pulse: accept request"
+msgstr "Pulse: Anfrage annehmen"
+
+msgid "Pulse: clone project template"
+msgstr "Pulse: Projektvorlage klonen"
+
+msgid "Pulse: get project team"
+msgstr "Pulse: Projektteam abrufen"
+
+msgid "Pulse: add project member"
+msgstr "Pulse: Projektmitglied hinzufügen"
+
+msgid "Pulse: remove project member"
+msgstr "Pulse: Projektmitglied entfernen"
+
+msgid "Pulse: transfer project owner"
+msgstr "Pulse: Projektverantwortung übertragen"
+
+msgid "Pulse: invite project member"
+msgstr "Pulse: Projektmitglied einladen"
+
+msgid "Pulse: preview offboarding"
+msgstr "Pulse: Offboarding in der Vorschau anzeigen"
+
+msgid "Pulse: offboard user"
+msgstr "Pulse: Benutzer offboarden"
+
+msgid "Pulse: create delivery handoff"
+msgstr "Pulse: Lieferübergabe erstellen"
+
+msgid "Pulse: get delivery handoff"
+msgstr "Pulse: Lieferübergabe abrufen"
+
+msgid "Pulse: share task external"
+msgstr "Pulse: Aufgabe extern teilen"
+
+msgid "Pulse: revoke task external"
+msgstr "Pulse: externe Freigabe der Aufgabe widerrufen"
+
+msgid "Pulse: reply external"
+msgstr "Pulse: extern antworten"
+
+msgid "Pulse: get task fields"
+msgstr "Pulse: Aufgabenfelder abrufen"
+
+msgid "Pulse: update task fields"
+msgstr "Pulse: Aufgabenfelder aktualisieren"
+
+msgid "Pulse: get project field config"
+msgstr "Pulse: Feldkonfiguration des Projekts abrufen"
+
+msgid "Pulse: save project field config"
+msgstr "Pulse: Feldkonfiguration des Projekts speichern"
+
+msgid "Pulse: create custom task field"
+msgstr "Pulse: benutzerdefiniertes Aufgabenfeld erstellen"
+
+msgid "Pulse: get task approvals"
+msgstr "Pulse: Aufgabengenehmigungen abrufen"
+
+msgid "Pulse: request task approval"
+msgstr "Pulse: Aufgabengenehmigung anfordern"
+
+msgid "Pulse: decide task approval"
+msgstr "Pulse: über Aufgabengenehmigung entscheiden"
+
+msgid "Pulse: preview task import"
+msgstr "Pulse: Aufgabenimport in der Vorschau anzeigen"
+
+msgid "Pulse: import tasks"
+msgstr "Pulse: Aufgaben importieren"
+
+msgid "Pulse: export tasks"
+msgstr "Pulse: Aufgaben exportieren"
+
+msgid "Pulse: describe operations"
+msgstr "Pulse: Operationen beschreiben"
+
+msgid "Pulse: get task creation fields"
+msgstr "Pulse: Felder zum Erstellen von Aufgaben abrufen"
+
+msgid "Cc"
+msgstr "Cc"
+
+msgid "Bcc"
+msgstr "Bcc"
+
+msgid "ERPNext & Webhooks"
+msgstr "ERPNext und Webhooks"
+
+msgid "Say what should happen. The AI builds the automation; you review and test it before turning it on."
+msgstr "Sagen Sie, was geschehen soll. Die KI baut die Automatisierung; Sie prüfen und testen sie, bevor Sie sie einschalten."
+
+msgid "E.g. When a new lead comes in, create a call task for the lead owner and let me know if it came from the website."
+msgstr "Z. B. Wenn ein neuer Interessent eingeht, eine Anrufaufgabe für den Verantwortlichen erstellen und mich informieren, wenn er von der Website kam."
+
+msgid "Or start from one of these"
+msgstr "Oder starten Sie mit einem dieser Beispiele"
+
+msgid "Build the plan"
+msgstr "Plan erstellen"
+
+msgid "Building the plan…"
+msgstr "Plan wird erstellt…"
+
+msgid "A couple of questions first"
+msgstr "Zuerst ein paar Fragen"
+
+msgid "So the automation does exactly what you want."
+msgstr "Damit die Automatisierung genau das tut, was Sie möchten."
+
+msgid "Another answer…"
+msgstr "Andere Antwort…"
+
+msgid "Continue"
+msgstr "Weiter"
+
+msgid "Here’s how it would work"
+msgstr "So würde es funktionieren"
+
+msgid "Anything to change?"
+msgstr "Etwas zu ändern?"
+
+msgid "E.g. also let Maria know"
+msgstr "Z. B. auch Maria informieren"
+
+msgid "Change"
+msgstr "Ändern"
+
+msgid "Changing…"
+msgstr "Wird geändert…"
+
+msgid "Try it on a real record"
+msgstr "An einem echten Datensatz ausprobieren"
+
+msgid "Trying…"
+msgstr "Wird ausprobiert…"
+
+msgid "Save without turning on"
+msgstr "Speichern, ohne einzuschalten"
+
+msgid "Turn on"
+msgstr "Einschalten"
+
+msgid "Turning on…"
+msgstr "Wird eingeschaltet…"
+
+msgid "Start over"
+msgstr "Neu beginnen"
+
+msgid "Tried with"
+msgstr "Ausprobiert mit"
+
+msgid "Trial"
+msgstr "Test"
+
+msgid "Nothing was created, changed or sent. AI steps did run so you can see what they would write."
+msgstr "Es wurde nichts erstellt, geändert oder gesendet. KI-Schritte wurden ausgeführt, damit Sie sehen, was sie schreiben würden."
+
+msgid "Yes:"
+msgstr "Ja:"
+
+msgid "Otherwise:"
+msgstr "Andernfalls:"
+
+msgid "would take this path"
+msgstr "würde diesen Weg nehmen"
+
+msgid "doesn’t apply"
+msgstr "trifft nicht zu"
+
+msgid "Done and turned on!"
+msgstr "Fertig und eingeschaltet!"
+
+msgid "It starts with the next record that matches. Every run shows in its history."
+msgstr "Sie startet mit dem nächsten passenden Datensatz. Jede Ausführung erscheint in ihrem Verlauf."
+
+msgid "Saved, not turned on"
+msgstr "Gespeichert, nicht eingeschaltet"
+
+msgid "Turn it on whenever you like, here or from the list."
+msgstr "Schalten Sie sie ein, wann Sie möchten, hier oder in der Liste."
+
+msgid "Open in the advanced editor"
+msgstr "Im erweiterten Editor öffnen"
+
+msgid "Back to my automations"
+msgstr "Zurück zu meinen Automatisierungen"
+
+msgid "Build another"
+msgstr "Weitere erstellen"
+
+msgid "Choose an AI model first"
+msgstr "Wählen Sie zuerst ein KI-Modell"
+
+msgid "This automation was edited in the advanced editor. Open it there to change it."
+msgstr "Diese Automatisierung wurde im erweiterten Editor bearbeitet. Öffnen Sie sie dort, um sie zu ändern."
+
+msgid "Uses"
+msgstr "Verwendet"
+
+msgid "Nothing was created, changed or sent."
+msgstr "Es wurde nichts erstellt, geändert oder gesendet."
+
+msgid "Notice"
+msgstr "Hinweis"
+
+msgid "SMS"
+msgstr "SMS"
+
+msgid "If"
+msgstr "Wenn"
+
+msgid "Step"
+msgstr "Schritt"
+
+msgid "Install FAC Model Bridge and choose a model in the AI Command Center (/ai)."
+msgstr "Installieren Sie FAC Model Bridge und wählen Sie in der KI-Zentrale (/ai) ein Modell."
+
+msgid "Choose a default model in the AI Command Center (/ai) first."
+msgstr "Wählen Sie zuerst ein Standardmodell in der KI-Zentrale (/ai)."
+
+#, python-brace-format
+msgid "Your {0} account is the default, but no model is picked for it yet. Choose one in the AI Command Center → Models and spending."
+msgstr "Ihr {0}-Konto ist der Standard, aber dafür ist noch kein Modell gewählt. Wählen Sie eines in der KI-Zentrale → Modelle und Ausgaben."
+
+#, python-brace-format
+msgid "The model connection {0} is private. Share it with everyone in the AI Command Center (/ai)."
+msgstr "Die Modellverbindung {0} ist privat. Geben Sie sie in der KI-Zentrale (/ai) für alle frei."
+
+msgid "The AI did not answer properly. Try again."
+msgstr "Die KI hat nicht richtig geantwortet. Versuchen Sie es erneut."
+
+msgid "Describe what should happen in a sentence or two."
+msgstr "Beschreiben Sie in ein oder zwei Sätzen, was geschehen soll."
+
+#, python-brace-format
+msgid "I couldn’t turn that into an automation ({0}). Try describing it differently."
+msgstr "Daraus konnte ich keine Automatisierung machen ({0}). Versuchen Sie, es anders zu beschreiben."
+
+#, python-brace-format
+msgid "There are no «{0}» records yet to try this on. Create one and try again."
+msgstr "Es gibt noch keine Datensätze „{0}“, an denen dies ausprobiert werden kann. Legen Sie einen an und versuchen Sie es erneut."
+
+#, python-brace-format
+msgid "{0} needs a trigger that starts from a record."
+msgstr "{0} benötigt einen Auslöser, der von einem Datensatz startet."
+
+#, python-brace-format
+msgid "The field \"{0}\" does not exist on {1}."
+msgstr "Das Feld \"{0}\" existiert bei {1} nicht."
+
+#, python-brace-format
+msgid "The AI step \"{1}\" has no result called \"{0}\"."
+msgstr "Der KI-Schritt \"{1}\" hat kein Ergebnis namens \"{0}\"."
+
+#, python-brace-format
+msgid "{0} is not a record field, AI result or link."
+msgstr "{0} ist weder ein Datensatzfeld noch ein KI-Ergebnis oder Link."
+
+#, python-brace-format
+msgid "{0} is not a team member on this site."
+msgstr "{0} ist kein Teammitglied auf dieser Website."
+
+#, python-brace-format
+msgid "{0} is not available on this site."
+msgstr "{0} ist auf dieser Website nicht verfügbar."
+
+#, python-brace-format
+msgid "Unknown comparison \"{0}\"."
+msgstr "Unbekannter Vergleich \"{0}\"."
+
+#, python-brace-format
+msgid "Unknown trigger \"{0}\"."
+msgstr "Unbekannter Auslöser \"{0}\"."
+
+#, python-brace-format
+msgid "Unknown booking event \"{0}\"."
+msgstr "Unbekanntes Buchungsereignis \"{0}\"."
+
+#, python-brace-format
+msgid "Unknown step \"{0}\"."
+msgstr "Unbekannter Schritt \"{0}\"."
+
+#, python-brace-format
+msgid "\"{0}\" must be a short lowercase name (letters, digits, _)."
+msgstr "\"{0}\" muss ein kurzer Kleinbuchstabenname sein (Buchstaben, Ziffern, _)."
+
+msgid "AI steps can't go inside an \"if\"."
+msgstr "KI-Schritte können nicht in einem \"if\" stehen."
+
+msgid "An \"if\" can't go inside another \"if\"."
+msgstr "Ein \"if\" kann nicht in einem anderen \"if\" stehen."
+
+msgid "An AI step needs 1-20 inputs in \"give\"."
+msgstr "Ein KI-Schritt benötigt 1–20 Eingaben in \"give\"."
+
+msgid "An AI step needs 1-20 results in \"get\"."
+msgstr "Ein KI-Schritt benötigt 1–20 Ergebnisse in \"get\"."
+
+#, python-brace-format
+msgid "The choice result \"{0}\" needs its choices."
+msgstr "Das Auswahlergebnis \"{0}\" benötigt seine Auswahlmöglichkeiten."
+
+#, python-brace-format
+msgid "{0} has no email field to send to."
+msgstr "{0} hat kein E-Mail-Feld, an das gesendet werden kann."
+
+msgid "SMS can only be sent to CRM leads or deals."
+msgstr "SMS können nur an CRM-Interessenten oder -Deals gesendet werden."
+
+msgid "AI never emails customers on its own: AI-written messages become a task with the draft, for someone to review and send."
+msgstr "Die KI schreibt Kunden nie von sich aus E-Mails: Von der KI verfasste Nachrichten werden zu einer Aufgabe mit dem Entwurf, den jemand prüft und sendet."
+
+#, python-brace-format
+msgid "Review and send: {0}"
+msgstr "Prüfen und senden: {0}"
+
+#, python-brace-format
+msgid "Create a task for {0} to review and send the draft «{1}»"
+msgstr "Eine Aufgabe für {0} erstellen, um den Entwurf „{1}“ zu prüfen und zu senden"
+
+msgid "Can’t do that yet"
+msgstr "Das geht noch nicht"
+
+msgid "Created by the automation builder for one workflow step."
+msgstr "Vom Automatisierungs-Builder für einen Ablaufschritt erstellt."
+
+msgid "AI steps need the latest Quest Automations (with Model Connections). You can try this plan, but update Automations before saving it."
+msgstr "KI-Schritte benötigen die neueste Version von Quest Automations (mit Modellverbindungen). Sie können diesen Plan ausprobieren, aber aktualisieren Sie Automations, bevor Sie ihn speichern."
+
+msgid "Otherwise"
+msgstr "Andernfalls"
+
+msgid "Check condition"
+msgstr "Bedingung prüfen"
+
+#, python-brace-format
+msgid "When {0} is created"
+msgstr "Wenn {0} erstellt wird"
+
+#, python-brace-format
+msgid "When {0} is changed"
+msgstr "Wenn {0} geändert wird"
+
+#, python-brace-format
+msgid " (only {0})"
+msgstr " (nur {0})"
+
+#, python-brace-format
+msgid "When the status of {0} becomes «{1}»"
+msgstr "Wenn der Status von {0} zu „{1}“ wird"
+
+#, python-brace-format
+msgid "When a booking {0}"
+msgstr "Wenn eine Buchung {0}"
+
+#, python-brace-format
+msgid "Every {0} {1}"
+msgstr "Alle {0} {1}"
+
+msgid "When someone runs it by hand"
+msgstr "Wenn jemand ihn von Hand ausführt"
+
+#, python-brace-format
+msgid ", only if {0}"
+msgstr ", nur wenn {0}"
+
+#, python-brace-format
+msgid "AI: {0} → gives {1}"
+msgstr "KI: {0} → liefert {1}"
+
+#, python-brace-format
+msgid "Create the task «{0}» for {1}"
+msgstr "Die Aufgabe „{0}“ für {1} erstellen"
+
+#, python-brace-format
+msgid "Add the note «{0}» to the record"
+msgstr "Die Notiz „{0}“ zum Datensatz hinzufügen"
+
+#, python-brace-format
+msgid "Notify {0}: «{1}»"
+msgstr "{0} benachrichtigen: „{1}“"
+
+#, python-brace-format
+msgid "Email {0}: «{1}»"
+msgstr "{0} eine E-Mail senden: „{1}“"
+
+#, python-brace-format
+msgid "Send an SMS: «{0}»"
+msgstr "Eine SMS senden: „{0}“"
+
+#, python-brace-format
+msgid "Set {0} to «{1}»"
+msgstr "{0} auf „{1}“ setzen"
+
+#, python-brace-format
+msgid "Wait {0} {1}"
+msgstr "{0} {1} warten"
+
+#, python-brace-format
+msgid "Get the booking link ({0})"
+msgstr "Den Buchungslink abrufen ({0})"
+
+#, python-brace-format
+msgid "If {0}"
+msgstr "Wenn {0}"
+
+msgid "any service"
+msgstr "jede Leistung"
+
+msgid "the record’s owner"
+msgstr "der Verantwortliche des Datensatzes"
+
+msgid "the customer"
+msgstr "der Kunde"
+
+#, python-brace-format
+msgid "{0} is «{1}»"
+msgstr "{0} ist „{1}“"
+
+#, python-brace-format
+msgid "{0} is not «{1}»"
+msgstr "{0} ist nicht „{1}“"
+
+#, python-brace-format
+msgid "{0} contains «{1}»"
+msgstr "{0} enthält „{1}“"
+
+#, python-brace-format
+msgid "{0} doesn’t contain «{1}»"
+msgstr "{0} enthält nicht „{1}“"
+
+#, python-brace-format
+msgid "{0} is empty"
+msgstr "{0} ist leer"
+
+#, python-brace-format
+msgid "{0} is filled in"
+msgstr "{0} ist ausgefüllt"
+
+msgid "minutes"
+msgstr "Minuten"
+
+msgid "hours"
+msgstr "Stunden"
+
+msgid "days"
+msgstr "Tage"
+
+msgid "weeks"
+msgstr "Wochen"
+
+msgid "minute"
+msgstr "Minute"
+
+msgid "hour"
+msgstr "Stunde"
+
+msgid "day"
+msgstr "Tag"
+
+msgid "week"
+msgstr "Woche"
+
+msgid "is made"
+msgstr "erstellt wird"
+
+msgid "is confirmed"
+msgstr "bestätigt wird"
+
+msgid "is moved"
+msgstr "verschoben wird"
+
+msgid "is cancelled"
+msgstr "storniert wird"
+
+msgid "expires unpaid"
+msgstr "unbezahlt abläuft"
+
+msgid "is completed"
+msgstr "abgeschlossen wird"
+
+msgid "is a no-show"
+msgstr "nicht erscheint"
+
+msgid "needs attention"
+msgstr "Aufmerksamkeit erfordert"
+
+msgid "gets its reminder"
+msgstr "ihre Erinnerung erhält"
+
+msgid "a lead"
+msgstr "ein Interessent"
+
+msgid "a deal"
+msgstr "ein Deal"
+
+msgid "a booking"
+msgstr "eine Buchung"
+
+msgid "a customer"
+msgstr "ein Kunde"
+
+msgid "a contact"
+msgstr "ein Kontakt"
+
+msgid "a quotation"
+msgstr "ein Angebot"
+
+msgid "a sales order"
+msgstr "ein Auftrag"
+
+msgid "an invoice"
+msgstr "eine Rechnung"
+
+msgid "a payment"
+msgstr "eine Zahlung"
+
+msgid "a task"
+msgstr "eine Aufgabe"
+
+msgid "a support ticket"
+msgstr "ein Support-Ticket"
+
+msgid "Welcome new leads"
+msgstr "Neue Interessenten begrüßen"
+
+msgid "When a new lead comes in, assign a call task to the lead owner for today and email the lead a short welcome from the owner."
+msgstr "Wenn ein neuer Interessent eingeht, dem Verantwortlichen für heute eine Anrufaufgabe zuweisen und dem Interessenten eine kurze Begrüßung im Namen des Verantwortlichen per E-Mail senden."
+
+msgid "Sort incoming leads"
+msgstr "Eingehende Interessenten sortieren"
+
+msgid "When a new lead comes in, have the AI read their message and decide if it is urgent. If it is urgent, notify the lead owner right away."
+msgstr "Wenn ein neuer Interessent eingeht, die KI seine Nachricht lesen und entscheiden lassen, ob sie dringend ist. Ist sie dringend, den Verantwortlichen sofort benachrichtigen."
+
+msgid "After a meeting"
+msgstr "Nach einer Besprechung"
+
+msgid "When a booking is completed, have the AI summarize the notes into decisions and to-dos, and add the summary as a note."
+msgstr "Wenn eine Buchung abgeschlossen ist, die KI die Notizen in Entscheidungen und To-dos zusammenfassen lassen und die Zusammenfassung als Notiz hinzufügen."
+
+msgid "Win back no-shows"
+msgstr "Nicht erschienene Kunden zurückgewinnen"
+
+msgid "When someone doesn’t show up to their booking, wait one hour and send them the link to book again."
+msgstr "Wenn jemand nicht zu seiner Buchung erscheint, eine Stunde warten und ihm den Link zum erneuten Buchen senden."
+
+msgid "Follow up on deals"
+msgstr "Deals nachfassen"
+
+msgid "When a deal moves to Proposal, wait 3 days and create a follow-up task for the deal owner."
+msgstr "Wenn ein Deal in „Angebot“ wechselt, 3 Tage warten und eine Nachfassaufgabe für den Verantwortlichen des Deals erstellen."
+
+msgid "Expected a ready plan."
+msgstr "Ein fertiger Plan wurde erwartet."
+
+msgid "A booking link step only has \"url\"."
+msgstr "Ein Schritt für den Buchungslink hat nur \"url\"."
+
+msgid "Schedule needs every.amount and every.unit."
+msgstr "Der Zeitplan benötigt every.amount und every.unit."
+
+msgid "Booking links can't go inside an \"if\"."
+msgstr "Buchungslinks können nicht in einem \"if\" stehen."
+
+msgid "An email needs a subject and a body."
+msgstr "Eine E-Mail benötigt einen Betreff und einen Text."
+
+msgid "A wait needs amount and unit."
+msgstr "Eine Wartezeit benötigt amount und unit."
+
+msgid "An \"if\" needs steps in then or else."
+msgstr "Ein \"if\" benötigt Schritte in then oder else."
+
+msgid "The plan needs a name."
+msgstr "Der Plan benötigt einen Namen."
+
+msgid "Give the plan 1-40 steps."
+msgstr "Geben Sie dem Plan 1–40 Schritte."
+
+msgid "Apply change"
+msgstr "Änderung anwenden"
+
+msgid "Mail"
+msgstr "E-Mail"
+
+msgid "Apply"
+msgstr "Anwenden"
+
+msgid "System Manager or Sales Manager access is required"
+msgstr "Zugriff als System Manager oder Sales Manager erforderlich"
+
+msgid "Unsupported method"
+msgstr "Nicht unterstützte Methode"
+
+msgid "Mutations require POST"
+msgstr "Änderungen erfordern POST"
+
+msgid "Request body must be an object"
+msgstr "Der Anfrage-Body muss ein Objekt sein"
+
+msgid "Request exceeds 1 MB"
+msgstr "Die Anfrage überschreitet 1 MB"
+
+msgid "Only Joseph can manage this connection and approve follow-ups."
+msgstr "Nur Joseph kann diese Verbindung verwalten und Nachfassnachrichten genehmigen."
+
+msgid "Provide the protected registration file produced by the sign-in helper."
+msgstr "Geben Sie die geschützte Registrierungsdatei an, die der Anmeldehelfer erzeugt hat."
+
+msgid "Prepare sign-in first."
+msgstr "Bereiten Sie zuerst die Anmeldung vor."
+
+msgid "Invalid registration file."
+msgstr "Ungültige Registrierungsdatei."
+
+msgid "Registration could not be verified. Start a fresh sign-in attempt."
+msgstr "Die Registrierung konnte nicht überprüft werden. Starten Sie einen neuen Anmeldeversuch."
+
+msgid "Choose a model available to your connected ChatGPT account."
+msgstr "Wählen Sie ein Modell, das für Ihr verbundenes ChatGPT-Konto verfügbar ist."
+
+msgid "Provide a test scenario under 12,000 characters."
+msgstr "Geben Sie ein Testszenario mit weniger als 12.000 Zeichen an."
+
+msgid "This cancellation is no longer current. Review the meeting before following up."
+msgstr "Diese Stornierung ist nicht mehr aktuell. Prüfen Sie die Besprechung, bevor Sie nachfassen."
+
+msgid "The meeting must link to a CRM Lead or Contact."
+msgstr "Die Besprechung muss mit einem CRM-Interessenten oder -Kontakt verknüpft sein."
+
+msgid "Internal bookings do not receive customer cancellation follow-ups."
+msgstr "Interne Buchungen erhalten keine Nachfassnachrichten zu Kundenstornierungen."
+
+msgid "CRM email changed. Review the cancellation record before generating a draft."
+msgstr "Die CRM-E-Mail hat sich geändert. Prüfen Sie den Stornierungsdatensatz, bevor Sie einen Entwurf erzeugen."
+
+msgid "This draft is not available for sending."
+msgstr "Dieser Entwurf steht zum Senden nicht zur Verfügung."
+
+msgid "The approved email needs a subject and message."
+msgstr "Die genehmigte E-Mail benötigt einen Betreff und eine Nachricht."
+
+msgid "The draft changed. Review the current recipient and message again."
+msgstr "Der Entwurf hat sich geändert. Prüfen Sie den aktuellen Empfänger und die Nachricht erneut."
+
+msgid "The CRM email changed. Review the recipient before approving."
+msgstr "Die CRM-E-Mail hat sich geändert. Prüfen Sie den Empfänger, bevor Sie genehmigen."
+
+msgid "The Joseph email account must be enabled before sending."
+msgstr "Das E-Mail-Konto von Joseph muss vor dem Senden aktiviert sein."
+
+msgid "This message has already been queued."
+msgstr "Diese Nachricht wurde bereits in die Warteschlange gestellt."
+
+msgid "Not permitted to read this document type"
+msgstr "Keine Berechtigung, diesen Dokumenttyp zu lesen"
+
+msgid "Saving updates future drafts immediately. Existing drafts keep their original policy. Use Test instructions to try unsaved changes without sending email."
+msgstr "Beim Speichern werden künftige Entwürfe sofort aktualisiert. Bestehende Entwürfe behalten ihre ursprüngliche Richtlinie. Verwenden Sie „Anweisungen testen“, um ungespeicherte Änderungen auszuprobieren, ohne E-Mails zu senden."
+
+msgid "Test instructions"
+msgstr "Anweisungen testen"
+
+msgid "Try a cancellation scenario"
+msgstr "Ein Stornierungsszenario ausprobieren"
+
+msgid "Scenario"
+msgstr "Szenario"
+
+msgid "Alex is interested in a website redesign but cancelled because of an urgent deadline. They asked for our booking link to choose a time next week. No scope or pricing has been agreed."
+msgstr "Alex interessiert sich für ein Website-Redesign, hat aber wegen einer dringenden Frist storniert. Alex hat nach unserem Buchungslink gefragt, um nächste Woche einen Termin zu wählen. Es wurden weder Umfang noch Preise vereinbart."
+
+msgid "Generate test draft"
+msgstr "Testentwurf erzeugen"
+
+msgid "Test result — nothing sent"
+msgstr "Testergebnis – nichts gesendet"
+
+#, python-brace-format
+msgid "Policy {0}"
+msgstr "Richtlinie {0}"
+
+msgid "Review and approve sending"
+msgstr "Senden prüfen und genehmigen"
+
+msgid "To:"
+msgstr "An:"
+
+msgid "From:"
+msgstr "Von:"
+
+msgid "Subject:"
+msgstr "Betreff:"
+
+msgid "Approve sending this exact email?"
+msgstr "Das Senden genau dieser E-Mail genehmigen?"
+
+msgid "Approved email queued for delivery."
+msgstr "Die genehmigte E-Mail wurde zur Zustellung eingereiht."
+
+msgid "Prepare AI draft"
+msgstr "KI-Entwurf vorbereiten"
+
+msgid "Draft preparation queued."
+msgstr "Die Entwurfserstellung wurde eingereiht."
+
+msgid "Dismiss follow-up"
+msgstr "Nachfassnachricht verwerfen"
+
+msgid "Close this follow-up without sending an email?"
+msgstr "Diese Nachfassnachricht schließen, ohne eine E-Mail zu senden?"
+
+msgid "Provide a valid Cal.com booking UID."
+msgstr "Geben Sie eine gültige Cal.com-Buchungs-UID an."
+
+#, python-brace-format
+msgid "Use the follow-up actions to change {0}."
+msgstr "Verwenden Sie die Nachfassnachrichten, um {0} zu ändern."
+
+msgid "Only drafts awaiting review can be edited."
+msgstr "Nur Entwürfe, die auf Prüfung warten, können bearbeitet werden."
+
+msgid "Provide a single-line email subject up to 140 characters."
+msgstr "Geben Sie einen einzeiligen E-Mail-Betreff mit bis zu 140 Zeichen an."
+
+msgid "The draft must be under 12,000 characters."
+msgstr "Der Entwurf muss weniger als 12.000 Zeichen haben."
+
+msgid "Continue with ChatGPT"
+msgstr "Weiter mit ChatGPT"
+
+msgid "Connect your ChatGPT plan"
+msgstr "Verbinden Sie Ihren ChatGPT-Tarif"
+
+msgid "Complete the Quest Automations sign-in helper on your computer, then import its protected registration file here. AI requests run on your Frappe Cloud site after sign-in; your computer can be turned off."
+msgstr "Schließen Sie den Anmeldehelfer von Quest Automations auf Ihrem Computer ab und importieren Sie dann die geschützte Registrierungsdatei hier. KI-Anfragen laufen nach der Anmeldung auf Ihrer Frappe-Cloud-Website; Ihr Computer kann ausgeschaltet sein."
+
+msgid "Host ID:"
+msgstr "Host-ID:"
+
+msgid "Registration ID:"
+msgstr "Registrierungs-ID:"
+
+msgid "(first sign-in)"
+msgstr "(erste Anmeldung)"
+
+#, python-brace-format
+msgid "This connects ChatGPT plan usage. It does not provide access to your ChatGPT conversations. Manage access and limits in {0}."
+msgstr "Dies verbindet die Nutzung Ihres ChatGPT-Tarifs. Es gewährt keinen Zugriff auf Ihre ChatGPT-Unterhaltungen. Verwalten Sie Zugriff und Limits in {0}."
+
+msgid "ChatGPT Settings"
+msgstr "ChatGPT-Einstellungen"
+
+msgid "Import protected registration"
+msgstr "Geschützte Registrierung importieren"
+
+msgid "Choose the protected registration JSON file (under 50 KB)."
+msgstr "Wählen Sie die geschützte JSON-Registrierungsdatei (unter 50 KB)."
+
+msgid "ChatGPT connected. Credentials are encrypted in ERPNext. Remove the temporary registration file from your computer after verification."
+msgstr "ChatGPT verbunden. Die Zugangsdaten sind in ERPNext verschlüsselt. Entfernen Sie die temporäre Registrierungsdatei nach der Überprüfung von Ihrem Computer."
+
+msgid "Choose AI model"
+msgstr "KI-Modell auswählen"
+
+msgid "Prepare waiting follow-ups"
+msgstr "Wartende Nachfassnachrichten vorbereiten"
+
+#, python-brace-format
+msgid "{0} follow-ups queued for drafting."
+msgstr "{0} Nachfassnachrichten zur Entwurfserstellung eingereiht."
+
+msgid "Disconnect ChatGPT"
+msgstr "ChatGPT trennen"
+
+msgid "Disconnect this ChatGPT session?"
+msgstr "Diese ChatGPT-Sitzung trennen?"
+
+msgid "Remote revocation was not confirmed. Disconnect the app in ChatGPT Settings too."
+msgstr "Der Widerruf auf der Gegenseite wurde nicht bestätigt. Trennen Sie die App auch in den ChatGPT-Einstellungen."
+
+msgid "Use the connection buttons to change ChatGPT settings."
+msgstr "Verwenden Sie die Verbindungsschaltflächen, um die ChatGPT-Einstellungen zu ändern."
+
+#, python-brace-format
+msgid "Workflows use published revision {0}. Save keeps your edits as a draft; Publish makes them live. Test draft runs AI only and records a debug result."
+msgstr "Abläufe verwenden die veröffentlichte Revision {0}. „Speichern“ behält Ihre Änderungen als Entwurf; „Veröffentlichen“ schaltet sie live. „Entwurf testen“ führt nur die KI aus und zeichnet ein Debug-Ergebnis auf."
+
+msgid "Define the inputs and result, test with sample data, then publish. Testing does not run CRM or email actions."
+msgstr "Legen Sie Eingaben und Ergebnis fest, testen Sie mit Beispieldaten und veröffentlichen Sie dann. Beim Testen werden keine CRM- oder E-Mail-Aktionen ausgeführt."
+
+msgid "Test draft"
+msgstr "Entwurf testen"
+
+msgid "Test this capability"
+msgstr "Diese Funktion testen"
+
+msgid "Test input (JSON)"
+msgstr "Testeingabe (JSON)"
+
+msgid "Run AI test"
+msgstr "KI-Test ausführen"
+
+msgid "AI test queued"
+msgstr "KI-Test eingereiht"
+
+msgid "A debug run was queued. It uses your connected ChatGPT allowance and runs no follow-on actions."
+msgstr "Eine Debug-Ausführung wurde eingereiht. Sie nutzt Ihr verbundenes ChatGPT-Kontingent und führt keine Folgeaktionen aus."
+
+msgid "Open test result"
+msgstr "Testergebnis öffnen"
+
+msgid "Publish capability"
+msgstr "Funktion veröffentlichen"
+
+msgid "Publish these instructions and formats for future workflow runs?"
+msgstr "Diese Anweisungen und Formate für künftige Ablaufausführungen veröffentlichen?"
+
+msgid "Run history"
+msgstr "Ausführungsverlauf"
+
+msgid "The result below passed the declared output format. Test runs do not execute CRM or email actions."
+msgstr "Das Ergebnis unten hat das deklarierte Ausgabeformat bestanden. Testläufe führen keine CRM- oder E-Mail-Aktionen aus."
+
+msgid "This run stopped. Read the notice and inspect the saved input and definition before starting a new test."
+msgstr "Diese Ausführung wurde gestoppt. Lesen Sie den Hinweis und prüfen Sie die gespeicherte Eingabe und Definition, bevor Sie einen neuen Test starten."
+
+msgid "This run is queued or processing. Refresh shortly to see the result."
+msgstr "Diese Ausführung ist eingereiht oder wird verarbeitet. Aktualisieren Sie in Kürze, um das Ergebnis zu sehen."
+
+msgid "Refresh result"
+msgstr "Ergebnis aktualisieren"
+
+msgid "Open capability"
+msgstr "Funktion öffnen"
+
+msgid "Invite them to reschedule"
+msgstr "Zum Verschieben des Termins einladen"
+
+msgid "Ask a clarifying question"
+msgstr "Eine klärende Frage stellen"
+
+msgid "Propose the next project step"
+msgstr "Den nächsten Projektschritt vorschlagen"
+
+msgid "No email recommended"
+msgstr "Keine E-Mail empfohlen"
+
+msgid "Ready for your review"
+msgstr "Bereit zur Prüfung"
+
+msgid "Check the context and adjust the email. You choose when it sends."
+msgstr "Prüfen Sie den Kontext und passen Sie die E-Mail an. Sie entscheiden, wann sie gesendet wird."
+
+msgid "Approved and queued"
+msgstr "Genehmigt und eingereiht"
+
+msgid "You approved this message. It has been queued for delivery; this does not confirm inbox delivery."
+msgstr "Sie haben diese Nachricht genehmigt. Sie wurde zur Zustellung eingereiht; dies bestätigt nicht die Zustellung im Posteingang."
+
+msgid "Read the recommendation below. You can close this follow-up without contacting them."
+msgstr "Lesen Sie die Empfehlung unten. Sie können diese Nachfassnachricht schließen, ohne die Person zu kontaktieren."
+
+msgid "Closed without sending"
+msgstr "Ohne Senden geschlossen"
+
+msgid "This follow-up was dismissed."
+msgstr "Diese Nachfassnachricht wurde verworfen."
+
+msgid "Draft needs attention"
+msgstr "Entwurf erfordert Aufmerksamkeit"
+
+msgid "Check the notice below, then try preparing the draft again."
+msgstr "Prüfen Sie den Hinweis unten und versuchen Sie dann erneut, den Entwurf vorzubereiten."
+
+msgid "Preparing the draft"
+msgstr "Entwurf wird vorbereitet"
+
+msgid "Refresh this record shortly to see the recommendation."
+msgstr "Aktualisieren Sie diesen Datensatz in Kürze, um die Empfehlung zu sehen."
+
+msgid "Email to your contact"
+msgstr "E-Mail an Ihren Kontakt"
+
+msgid "From"
+msgstr "Von"
+
+msgid "See the outgoing email record"
+msgstr "Den Datensatz der ausgehenden E-Mail ansehen"
+
+msgid "Review & send"
+msgstr "Prüfen und senden"
+
+msgid "Save draft"
+msgstr "Entwurf speichern"
+
+msgid "Prepare draft again"
+msgstr "Entwurf erneut vorbereiten"
+
+msgid "Refresh"
+msgstr "Aktualisieren"
+
+msgid "Close without sending"
+msgstr "Ohne Senden schließen"
+
+msgid "Edits stay here until you save. Review & send saves first and shows a final confirmation."
+msgstr "Änderungen bleiben hier, bis Sie speichern. „Prüfen und senden“ speichert zuerst und zeigt eine abschließende Bestätigung."
+
+msgid "This message cannot be edited in its current state."
+msgstr "Diese Nachricht kann in ihrem aktuellen Zustand nicht bearbeitet werden."
+
+msgid "Meeting context"
+msgstr "Besprechungskontext"
+
+msgid "Recommended next step"
+msgstr "Empfohlener nächster Schritt"
+
+msgid "Waiting for a recommendation"
+msgstr "Warten auf eine Empfehlung"
+
+msgid "The recommendation will appear after the draft is ready."
+msgstr "Die Empfehlung erscheint, sobald der Entwurf fertig ist."
+
+msgid "Why they cancelled"
+msgstr "Warum storniert wurde"
+
+msgid "No cancellation reason was provided."
+msgstr "Es wurde kein Stornierungsgrund angegeben."
+
+msgid "Open meeting"
+msgstr "Besprechung öffnen"
+
+msgid "Review task"
+msgstr "Prüfaufgabe"
+
+msgid "Evidence behind the draft"
+msgstr "Belege für den Entwurf"
+
+msgid "No supporting records were provided."
+msgstr "Es wurden keine unterstützenden Datensätze angegeben."
+
+msgid "Details & troubleshooting"
+msgstr "Details und Fehlersuche"
+
+msgid "Not yet selected"
+msgstr "Noch nicht ausgewählt"
+
+#, python-brace-format
+msgid "Booking: {0}"
+msgstr "Buchung: {0}"
+
+#, python-brace-format
+msgid "Review notification: {0}"
+msgstr "Prüfbenachrichtigung: {0}"
+
+msgid "Not yet queued"
+msgstr "Noch nicht eingereiht"
+
+#, python-brace-format
+msgid "Approved: {0}"
+msgstr "Genehmigt: {0}"
+
+msgid "Open outgoing email"
+msgstr "Ausgehende E-Mail öffnen"
+
+#, python-brace-format
+msgid "Notifications to you come from {0}."
+msgstr "Benachrichtigungen an Sie kommen von {0}."
+
+msgid "Edit drafting playbook"
+msgstr "Entwurfsleitfaden bearbeiten"
+
+msgid "Edit this interface"
+msgstr "Diese Oberfläche bearbeiten"
+
+msgid "No email to send"
+msgstr "Keine E-Mail zu senden"
+
+msgid "The AI recommends closing this follow-up. Read the reasoning and supporting records alongside, then choose Close without sending."
+msgstr "Die KI empfiehlt, diese Nachfassnachricht zu schließen. Lesen Sie die Begründung und die unterstützenden Datensätze daneben und wählen Sie dann „Ohne Senden schließen“."
+
+#, python-brace-format
+msgid "Drafting policy: {0}"
+msgstr "Entwurfsrichtlinie: {0}"
+
+msgid "Drafting policy details unavailable"
+msgstr "Details zur Entwurfsrichtlinie nicht verfügbar"
+
+msgid "Prepared before playbook version tracking"
+msgstr "Vor der Versionsverfolgung des Leitfadens vorbereitet"
+
+msgid "Unsaved changes"
+msgstr "Nicht gespeicherte Änderungen"
+
+msgid "Draft saved"
+msgstr "Entwurf gespeichert"
+
+msgid "Draft preparation queued. Refresh shortly."
+msgstr "Entwurfserstellung eingereiht. Aktualisieren Sie in Kürze."
+
+msgid "This draft is no longer available for sending. Refresh to see its current state."
+msgstr "Dieser Entwurf steht zum Senden nicht mehr zur Verfügung. Aktualisieren Sie, um den aktuellen Stand zu sehen."
+
+msgid "Approve this email"
+msgstr "Diese E-Mail genehmigen"
+
+msgid "Approve & send"
+msgstr "Genehmigen und senden"
+
+msgid "Approve & send queues this exact email to the recipient above."
+msgstr "„Genehmigen und senden“ reiht genau diese E-Mail für den oben genannten Empfänger ein."
+
+msgid "AI model"
+msgstr "KI-Modell"
+
+msgid "Approved at"
+msgstr "Genehmigt am"
+
+msgid "Approved by"
+msgstr "Genehmigt von"
+
+msgid "Approved email"
+msgstr "Genehmigte E-Mail"
+
+msgid "Automation Record"
+msgstr "Automatisierungsdatensatz"
+
+msgid "Cal.com booking UID"
+msgstr "Cal.com-Buchungs-UID"
+
+msgid "Cancellation reason"
+msgstr "Stornierungsgrund"
+
+msgid "Capability"
+msgstr "Funktion"
+
+msgid "Capability key"
+msgstr "Funktionsschlüssel"
+
+msgid "Capability name"
+msgstr "Funktionsname"
+
+msgid "ChatGPT account"
+msgstr "ChatGPT-Konto"
+
+msgid "Connected"
+msgstr "Verbunden"
+
+msgid "Connection notice"
+msgstr "Verbindungshinweis"
+
+msgid "Definition fingerprint"
+msgstr "Fingerabdruck der Definition"
+
+msgid "Definition used"
+msgstr "Verwendete Definition"
+
+msgid "Disconnected"
+msgstr "Getrennt"
+
+msgid "Dismissed"
+msgstr "Verworfen"
+
+msgid "Draft failed"
+msgstr "Entwurf fehlgeschlagen"
+
+msgid "Draft notice"
+msgstr "Entwurfshinweis"
+
+msgid "Draft playbook snapshot"
+msgstr "Schnappschuss des Entwurfsleitfadens"
+
+msgid "Drafting instructions"
+msgstr "Anweisungen zur Entwurfserstellung"
+
+msgid "Due"
+msgstr "Fällig"
+
+msgid "Email draft"
+msgstr "E-Mail-Entwurf"
+
+msgid "Email signature"
+msgstr "E-Mail-Signatur"
+
+msgid "Enabled for workflows"
+msgstr "Für Abläufe aktiviert"
+
+msgid "Host ID"
+msgstr "Host-ID"
+
+msgid "How to write follow-ups"
+msgstr "Wie Nachfassnachrichten geschrieben werden"
+
+msgid "Input"
+msgstr "Eingabe"
+
+msgid "Input format"
+msgstr "Eingabeformat"
+
+msgid "Inputs and results"
+msgstr "Eingaben und Ergebnisse"
+
+msgid "Kind"
+msgstr "Art"
+
+msgid "Last published"
+msgstr "Zuletzt veröffentlicht"
+
+msgid "Live version"
+msgstr "Live-Version"
+
+msgid "Needs review"
+msgstr "Zu prüfen"
+
+msgid "No follow-up"
+msgstr "Keine Nachfassnachricht"
+
+msgid "Output format"
+msgstr "Ausgabeformat"
+
+msgid "Parent Record"
+msgstr "Übergeordneter Datensatz"
+
+msgid "Payload"
+msgstr "Payload"
+
+msgid "Protected credentials"
+msgstr "Geschützte Zugangsdaten"
+
+msgid "Published definition"
+msgstr "Veröffentlichte Definition"
+
+msgid "Published revision"
+msgstr "Veröffentlichte Revision"
+
+msgid "Publishing status"
+msgstr "Veröffentlichungsstatus"
+
+msgid "Quest AI Capability"
+msgstr "Quest AI Capability"
+
+msgid "Quest AI Run"
+msgstr "Quest AI Run"
+
+msgid "Quest ChatGPT Connection"
+msgstr "Quest ChatGPT Connection"
+
+msgid "Quest Followup Playbook"
+msgstr "Quest Followup Playbook"
+
+msgid "Quest Meeting Followup"
+msgstr "Quest Meeting Followup"
+
+msgid "Registration ID"
+msgstr "Registrierungs-ID"
+
+msgid "Review email queued"
+msgstr "Prüf-E-Mail eingereiht"
+
+msgid "Review notification introduction"
+msgstr "Einleitung der Prüfbenachrichtigung"
+
+msgid "Run"
+msgstr "Ausführung"
+
+msgid "Run type"
+msgstr "Ausführungstyp"
+
+msgid "Saved capability"
+msgstr "Gespeicherte Funktion"
+
+msgid "Secret"
+msgstr "Secret"
+
+msgid "Supporting CRM records"
+msgstr "Unterstützende CRM-Datensätze"
+
+msgid "Test"
+msgstr "Test"
+
+msgid "Test input"
+msgstr "Testeingabe"
+
+msgid "Tone, decision guidance and business context. Approval and safety checks stay enforced in code."
+msgstr "Ton, Entscheidungshilfen und Geschäftskontext. Genehmigungs- und Sicherheitsprüfungen bleiben im Code erzwungen."
+
+msgid "Verified account ID"
+msgstr "Verifizierte Konto-ID"
+
+msgid "Waiting for ChatGPT"
+msgstr "Warten auf ChatGPT"
+
+msgid "What this capability does"
+msgstr "Was diese Funktion tut"
+
+msgid "Why this follow-up"
+msgstr "Warum diese Nachfassnachricht"
+
+msgid "Workflow run"
+msgstr "Ablaufausführung"
+
+msgid "Workflow step"
+msgstr "Ablaufschritt"
+
+msgid "reschedule"
+msgstr "Zur Terminverschiebung einladen"
+
+msgid "clarify"
+msgstr "Um Klärung bitten"
+
+msgid "commercial_proposal"
+msgstr "commercial_proposal"
+
+msgid "no_follow_up"
+msgstr "no_follow_up"
+
+msgctxt "Thinking level"
+msgid "Light"
+msgstr "Leicht"
+
+msgid "Uses the capability's Model Connection, or the default model from the AI Command Center (/ai). Map only the data this job needs. New published instructions apply to future runs."
+msgstr "Verwendet die Modellverbindung der Funktion oder das Standardmodell aus der KI-Zentrale (/ai). Ordnen Sie nur die Daten zu, die diese Aufgabe benötigt. Neue veröffentlichte Anweisungen gelten für künftige Ausführungen."
+
+msgid "Only a System Manager can manage Quest Automations AI and approve follow-ups."
+msgstr "Nur ein System Manager kann die KI von Quest Automations verwalten und Nachfassnachrichten genehmigen."
+
+msgid "A debug run was queued. It uses this capability's model connection (or the default model from the AI Command Center), counts toward that connection's usage limits and runs no follow-on actions."
+msgstr "Eine Debug-Ausführung wurde eingereiht. Sie nutzt die Modellverbindung dieser Funktion (oder das Standardmodell aus der KI-Zentrale), zählt zu den Nutzungslimits dieser Verbindung und führt keine Folgeaktionen aus."
+
+msgid "Refresh this record shortly to see the recommendation. If the notice asks for a model, choose one in the AI Command Center (/ai) and prepare the draft again."
+msgstr "Aktualisieren Sie diesen Datensatz in Kürze, um die Empfehlung zu sehen. Wenn der Hinweis ein Modell verlangt, wählen Sie eines in der KI-Zentrale (/ai) und bereiten Sie den Entwurf erneut vor."
+
+msgid "The address in Quest Automations settings"
+msgstr "Die Adresse in den Einstellungen von Quest Automations"
+
+msgid "Set \"Send follow-ups from\" in Quest Automations settings to an email account with outgoing mail on."
+msgstr "Legen Sie „Send follow-ups from“ in den Einstellungen von Quest Automations auf ein E-Mail-Konto mit aktiviertem Postausgang fest."
+
+msgid "Optional. A FAC Model Bridge Model Connection for this capability only, shared with everyone or belonging to the AI manager. Empty: the Quest Automations model, else the site default model from the AI Command Center (/ai). Takes effect on the next run without publishing."
+msgstr "Optional. Eine Modellverbindung von FAC Model Bridge nur für diese Funktion, für alle freigegeben oder dem KI-Verantwortlichen gehörend. Leer: das Modell von Quest Automations, sonst das Standardmodell der Website aus der KI-Zentrale (/ai). Gilt ab der nächsten Ausführung, ohne zu veröffentlichen."
+
+msgid "Quest Automations uses Model Connections from FAC Model Bridge for every AI request. Choose one here, or leave it empty to use the site default model from the AI Command Center. Usage limits are set on the connection."
+msgstr "Quest Automations verwendet für jede KI-Anfrage Modellverbindungen von FAC Model Bridge. Wählen Sie hier eine aus oder lassen Sie das Feld leer, um das Standardmodell der Website aus der KI-Zentrale zu verwenden. Nutzungslimits werden an der Verbindung festgelegt."
+
+msgid "The FAC Model Bridge Model Connection used by Quest Automations (AI capabilities and meeting follow-ups). It must be shared with everyone on this ERP site or belong to the AI manager. Leave empty to use the site default model from the AI Command Center (/ai). A capability can choose its own model. Usage limits are set on the connection."
+msgstr "Die Modellverbindung von FAC Model Bridge, die Quest Automations verwendet (KI-Funktionen und Nachfassnachrichten nach Besprechungen). Sie muss für alle auf dieser ERP-Website freigegeben sein oder dem KI-Verantwortlichen gehören. Leer lassen, um das Standardmodell der Website aus der KI-Zentrale (/ai) zu verwenden. Eine Funktion kann ihr eigenes Modell wählen. Nutzungslimits werden an der Verbindung festgelegt."
+
+msgid "Who runs the AI work"
+msgstr "Wer die KI-Arbeit ausführt"
+
+msgid "AI manager"
+msgstr "KI-Verantwortlicher"
+
+msgid "Approves customer follow-ups and gets the review emails. AI work in the background runs as this user. Must be a System Manager. Empty: the first System Manager."
+msgstr "Genehmigt Nachfassnachrichten für Kunden und erhält die Prüf-E-Mails. KI-Arbeit im Hintergrund läuft als dieser Benutzer. Muss ein System Manager sein. Leer: der erste System Manager."
+
+msgid "Send follow-ups from"
+msgstr "Nachfassnachrichten senden von"
+
+msgid "An Email Account with outgoing mail on. Empty: the AI manager's email."
+msgstr "Ein E-Mail-Konto mit aktiviertem Postausgang. Leer: die E-Mail des KI-Verantwortlichen."
+
+msgid "Our email domains"
+msgstr "Unsere E-Mail-Domains"
+
+msgid "One per line, e.g. mybusiness.com. Meetings booked by these addresses (and by any ERP user) never get customer follow-ups, and AI workflows may only email these people."
+msgstr "Eine pro Zeile, z. B. mybusiness.com. Besprechungen, die von diesen Adressen (und von jedem ERP-Benutzer) gebucht wurden, erhalten nie Kunden-Nachfassnachrichten, und KI-Abläufe dürfen nur diesen Personen E-Mails senden."
+
+msgid "Only the model connection can be changed here."
+msgstr "Hier kann nur die Modellverbindung geändert werden."
+
+msgid "AND"
+msgstr "UND"
+
+msgid "Select"
+msgstr "Auswählen"
+
+msgid "Every day"
+msgstr "Jeden Tag"
+
+msgid "Every {0} days"
+msgstr "Alle {0} Tage"
+
+msgid "Every hour"
+msgstr "Jede Stunde"
+
+msgid "Every {0} hours"
+msgstr "Alle {0} Stunden"

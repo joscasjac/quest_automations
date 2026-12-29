@@ -1,0 +1,171 @@
+/* frappe-ui bridge: repaints frappe-ui's semantic colours and stock controls
+   with the QuestFlows tokens, so every frappe-ui component (buttons, fields,
+   dialogs, dropdowns, badges) reads as QuestFlows without touching each page.
+   SOURCE OF TRUTH: questflows-ui/questflows/frappe-ui.css (synced copy in each app).
+   Import AFTER 'frappe-ui/style.css' and tokens.css. */
+
+/* ===== semantic colours ===== */
+:root:root,
+[data-theme='dark'][data-theme] {
+  --surface-white: var(--panel);
+  --surface-cards: var(--panel);
+  --surface-modal: var(--panel);
+  --surface-selected: var(--panel);
+  --surface-menu-bar: var(--bg);
+  --surface-gray-1: var(--panel-2);
+  --surface-gray-2: var(--panel-3);
+  --surface-gray-3: var(--border);
+  --surface-gray-4: var(--border-2);
+  --surface-gray-5: var(--qf-stone-500);
+  --surface-gray-6: var(--qf-stone-800);
+  --surface-gray-7: var(--ink);
+
+  --outline-white: var(--panel);
+  --outline-gray-1: var(--border);
+  --outline-gray-2: var(--border-2);
+  --outline-gray-3: var(--qf-stone-400);
+  --outline-gray-4: var(--faint);
+  --outline-gray-5: var(--qf-stone-800);
+  --outline-gray-modals: var(--border);
+
+  --ink-white: var(--panel);
+  --ink-gray-1: var(--panel-3);
+  --ink-gray-2: var(--border);
+  --ink-gray-3: var(--border-2);
+  --ink-gray-4: var(--qf-stone-400);
+  --ink-gray-5: var(--muted);
+  --ink-gray-6: var(--muted);
+  --ink-gray-7: var(--ink-2);
+  --ink-gray-8: var(--qf-stone-800);
+  --ink-gray-9: var(--ink);
+
+  /* One Voice: frappe-ui's blue becomes the accent */
+  --surface-blue-1: color-mix(in srgb, var(--blue) 5%, var(--panel));
+  --surface-blue-2: color-mix(in srgb, var(--blue) 10%, var(--panel));
+  --surface-blue-3: var(--blue);
+  --outline-blue-1: var(--blue-300);
+  --outline-blue-2: var(--blue);
+  --ink-blue-1: color-mix(in srgb, var(--blue) 8%, var(--panel));
+  --ink-blue-2: var(--blue);
+  --ink-blue-3: var(--blue);
+  --ink-blue-link: var(--blue);
+
+  /* states keep their meaning, in the brand's values */
+  --surface-green-1: var(--success-bg);
+  --surface-green-2: var(--success-bg);
+  --surface-green-3: var(--success);
+  --ink-green-1: var(--success-bg);
+  --ink-green-2: var(--success-ink);
+  --ink-green-3: var(--success-ink);
+  --outline-green-1: color-mix(in srgb, var(--success) 35%, var(--panel));
+  --outline-green-2: color-mix(in srgb, var(--success) 50%, var(--panel));
+  --surface-amber-1: var(--warning-bg);
+  --surface-amber-2: var(--warning-bg);
+  --surface-amber-3: var(--warning);
+  --ink-amber-1: var(--warning-bg);
+  --ink-amber-2: var(--warning-ink);
+  --ink-amber-3: var(--warning-ink);
+  --outline-amber-1: color-mix(in srgb, var(--warning) 40%, var(--panel));
+  --outline-amber-2: color-mix(in srgb, var(--warning) 55%, var(--panel));
+  --surface-red-1: var(--danger-bg);
+  --surface-red-2: var(--danger-bg);
+  --surface-red-3: color-mix(in srgb, var(--danger) 18%, var(--panel));
+  --surface-red-4: color-mix(in srgb, var(--danger) 28%, var(--panel));
+  --surface-red-5: var(--danger);
+  --surface-red-6: var(--danger-ink);
+  --surface-red-7: var(--danger-ink);
+  --ink-red-1: var(--danger-bg);
+  --ink-red-2: var(--danger-ink);
+  --ink-red-3: var(--danger-ink);
+  --ink-red-4: var(--danger-ink);
+  --outline-red-1: color-mix(in srgb, var(--danger) 30%, var(--panel));
+  --outline-red-2: color-mix(in srgb, var(--danger) 45%, var(--panel));
+  --outline-red-3: var(--danger);
+  --outline-red-4: var(--danger);
+}
+
+html {
+  font-family: var(--font);
+}
+
+/* ===== buttons (frappe-ui <Button>) ===== */
+/* solid = the site's main button: an ink pill with ivory words */
+button.bg-surface-gray-7.text-ink-white {
+  background: var(--qf-primary);
+  color: var(--qf-on-primary);
+  border-radius: var(--qf-pill);
+  font-weight: 600;
+}
+button.bg-surface-gray-7.text-ink-white:hover {
+  background: var(--qf-primary-hover);
+}
+/* subtle = quiet button: a white pill with a hairline-strong stroke */
+button.bg-surface-gray-2.text-ink-gray-8 {
+  background: var(--panel);
+  border-radius: var(--qf-pill);
+  box-shadow: inset 0 0 0 1px var(--border-2);
+}
+button.bg-surface-gray-2.text-ink-gray-8:hover {
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1px var(--faint);
+}
+/* disabled: panel-3 fill, faint words, never a faded accent */
+button:disabled.bg-surface-gray-2 {
+  background: var(--panel-3);
+  color: var(--faint);
+  box-shadow: none;
+}
+/* a toggle that is on reads in the accent */
+button[role='switch'].bg-surface-gray-7 {
+  background: var(--accent-mark);
+}
+
+/* ===== fields: white, hairline-strong stroke, accent focus with a 3px halo ===== */
+input.bg-surface-gray-2,
+textarea.bg-surface-gray-2,
+select.bg-surface-gray-2,
+button.bg-surface-gray-2:not(.text-ink-gray-8),
+.form-input,
+.form-textarea,
+.form-select {
+  background-color: var(--panel);
+  border: 1px solid var(--border-2);
+  border-radius: var(--qf-radius);
+}
+input.bg-surface-gray-2:hover,
+textarea.bg-surface-gray-2:hover,
+select.bg-surface-gray-2:hover,
+button.bg-surface-gray-2:not(.text-ink-gray-8):hover,
+.form-input:hover,
+.form-textarea:hover,
+.form-select:hover {
+  background-color: var(--panel);
+  border-color: var(--faint);
+}
+input.bg-surface-gray-2:focus,
+textarea.bg-surface-gray-2:focus,
+select.bg-surface-gray-2:focus,
+.form-input:focus,
+.form-textarea:focus,
+.form-select:focus,
+input.bg-surface-white:focus,
+textarea.bg-surface-white:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px var(--qf-accent-halo);
+  --tw-ring-shadow: 0 0 0 0 transparent;
+}
+input::placeholder,
+textarea::placeholder {
+  color: var(--faint);
+  opacity: 1;
+}
+input[type='checkbox']:checked,
+input[type='radio']:checked {
+  background-color: var(--blue);
+  border-color: var(--blue);
+}
+
+/* the tab indicator in frappe-ui <Tabs> uses the mark orange, like the top bar */
+[role='tablist'] .bg-surface-gray-7 {
+  background: var(--accent-mark);
+}

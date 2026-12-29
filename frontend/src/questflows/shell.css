@@ -1,0 +1,577 @@
+/* QuestFlows shell: the pieces every app's chrome shares, built on tokens.css.
+   The apps use the sidebar (.qf-side) on desktop and the phone bar with a
+   hamburger drawer (.qf-mbar, .qf-drawer); .qf-bar is Vista's top bar, kept for
+   pages that want it.
+   SOURCE OF TRUTH: questflows-ui/questflows/shell.css (synced copy in each app).
+   Import after tokens.css and fonts.css. Class names start with qf- so they
+   never collide with an app's own styles. Rules: questflows-ui/SKIN.md. */
+
+html {
+  font-family: var(--font);
+  accent-color: var(--blue);
+  caret-color: var(--blue);
+  scrollbar-color: var(--border-2) transparent;
+}
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+::selection {
+  background: color-mix(in srgb, var(--accent-mark) 22%, transparent);
+}
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+/* ===== top bar: a white 56px bar on a hairline; mark, name, section tabs ===== */
+.qf-bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+}
+.qf-bar-in {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: var(--qf-bar-h);
+  padding-inline: var(--qf-gutter);
+}
+.qf-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-inline-end: 16px;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 20px;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  color: var(--ink);
+  text-decoration: none;
+  flex: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+.qf-brand img,
+.qf-brand .qf-mark {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  display: block;
+  object-fit: contain;
+  border-radius: 6px;
+}
+.qf-brand .qf-chev {
+  width: 14px;
+  height: 14px;
+  color: var(--muted);
+}
+.qf-tabs {
+  display: flex;
+  align-self: stretch;
+  gap: 4px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.qf-tabs::-webkit-scrollbar {
+  display: none;
+}
+.qf-tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color 0.15s, border-color 0.15s;
+}
+.qf-tab:hover {
+  color: var(--ink);
+}
+.qf-tab.on,
+.qf-tab[aria-current='page'] {
+  color: var(--ink);
+  border-bottom-color: var(--accent-mark);
+}
+.qf-tab .qf-count {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  display: inline-grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--blue);
+  color: var(--on-blue);
+}
+.qf-sp {
+  flex: 1;
+}
+.qf-bar-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.qf-icon-btn {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--qf-radius);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.15s, background 0.15s;
+  flex: none;
+}
+.qf-icon-btn:hover {
+  color: var(--ink);
+  background: var(--panel-3);
+}
+.qf-icon-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ===== sidebar: the QuestFlows apps keep a left sidebar (the owner's choice,
+   2026-11-23). It sits on the ivory ground, so the white panels beside it are the
+   work; the current link is a white pill with its icon in signal orange. App marks
+   are the QuestFlows icon tiles (questflows/icons, drawn by tools/icons.py). ===== */
+.qf-side {
+  width: 240px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  border-right: 1px solid var(--border);
+}
+.qf-side-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--qf-bar-h);
+  padding: 0 16px;
+  color: var(--ink);
+  text-decoration: none;
+  min-width: 0;
+}
+.qf-side-brand img {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  object-fit: contain;
+  border-radius: 6px;
+}
+.qf-side-brand b,
+.qf-side-brand .qf-name {
+  display: block;
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.qf-side-brand small {
+  display: block;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.qf-side-nav {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 8px;
+}
+.qf-side-group {
+  padding: 16px 10px 4px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.qf-side-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: var(--qf-radius);
+  border: 0;
+  background: none;
+  width: 100%;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-2);
+  text-decoration: none;
+  text-align: start;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.qf-side-link svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  color: var(--muted);
+}
+.qf-side-link:hover {
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+  color: var(--ink);
+}
+.qf-side-link.on,
+.qf-side-link[aria-current='page'] {
+  background: var(--panel);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+.qf-side-link.on svg,
+.qf-side-link[aria-current='page'] svg {
+  color: var(--accent-mark);
+}
+.qf-side-link .qf-count {
+  margin-inline-start: auto;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--qf-pill);
+  display: inline-grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--blue);
+  color: var(--on-blue);
+}
+.qf-side-foot {
+  border-top: 1px solid var(--border);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.qf-side-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  font-size: 13px;
+  color: var(--muted);
+  min-width: 0;
+}
+/* phones: a white 56px bar with the menu button; the sidebar slides in over a scrim */
+.qf-mbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--qf-bar-h);
+  padding: 0 12px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  font-weight: 600;
+  color: var(--ink);
+}
+.qf-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: var(--qf-scrim);
+}
+.qf-mbar .qf-icon-btn {
+  margin-inline-start: -4px;
+  color: var(--ink);
+}
+.qf-mbar img {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  flex: none;
+}
+.qf-mbar .qf-name {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* desktop: the sidebar stays put and there is no phone bar */
+@media (min-width: 768px) {
+  .qf-mbar,
+  .qf-scrim {
+    display: none;
+  }
+}
+/* phones: the sidebar is a drawer (add .qf-drawer); the app toggles .open */
+@media (max-width: 767.98px) {
+  .qf-side.qf-drawer {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 30;
+    width: min(280px, 85vw);
+    height: 100vh;
+    height: 100dvh;
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.2s;
+  }
+  .qf-side.qf-drawer.open {
+    transform: none;
+    visibility: visible;
+    box-shadow: var(--shadow-md);
+  }
+}
+
+/* a floating menu (app switcher, user menu): the one place a shadow belongs */
+.qf-menu {
+  position: absolute;
+  z-index: 60;
+  min-width: 220px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-md);
+  padding: 6px;
+}
+.qf-menu a,
+.qf-menu button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: var(--qf-radius-sm);
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  text-decoration: none;
+  text-align: start;
+  cursor: pointer;
+}
+.qf-menu a:hover,
+.qf-menu button:hover {
+  background: var(--panel-3);
+}
+.qf-menu svg {
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+  flex: none;
+}
+.qf-menu hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 4px 0;
+}
+.qf-menu .qf-menu-note {
+  padding: 8px 10px 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ===== page: breadcrumb, title, actions ===== */
+.qf-page {
+  max-width: calc(var(--qf-page-max) + 2 * var(--qf-gutter));
+  margin: 0 auto;
+  padding: 24px var(--qf-gutter) 48px;
+}
+.qf-crumb {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.qf-crumb a {
+  color: var(--blue);
+  text-decoration: none;
+}
+.qf-crumb a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.qf-title {
+  font-size: 26px;
+  line-height: 32px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  margin: 0;
+}
+
+/* ===== panels ===== */
+.qf-panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--panel-radius);
+}
+.qf-panel-h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px var(--panel-pad);
+  border-bottom: 1px solid var(--border);
+}
+.qf-panel-t {
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+/* ===== buttons ===== */
+.qf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: var(--qf-pill);
+  border: 1px solid var(--border-2);
+  background: var(--panel);
+  color: var(--ink);
+  font-family: var(--font);
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+.qf-btn:hover {
+  border-color: var(--faint);
+}
+.qf-btn.primary {
+  background: var(--qf-primary);
+  border-color: var(--qf-primary);
+  color: var(--qf-on-primary);
+}
+.qf-btn.primary:hover {
+  background: var(--qf-primary-hover);
+  border-color: var(--qf-primary-hover);
+}
+/* the one action a screen is really about: the site's orange arrow disc rides in
+   the pill. <button class="qf-btn primary go">Create quote</button> */
+.qf-btn.go {
+  padding-inline-end: 5px;
+}
+.qf-btn.go::after {
+  content: '';
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--accent-mark) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b1c1a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / 15px no-repeat;
+}
+
+/* ===== badges: 22px pills, a dot in currentColor ===== */
+.qf-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: var(--qf-pill);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  background: var(--panel-3);
+  color: var(--muted);
+}
+.qf-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+
+/* ===== QuestFlows icons drawn inline (questflows/icons/icons.js): ink, orange, and the
+   darker orange where they overlap; .k is cut out in the colour behind the icon ===== */
+.qf-ico { width: 24px; height: 24px; flex: none; }
+.qf-ico .a { fill: var(--ink); }
+.qf-ico .b { fill: var(--accent-mark); }
+.qf-ico .c { fill: #9d3300; }
+.qf-ico .k { fill: var(--qf-ico-ground, var(--panel)); }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* narrow screens: tighter bar, the wordmark steps back to the mark */
+@media (max-width: 760px) {
+  .qf-bar-in {
+    gap: 8px;
+  }
+  .qf-brand {
+    margin-inline-end: 4px;
+  }
+  .qf-tab {
+    padding: 0 8px;
+  }
+  /* tabs scroll sideways; the fading edge says there is more */
+  .qf-tabs {
+    flex: 1 1 auto;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
+    padding-inline-end: 16px;
+  }
+  .qf-hide-sm {
+    display: none !important;
+  }
+  .qf-title {
+    font-size: 22px;
+    line-height: 28px;
+  }
+}
+@media (max-width: 520px) {
+  .qf-brand .qf-name {
+    display: none;
+  }
+}

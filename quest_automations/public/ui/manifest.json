@@ -1,6 +1,6 @@
 {
   "index.html": {
-    "file": "assets/index-CG64r9I1.js",
+    "file": "assets/index-BpNyJ6kk.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
@@ -11,25 +11,12 @@
       "node_modules/prettier/plugins/html.mjs"
     ],
     "css": [
-      "assets/index-B4IZuARj.css"
+      "assets/index-zkLdEe7A.css"
     ],
     "assets": [
-      "assets/mona-sans-vietnamese-wght-normal-DsUdksa4.woff2",
-      "assets/mona-sans-latin-ext-wght-normal-BqSk0Z3x.woff2",
-      "assets/mona-sans-latin-wght-normal-Pz49MTQZ.woff2"
+      "assets/geist-latin-ext-wght-normal-DC-KSUi6.woff2",
+      "assets/geist-latin-wght-normal-BgDaEnEv.woff2"
     ]
-  },
-  "node_modules/@fontsource-variable/mona-sans/files/mona-sans-latin-ext-wght-normal.woff2": {
-    "file": "assets/mona-sans-latin-ext-wght-normal-BqSk0Z3x.woff2",
-    "src": "node_modules/@fontsource-variable/mona-sans/files/mona-sans-latin-ext-wght-normal.woff2"
-  },
-  "node_modules/@fontsource-variable/mona-sans/files/mona-sans-latin-wght-normal.woff2": {
-    "file": "assets/mona-sans-latin-wght-normal-Pz49MTQZ.woff2",
-    "src": "node_modules/@fontsource-variable/mona-sans/files/mona-sans-latin-wght-normal.woff2"
-  },
-  "node_modules/@fontsource-variable/mona-sans/files/mona-sans-vietnamese-wght-normal.woff2": {
-    "file": "assets/mona-sans-vietnamese-wght-normal-DsUdksa4.woff2",
-    "src": "node_modules/@fontsource-variable/mona-sans/files/mona-sans-vietnamese-wght-normal.woff2"
   },
   "node_modules/prettier/plugins/babel.mjs": {
     "file": "assets/babel-Dw5Eu3O9.js",
@@ -54,5 +41,13 @@
     "name": "standalone",
     "src": "node_modules/prettier/standalone.mjs",
     "isDynamicEntry": true
+  },
+  "src/questflows/fonts/geist-latin-ext-wght-normal.woff2": {
+    "file": "assets/geist-latin-ext-wght-normal-DC-KSUi6.woff2",
+    "src": "src/questflows/fonts/geist-latin-ext-wght-normal.woff2"
+  },
+  "src/questflows/fonts/geist-latin-wght-normal.woff2": {
+    "file": "assets/geist-latin-wght-normal-BgDaEnEv.woff2",
+    "src": "src/questflows/fonts/geist-latin-wght-normal.woff2"
   }
 }

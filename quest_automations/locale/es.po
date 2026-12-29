@@ -4182,3 +4182,21 @@ msgstr "Uno por línea, p. ej. minegocio.com. Las reuniones agendadas por estas 
 
 msgid "Only the model connection can be changed here."
 msgstr "Aquí solo se puede cambiar la conexión de modelo."
+
+msgid "AND"
+msgstr "Y"
+
+msgid "Select"
+msgstr "Elegir"
+
+msgid "Every day"
+msgstr "Cada día"
+
+msgid "Every {0} days"
+msgstr "Cada {0} días"
+
+msgid "Every hour"
+msgstr "Cada hora"
+
+msgid "Every {0} hours"
+msgstr "Cada {0} horas"

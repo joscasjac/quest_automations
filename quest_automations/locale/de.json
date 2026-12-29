@@ -1,0 +1,5599 @@
+[
+ {
+  "en": " (only {0})",
+  "de": " (nur {0})"
+ },
+ {
+  "en": "\"{0}\" must be a short lowercase name (letters, digits, _).",
+  "de": "\"{0}\" muss ein kurzer Kleinbuchstabenname sein (Buchstaben, Ziffern, _)."
+ },
+ {
+  "en": "(first sign-in)",
+  "de": "(erste Anmeldung)"
+ },
+ {
+  "en": ", only if {0}",
+  "de": ", nur wenn {0}"
+ },
+ {
+  "en": "1 branch + none",
+  "de": "1 Zweig + keine"
+ },
+ {
+  "en": "1 day",
+  "de": "1 Tag"
+ },
+ {
+  "en": "1 filter",
+  "de": "1 Filter"
+ },
+ {
+  "en": "1 hour",
+  "de": "1 Stunde"
+ },
+ {
+  "en": "1 minute",
+  "de": "1 Minute"
+ },
+ {
+  "en": "2-second CPU limit, 32 MB memory, up to 5 HTTPS calls. No imports or filesystem access. Test Workflow does not send API requests. Use secret:ENV_NAME in headers for server-held credentials.",
+  "de": "2 Sekunden CPU-Limit, 32 MB Speicher, bis zu 5 HTTPS-Aufrufe. Keine Imports oder Dateisystemzugriffe. „Ablauf testen“ sendet keine API-Anfragen. Verwenden Sie secret:ENV_NAME in Headern für serverseitig gespeicherte Zugangsdaten."
+ },
+ {
+  "en": "a booking",
+  "de": "eine Buchung"
+ },
+ {
+  "en": "A booking link step only has \"url\".",
+  "de": "Ein Schritt für den Buchungslink hat nur \"url\"."
+ },
+ {
+  "en": "a contact",
+  "de": "ein Kontakt"
+ },
+ {
+  "en": "A couple of questions first",
+  "de": "Zuerst ein paar Fragen"
+ },
+ {
+  "en": "a customer",
+  "de": "ein Kunde"
+ },
+ {
+  "en": "a deal",
+  "de": "ein Deal"
+ },
+ {
+  "en": "A debug run was queued. It uses this capability's model connection (or the default model from the AI Command Center), counts toward that connection's usage limits and runs no follow-on actions.",
+  "de": "Eine Debug-Ausführung wurde eingereiht. Sie nutzt die Modellverbindung dieser Funktion (oder das Standardmodell aus der KI-Zentrale), zählt zu den Nutzungslimits dieser Verbindung und führt keine Folgeaktionen aus."
+ },
+ {
+  "en": "A debug run was queued. It uses your connected ChatGPT allowance and runs no follow-on actions.",
+  "de": "Eine Debug-Ausführung wurde eingereiht. Sie nutzt Ihr verbundenes ChatGPT-Kontingent und führt keine Folgeaktionen aus."
+ },
+ {
+  "en": "a lead",
+  "de": "ein Interessent"
+ },
+ {
+  "en": "A newer request replaced this proposal, nothing changed",
+  "de": "Eine neuere Anfrage hat diesen Vorschlag ersetzt, nichts wurde geändert"
+ },
+ {
+  "en": "A newer request replaced this question",
+  "de": "Eine neuere Anfrage hat diese Frage ersetzt"
+ },
+ {
+  "en": "a payment",
+  "de": "eine Zahlung"
+ },
+ {
+  "en": "a quotation",
+  "de": "ein Angebot"
+ },
+ {
+  "en": "A regular email saved in the CRM. Each email uses the template as it is when it is sent.",
+  "de": "Eine normale, im CRM gespeicherte E-Mail. Jede E-Mail verwendet die Vorlage so, wie sie beim Senden ist."
+ },
+ {
+  "en": "a sales order",
+  "de": "ein Auftrag"
+ },
+ {
+  "en": "a step",
+  "de": "einen Schritt"
+ },
+ {
+  "en": "a support ticket",
+  "de": "ein Support-Ticket"
+ },
+ {
+  "en": "a task",
+  "de": "eine Aufgabe"
+ },
+ {
+  "en": "A wait needs amount and unit.",
+  "de": "Eine Wartezeit benötigt amount und unit."
+ },
+ {
+  "en": "A WhatsApp, SMS or email from them ends it, even during a wait, so a person takes over.",
+  "de": "Eine WhatsApp-Nachricht, SMS oder E-Mail von ihnen beendet den Ablauf, auch während einer Wartezeit, damit eine Person übernimmt."
+ },
+ {
+  "en": "About {0} characters ({1} SMS per person). It shows in the lead’s Conversations.",
+  "de": "Etwa {0} Zeichen ({1} SMS pro Person). Sie erscheint in den Unterhaltungen des Interessenten."
+ },
+ {
+  "en": "Action",
+  "de": "Aktion"
+ },
+ {
+  "en": "Action settings",
+  "de": "Aktionseinstellungen"
+ },
+ {
+  "en": "Action type",
+  "de": "Aktionstyp"
+ },
+ {
+  "en": "Action {0}",
+  "de": "Aktion {0}"
+ },
+ {
+  "en": "Action {0}: {1}",
+  "de": "Aktion {0}: {1}"
+ },
+ {
+  "en": "Actions",
+  "de": "Aktionen"
+ },
+ {
+  "en": "Active",
+  "de": "Aktiv"
+ },
+ {
+  "en": "Activity",
+  "de": "Aktivität"
+ },
+ {
+  "en": "Add",
+  "de": "Hinzufügen"
+ },
+ {
+  "en": "Add a field",
+  "de": "Feld hinzufügen"
+ },
+ {
+  "en": "Add a field to the incoming document",
+  "de": "Ein Feld zum eingehenden Dokument hinzufügen"
+ },
+ {
+  "en": "Add a reminder one day later",
+  "de": "Eine Erinnerung einen Tag später hinzufügen"
+ },
+ {
+  "en": "Add a Trigger",
+  "de": "Auslöser hinzufügen"
+ },
+ {
+  "en": "Add action",
+  "de": "Aktion hinzufügen"
+ },
+ {
+  "en": "Add an example response",
+  "de": "Eine Beispielantwort hinzufügen"
+ },
+ {
+  "en": "Add another item",
+  "de": "Weiteren Eintrag hinzufügen"
+ },
+ {
+  "en": "Add at least one action before testing or publishing.",
+  "de": "Fügen Sie mindestens eine Aktion hinzu, bevor Sie testen oder veröffentlichen."
+ },
+ {
+  "en": "Add attachments",
+  "de": "Anhänge hinzufügen"
+ },
+ {
+  "en": "Add Branch",
+  "de": "Zweig hinzufügen"
+ },
+ {
+  "en": "Add condition",
+  "de": "Bedingung hinzufügen"
+ },
+ {
+  "en": "Add field",
+  "de": "Feld hinzufügen"
+ },
+ {
+  "en": "Add field rule",
+  "de": "Feldregel hinzufügen"
+ },
+ {
+  "en": "Add filter",
+  "de": "Filter hinzufügen"
+ },
+ {
+  "en": "Add filters",
+  "de": "Filter hinzufügen"
+ },
+ {
+  "en": "Add input",
+  "de": "Eingabe hinzufügen"
+ },
+ {
+  "en": "Add item",
+  "de": "Eintrag hinzufügen"
+ },
+ {
+  "en": "Add New Trigger",
+  "de": "Neuen Auslöser hinzufügen"
+ },
+ {
+  "en": "Add row",
+  "de": "Zeile hinzufügen"
+ },
+ {
+  "en": "Add step after {0}",
+  "de": "Schritt nach {0} hinzufügen"
+ },
+ {
+  "en": "Add the note «{0}» to the record",
+  "de": "Die Notiz „{0}“ zum Datensatz hinzufügen"
+ },
+ {
+  "en": "Added another way to start it",
+  "de": "Eine weitere Startmöglichkeit hinzugefügt"
+ },
+ {
+  "en": "Added {0} steps",
+  "de": "{0} Schritte hinzugefügt"
+ },
+ {
+  "en": "Adds a workflow trigger and enrolls matching records into the workflow.",
+  "de": "Fügt einen Ablaufauslöser hinzu und nimmt passende Datensätze in den Ablauf auf."
+ },
+ {
+  "en": "Advanced: inputs and optional revision pin",
+  "de": "Erweitert: Eingaben und optionale Revisionsfixierung"
+ },
+ {
+  "en": "Advanced: view or edit JSON",
+  "de": "Erweitert: JSON anzeigen oder bearbeiten"
+ },
+ {
+  "en": "After a meeting",
+  "de": "Nach einer Besprechung"
+ },
+ {
+  "en": "AI",
+  "de": "KI"
+ },
+ {
+  "en": "AI assistant",
+  "de": "KI-Assistent"
+ },
+ {
+  "en": "AI capability",
+  "de": "KI-Funktion"
+ },
+ {
+  "en": "AI manager",
+  "de": "KI-Verantwortlicher"
+ },
+ {
+  "en": "AI model",
+  "de": "KI-Modell"
+ },
+ {
+  "en": "AI never emails customers on its own: AI-written messages become a task with the draft, for someone to review and send.",
+  "de": "Die KI schreibt Kunden nie von sich aus E-Mails: Von der KI verfasste Nachrichten werden zu einer Aufgabe mit dem Entwurf, den jemand prüft und sendet."
+ },
+ {
+  "en": "AI steps can't go inside an \"if\".",
+  "de": "KI-Schritte können nicht in einem \"if\" stehen."
+ },
+ {
+  "en": "AI steps need the latest Quest Automations (with Model Connections). You can try this plan, but update Automations before saving it.",
+  "de": "KI-Schritte benötigen die neueste Version von Quest Automations (mit Modellverbindungen). Sie können diesen Plan ausprobieren, aber aktualisieren Sie Automations, bevor Sie ihn speichern."
+ },
+ {
+  "en": "AI test queued",
+  "de": "KI-Test eingereiht"
+ },
+ {
+  "en": "AI: {0} → gives {1}",
+  "de": "KI: {0} → liefert {1}"
+ },
+ {
+  "en": "Alex is interested in a website redesign but cancelled because of an urgent deadline. They asked for our booking link to choose a time next week. No scope or pricing has been agreed.",
+  "de": "Alex interessiert sich für ein Website-Redesign, hat aber wegen einer dringenden Frist storniert. Alex hat nach unserem Buchungslink gefragt, um nächste Woche einen Termin zu wählen. Es wurden weder Umfang noch Preise vereinbart."
+ },
+ {
+  "en": "Align left",
+  "de": "Linksbündig"
+ },
+ {
+  "en": "All booking pages",
+  "de": "Alle Buchungsseiten"
+ },
+ {
+  "en": "All conditions (AND)",
+  "de": "Alle Bedingungen (UND)"
+ },
+ {
+  "en": "All of {0} conditions match",
+  "de": "Alle {0} Bedingungen treffen zu"
+ },
+ {
+  "en": "Always: when they unsubscribe, their email bounces, or someone takes them out from the CRM.",
+  "de": "Immer: wenn sie sich abmelden, ihre E-Mail nicht zustellbar ist oder jemand sie im CRM entfernt."
+ },
+ {
+  "en": "Amount",
+  "de": "Betrag"
+ },
+ {
+  "en": "An \"if\" can't go inside another \"if\".",
+  "de": "Ein \"if\" kann nicht in einem anderen \"if\" stehen."
+ },
+ {
+  "en": "An \"if\" needs steps in then or else.",
+  "de": "Ein \"if\" benötigt Schritte in then oder else."
+ },
+ {
+  "en": "An AI step needs 1-20 inputs in \"give\".",
+  "de": "Ein KI-Schritt benötigt 1–20 Eingaben in \"give\"."
+ },
+ {
+  "en": "An AI step needs 1-20 results in \"get\".",
+  "de": "Ein KI-Schritt benötigt 1–20 Ergebnisse in \"get\"."
+ },
+ {
+  "en": "An Email Account with outgoing mail on. Empty: the AI manager's email.",
+  "de": "Ein E-Mail-Konto mit aktiviertem Postausgang. Leer: die E-Mail des KI-Verantwortlichen."
+ },
+ {
+  "en": "An email needs a subject and a body.",
+  "de": "Eine E-Mail benötigt einen Betreff und einen Text."
+ },
+ {
+  "en": "an invoice",
+  "de": "eine Rechnung"
+ },
+ {
+  "en": "AND filters: all conditions must match.",
+  "de": "UND-Filter: Alle Bedingungen müssen zutreffen."
+ },
+ {
+  "en": "Another answer…",
+  "de": "Andere Antwort…"
+ },
+ {
+  "en": "Another booking",
+  "de": "Eine andere Buchung"
+ },
+ {
+  "en": "Any booking page",
+  "de": "Jede Buchungsseite"
+ },
+ {
+  "en": "Any condition (OR)",
+  "de": "Eine beliebige Bedingung (ODER)"
+ },
+ {
+  "en": "Any of {0} conditions match",
+  "de": "Eine von {0} Bedingungen trifft zu"
+ },
+ {
+  "en": "any service",
+  "de": "jede Leistung"
+ },
+ {
+  "en": "Anything to change?",
+  "de": "Etwas zu ändern?"
+ },
+ {
+  "en": "API Key",
+  "de": "API-Schlüssel"
+ },
+ {
+  "en": "API key location",
+  "de": "Ort des API-Schlüssels"
+ },
+ {
+  "en": "API key name",
+  "de": "Name des API-Schlüssels"
+ },
+ {
+  "en": "API key value",
+  "de": "Wert des API-Schlüssels"
+ },
+ {
+  "en": "API request",
+  "de": "API-Anfrage"
+ },
+ {
+  "en": "API request example",
+  "de": "Beispiel für eine API-Anfrage"
+ },
+ {
+  "en": "API request failed",
+  "de": "API-Anfrage fehlgeschlagen"
+ },
+ {
+  "en": "Appearance",
+  "de": "Darstellung"
+ },
+ {
+  "en": "Applied ({0})",
+  "de": "Angewendet ({0})"
+ },
+ {
+  "en": "Apply",
+  "de": "Anwenden"
+ },
+ {
+  "en": "Apply ({0})",
+  "de": "Anwenden ({0})"
+ },
+ {
+  "en": "Apply an approval action",
+  "de": "Eine Genehmigungsaktion anwenden"
+ },
+ {
+  "en": "Apply change",
+  "de": "Änderung anwenden"
+ },
+ {
+  "en": "Approval action",
+  "de": "Genehmigungsaktion"
+ },
+ {
+  "en": "Approve & send",
+  "de": "Genehmigen und senden"
+ },
+ {
+  "en": "Approve & send queues this exact email to the recipient above.",
+  "de": "„Genehmigen und senden“ reiht genau diese E-Mail für den oben genannten Empfänger ein."
+ },
+ {
+  "en": "Approve sending this exact email?",
+  "de": "Das Senden genau dieser E-Mail genehmigen?"
+ },
+ {
+  "en": "Approve this email",
+  "de": "Diese E-Mail genehmigen"
+ },
+ {
+  "en": "Approved and queued",
+  "de": "Genehmigt und eingereiht"
+ },
+ {
+  "en": "Approved at",
+  "de": "Genehmigt am"
+ },
+ {
+  "en": "Approved by",
+  "de": "Genehmigt von"
+ },
+ {
+  "en": "Approved email",
+  "de": "Genehmigte E-Mail"
+ },
+ {
+  "en": "Approved email queued for delivery.",
+  "de": "Die genehmigte E-Mail wurde zur Zustellung eingereiht."
+ },
+ {
+  "en": "Approved: {0}",
+  "de": "Genehmigt: {0}"
+ },
+ {
+  "en": "Approves customer follow-ups and gets the review emails. AI work in the background runs as this user. Must be a System Manager. Empty: the first System Manager.",
+  "de": "Genehmigt Nachfassnachrichten für Kunden und erhält die Prüf-E-Mails. KI-Arbeit im Hintergrund läuft als dieser Benutzer. Muss ein System Manager sein. Leer: der erste System Manager."
+ },
+ {
+  "en": "Archived",
+  "de": "Archiviert"
+ },
+ {
+  "en": "As a campaign, with the campaign email provider. Your business address and an unsubscribe link are added.",
+  "de": "Als Kampagne, mit dem E-Mail-Anbieter für Kampagnen. Ihre Geschäftsadresse und ein Abmeldelink werden hinzugefügt."
+ },
+ {
+  "en": "As a campaign, with {0} from {1}. Your business address and an unsubscribe link are added.",
+  "de": "Als Kampagne, mit {0} von {1}. Ihre Geschäftsadresse und ein Abmeldelink werden hinzugefügt."
+ },
+ {
+  "en": "As a campaign, with {0}. Your business address and an unsubscribe link are added.",
+  "de": "Als Kampagne, mit {0}. Ihre Geschäftsadresse und ein Abmeldelink werden hinzugefügt."
+ },
+ {
+  "en": "Ask a clarifying question",
+  "de": "Eine klärende Frage stellen"
+ },
+ {
+  "en": "Ask for any change to this workflow",
+  "de": "Bitten Sie um jede Änderung an diesem Ablauf"
+ },
+ {
+  "en": "Ask for any change to this workflow…",
+  "de": "Bitten Sie um jede Änderung an diesem Ablauf…"
+ },
+ {
+  "en": "Assigned teammate email",
+  "de": "E-Mail des zugewiesenen Teammitglieds"
+ },
+ {
+  "en": "Assigned teammate name",
+  "de": "Name des zugewiesenen Teammitglieds"
+ },
+ {
+  "en": "Attachment {0}",
+  "de": "Anhang {0}"
+ },
+ {
+  "en": "Authorization",
+  "de": "Autorisierung"
+ },
+ {
+  "en": "Authorization password",
+  "de": "Autorisierungs-Passwort"
+ },
+ {
+  "en": "Authorization type",
+  "de": "Autorisierungstyp"
+ },
+ {
+  "en": "Authorization username",
+  "de": "Autorisierungs-Benutzername"
+ },
+ {
+  "en": "Automation",
+  "de": "Automatisierung"
+ },
+ {
+  "en": "Automation API token",
+  "de": "Automatisierungs-API-Token"
+ },
+ {
+  "en": "Automation Record",
+  "de": "Automatisierungsdatensatz"
+ },
+ {
+  "en": "Automations sorted by the last change.",
+  "de": "Automatisierungen, sortiert nach der letzten Änderung."
+ },
+ {
+  "en": "Back to ERPNext",
+  "de": "Zurück zu ERPNext"
+ },
+ {
+  "en": "Back to my automations",
+  "de": "Zurück zu meinen Automatisierungen"
+ },
+ {
+  "en": "Back to Workflows",
+  "de": "Zurück zu Abläufe"
+ },
+ {
+  "en": "Backlog",
+  "de": "Ausstehend"
+ },
+ {
+  "en": "Basic Auth",
+  "de": "Basic Auth"
+ },
+ {
+  "en": "Bcc",
+  "de": "Bcc"
+ },
+ {
+  "en": "Bearer Token",
+  "de": "Bearer-Token"
+ },
+ {
+  "en": "Bearer token",
+  "de": "Bearer-Token"
+ },
+ {
+  "en": "Blocked",
+  "de": "Blockiert"
+ },
+ {
+  "en": "Body",
+  "de": "Inhalt"
+ },
+ {
+  "en": "Bold",
+  "de": "Fett"
+ },
+ {
+  "en": "Book a service for someone. Paid services hold the time and return a payment link.",
+  "de": "Eine Leistung für jemanden buchen. Bei kostenpflichtigen Leistungen wird der Termin reserviert und ein Zahlungslink zurückgegeben."
+ },
+ {
+  "en": "Book a time",
+  "de": "Einen Termin buchen"
+ },
+ {
+  "en": "Booking",
+  "de": "Buchung"
+ },
+ {
+  "en": "Booking cancelled",
+  "de": "Buchung storniert"
+ },
+ {
+  "en": "Booking completed",
+  "de": "Buchung abgeschlossen"
+ },
+ {
+  "en": "Booking confirmed",
+  "de": "Buchung bestätigt"
+ },
+ {
+  "en": "Booking event",
+  "de": "Buchungsereignis"
+ },
+ {
+  "en": "Booking ID",
+  "de": "Buchungs-ID"
+ },
+ {
+  "en": "Booking link",
+  "de": "Buchungslink"
+ },
+ {
+  "en": "Booking links can't go inside an \"if\".",
+  "de": "Buchungslinks können nicht in einem \"if\" stehen."
+ },
+ {
+  "en": "Booking made",
+  "de": "Buchung erstellt"
+ },
+ {
+  "en": "Booking moved",
+  "de": "Buchung verschoben"
+ },
+ {
+  "en": "Booking needs attention",
+  "de": "Buchung erfordert Aufmerksamkeit"
+ },
+ {
+  "en": "Booking page",
+  "de": "Buchungsseite"
+ },
+ {
+  "en": "Booking: {0}",
+  "de": "Buchung: {0}"
+ },
+ {
+  "en": "Bounced",
+  "de": "Nicht zustellbar"
+ },
+ {
+  "en": "Branch",
+  "de": "Zweig"
+ },
+ {
+  "en": "Branch {0} name",
+  "de": "Name von Zweig {0}"
+ },
+ {
+  "en": "Branches",
+  "de": "Zweige"
+ },
+ {
+  "en": "Build another",
+  "de": "Weitere erstellen"
+ },
+ {
+  "en": "Build the plan",
+  "de": "Plan erstellen"
+ },
+ {
+  "en": "Build with AI",
+  "de": "Mit KI erstellen"
+ },
+ {
+  "en": "Builder",
+  "de": "Builder"
+ },
+ {
+  "en": "Building the plan…",
+  "de": "Plan wird erstellt…"
+ },
+ {
+  "en": "Bullets",
+  "de": "Aufzählung"
+ },
+ {
+  "en": "Cal.com booking UID",
+  "de": "Cal.com-Buchungs-UID"
+ },
+ {
+  "en": "Call an API",
+  "de": "Eine API aufrufen"
+ },
+ {
+  "en": "Call an API with a URL, method, headers, and body.",
+  "de": "Eine API mit URL, Methode, Headern und Body aufrufen."
+ },
+ {
+  "en": "Call an HTTPS API",
+  "de": "Eine HTTPS-API aufrufen"
+ },
+ {
+  "en": "Campaign email",
+  "de": "Kampagnen-E-Mail"
+ },
+ {
+  "en": "Cancel",
+  "de": "Abbrechen"
+ },
+ {
+  "en": "Cancel a booking. A paid one is flagged so someone decides the refund.",
+  "de": "Eine Buchung stornieren. Eine bezahlte wird markiert, damit jemand über die Erstattung entscheidet."
+ },
+ {
+  "en": "Cancel booking",
+  "de": "Buchung stornieren"
+ },
+ {
+  "en": "Canceled",
+  "de": "Storniert"
+ },
+ {
+  "en": "Cancellation reason",
+  "de": "Stornierungsgrund"
+ },
+ {
+  "en": "Cancelled",
+  "de": "Storniert"
+ },
+ {
+  "en": "Can’t do that yet",
+  "de": "Das geht noch nicht"
+ },
+ {
+  "en": "Capability",
+  "de": "Funktion"
+ },
+ {
+  "en": "Capability key",
+  "de": "Funktionsschlüssel"
+ },
+ {
+  "en": "Capability name",
+  "de": "Funktionsname"
+ },
+ {
+  "en": "Capture a test event",
+  "de": "Ein Testereignis erfassen"
+ },
+ {
+  "en": "Cc",
+  "de": "Cc"
+ },
+ {
+  "en": "Center",
+  "de": "Zentriert"
+ },
+ {
+  "en": "Change",
+  "de": "Ändern"
+ },
+ {
+  "en": "Change a safe whitelisted field on a CRM record.",
+  "de": "Ein zulässiges, freigegebenes Feld eines CRM-Datensatzes ändern."
+ },
+ {
+  "en": "Changed a step",
+  "de": "Einen Schritt geändert"
+ },
+ {
+  "en": "Changed the description",
+  "de": "Die Beschreibung geändert"
+ },
+ {
+  "en": "Changed when it starts",
+  "de": "Den Startzeitpunkt geändert"
+ },
+ {
+  "en": "Changed {0}",
+  "de": "{0} geändert"
+ },
+ {
+  "en": "Changing…",
+  "de": "Wird geändert…"
+ },
+ {
+  "en": "Channel",
+  "de": "Kanal"
+ },
+ {
+  "en": "ChatGPT account",
+  "de": "ChatGPT-Konto"
+ },
+ {
+  "en": "ChatGPT connected. Credentials are encrypted in ERPNext. Remove the temporary registration file from your computer after verification.",
+  "de": "ChatGPT verbunden. Die Zugangsdaten sind in ERPNext verschlüsselt. Entfernen Sie die temporäre Registrierungsdatei nach der Überprüfung von Ihrem Computer."
+ },
+ {
+  "en": "ChatGPT Settings",
+  "de": "ChatGPT-Einstellungen"
+ },
+ {
+  "en": "Check a condition",
+  "de": "Eine Bedingung prüfen"
+ },
+ {
+  "en": "Check condition",
+  "de": "Bedingung prüfen"
+ },
+ {
+  "en": "Check the context and adjust the email. You choose when it sends.",
+  "de": "Prüfen Sie den Kontext und passen Sie die E-Mail an. Sie entscheiden, wann sie gesendet wird."
+ },
+ {
+  "en": "Check the notice below, then try preparing the draft again.",
+  "de": "Prüfen Sie den Hinweis unten und versuchen Sie dann erneut, den Entwurf vorzubereiten."
+ },
+ {
+  "en": "Checking the changes…",
+  "de": "Änderungen werden geprüft…"
+ },
+ {
+  "en": "Child table",
+  "de": "Untergeordnete Tabelle"
+ },
+ {
+  "en": "Choose a booking page",
+  "de": "Eine Buchungsseite auswählen"
+ },
+ {
+  "en": "Choose a custom value…",
+  "de": "Einen eigenen Wert auswählen…"
+ },
+ {
+  "en": "Choose a default model in the AI Command Center (/ai) first.",
+  "de": "Wählen Sie zuerst ein Standardmodell in der KI-Zentrale (/ai)."
+ },
+ {
+  "en": "Choose a field",
+  "de": "Feld auswählen"
+ },
+ {
+  "en": "Choose a field above or insert a merge field",
+  "de": "Wählen Sie oben ein Feld oder fügen Sie ein Serienfeld ein"
+ },
+ {
+  "en": "Choose a field…",
+  "de": "Ein Feld auswählen…"
+ },
+ {
+  "en": "Choose a file already uploaded to ERPNext.",
+  "de": "Wählen Sie eine Datei, die bereits in ERPNext hochgeladen wurde."
+ },
+ {
+  "en": "Choose a model available to your connected ChatGPT account.",
+  "de": "Wählen Sie ein Modell, das für Ihr verbundenes ChatGPT-Konto verfügbar ist."
+ },
+ {
+  "en": "Choose a model that is available to you.",
+  "de": "Wählen Sie ein Modell, das Ihnen zur Verfügung steht."
+ },
+ {
+  "en": "Choose a template",
+  "de": "Vorlage auswählen"
+ },
+ {
+  "en": "Choose account",
+  "de": "Konto auswählen"
+ },
+ {
+  "en": "Choose AI model",
+  "de": "KI-Modell auswählen"
+ },
+ {
+  "en": "Choose an AI capability",
+  "de": "Eine KI-Funktion auswählen"
+ },
+ {
+  "en": "Choose an AI model first",
+  "de": "Wählen Sie zuerst ein KI-Modell"
+ },
+ {
+  "en": "Choose an AI model in the AI Command Center (/ai) first.",
+  "de": "Wählen Sie zuerst ein KI-Modell in der KI-Zentrale (/ai)."
+ },
+ {
+  "en": "Choose an ERPNext file…",
+  "de": "Eine ERPNext-Datei auswählen…"
+ },
+ {
+  "en": "Choose an incoming field…",
+  "de": "Ein eingehendes Feld auswählen…"
+ },
+ {
+  "en": "Choose an optional input…",
+  "de": "Eine optionale Eingabe auswählen…"
+ },
+ {
+  "en": "Choose custom value",
+  "de": "Eigenen Wert auswählen"
+ },
+ {
+  "en": "Choose custom value for {0}",
+  "de": "Eigenen Wert für {0} auswählen"
+ },
+ {
+  "en": "Choose destination",
+  "de": "Ziel auswählen"
+ },
+ {
+  "en": "Choose how the workflow starts.",
+  "de": "Wählen Sie, wie der Ablauf startet."
+ },
+ {
+  "en": "Choose how this workflow starts",
+  "de": "Wählen Sie, wie dieser Ablauf startet"
+ },
+ {
+  "en": "Choose the protected registration JSON file (under 50 KB).",
+  "de": "Wählen Sie die geschützte JSON-Registrierungsdatei (unter 50 KB)."
+ },
+ {
+  "en": "Choose which documents can start this workflow.",
+  "de": "Wählen Sie, welche Dokumente diesen Ablauf starten können."
+ },
+ {
+  "en": "Choose which {0} can start this workflow.",
+  "de": "Wählen Sie, welche {0} diesen Ablauf starten können."
+ },
+ {
+  "en": "Choose {0} using trigger data, or enter its ID",
+  "de": "{0} anhand der Auslöserdaten auswählen oder seine ID eingeben"
+ },
+ {
+  "en": "Choose…",
+  "de": "Auswählen…"
+ },
+ {
+  "en": "clarify",
+  "de": "Um Klärung bitten"
+ },
+ {
+  "en": "Clear all",
+  "de": "Alle löschen"
+ },
+ {
+  "en": "Click Listen, then send JSON to the URL above. The next event is captured without running actions, even if this workflow is published. After capture or five minutes, published workflows resume processing live events.",
+  "de": "Klicken Sie auf „Zuhören“ und senden Sie dann JSON an die obige URL. Das nächste Ereignis wird erfasst, ohne Aktionen auszuführen, auch wenn dieser Ablauf veröffentlicht ist. Nach der Erfassung oder nach fünf Minuten verarbeiten veröffentlichte Abläufe wieder Live-Ereignisse."
+ },
+ {
+  "en": "Clicked a link",
+  "de": "Auf einen Link geklickt"
+ },
+ {
+  "en": "Close",
+  "de": "Schließen"
+ },
+ {
+  "en": "Close (Esc)",
+  "de": "Schließen (Esc)"
+ },
+ {
+  "en": "Close a confirmed booking as completed or as a no-show.",
+  "de": "Eine bestätigte Buchung als abgeschlossen oder als nicht erschienen beenden."
+ },
+ {
+  "en": "Close actions menu",
+  "de": "Aktionsmenü schließen"
+ },
+ {
+  "en": "Close this follow-up without sending an email?",
+  "de": "Diese Nachfassnachricht schließen, ohne eine E-Mail zu senden?"
+ },
+ {
+  "en": "Close without sending",
+  "de": "Ohne Senden schließen"
+ },
+ {
+  "en": "Closed lost",
+  "de": "Abgeschlossen (verloren)"
+ },
+ {
+  "en": "Closed without sending",
+  "de": "Ohne Senden geschlossen"
+ },
+ {
+  "en": "Closed won",
+  "de": "Abgeschlossen (gewonnen)"
+ },
+ {
+  "en": "Code",
+  "de": "Code"
+ },
+ {
+  "en": "Code snippets",
+  "de": "Code-Snippets"
+ },
+ {
+  "en": "commercial_proposal",
+  "de": "commercial_proposal"
+ },
+ {
+  "en": "Communication",
+  "de": "Kommunikation"
+ },
+ {
+  "en": "Company",
+  "de": "Unternehmen"
+ },
+ {
+  "en": "Company custom field",
+  "de": "Benutzerdefiniertes Unternehmensfeld"
+ },
+ {
+  "en": "Company domain",
+  "de": "Domain des Unternehmens"
+ },
+ {
+  "en": "Company industry",
+  "de": "Branche des Unternehmens"
+ },
+ {
+  "en": "Company Name",
+  "de": "Unternehmensname"
+ },
+ {
+  "en": "Company name",
+  "de": "Unternehmensname"
+ },
+ {
+  "en": "Comparison",
+  "de": "Vergleich"
+ },
+ {
+  "en": "Complete the Quest Automations sign-in helper on your computer, then import its protected registration file here. AI requests run on your Frappe Cloud site after sign-in; your computer can be turned off.",
+  "de": "Schließen Sie den Anmeldehelfer von Quest Automations auf Ihrem Computer ab und importieren Sie dann die geschützte Registrierungsdatei hier. KI-Anfragen laufen nach der Anmeldung auf Ihrer Frappe-Cloud-Website; Ihr Computer kann ausgeschaltet sein."
+ },
+ {
+  "en": "Completed",
+  "de": "Abgeschlossen"
+ },
+ {
+  "en": "Condition (If / Else)",
+  "de": "Bedingung (Wenn / Sonst)"
+ },
+ {
+  "en": "Condition matching",
+  "de": "Bedingungsabgleich"
+ },
+ {
+  "en": "Condition {0}",
+  "de": "Bedingung {0}"
+ },
+ {
+  "en": "Condition {0} field",
+  "de": "Feld von Bedingung {0}"
+ },
+ {
+  "en": "Condition {0} operator",
+  "de": "Operator von Bedingung {0}"
+ },
+ {
+  "en": "Condition {0} value",
+  "de": "Wert von Bedingung {0}"
+ },
+ {
+  "en": "Conditional logic",
+  "de": "Bedingte Logik"
+ },
+ {
+  "en": "Configure API request",
+  "de": "API-Anfrage konfigurieren"
+ },
+ {
+  "en": "Configure HTTP request",
+  "de": "HTTP-Anfrage konfigurieren"
+ },
+ {
+  "en": "Configure request",
+  "de": "Anfrage konfigurieren"
+ },
+ {
+  "en": "Configure the selected action.",
+  "de": "Die gewählte Aktion konfigurieren."
+ },
+ {
+  "en": "Connect",
+  "de": "Verbinden"
+ },
+ {
+  "en": "Connect the automation server to ERPNext to load outgoing email accounts. Set ERPNEXT_URL, ERPNEXT_API_KEY and ERPNEXT_API_SECRET on the server.",
+  "de": "Verbinden Sie den Automatisierungsserver mit ERPNext, um Konten für ausgehende E-Mails zu laden. Legen Sie ERPNEXT_URL, ERPNEXT_API_KEY und ERPNEXT_API_SECRET auf dem Server fest."
+ },
+ {
+  "en": "Connect the ERPNext server to load fields for this document type.",
+  "de": "Verbinden Sie den ERPNext-Server, um die Felder für diesen Dokumenttyp zu laden."
+ },
+ {
+  "en": "Connect your ChatGPT plan",
+  "de": "Verbinden Sie Ihren ChatGPT-Tarif"
+ },
+ {
+  "en": "Connected",
+  "de": "Verbunden"
+ },
+ {
+  "en": "Connection notice",
+  "de": "Verbindungshinweis"
+ },
+ {
+  "en": "Contact",
+  "de": "Kontakt"
+ },
+ {
+  "en": "Contact Changed",
+  "de": "Kontakt geändert"
+ },
+ {
+  "en": "Contact Created",
+  "de": "Kontakt erstellt"
+ },
+ {
+  "en": "Contact custom field",
+  "de": "Benutzerdefiniertes Kontaktfeld"
+ },
+ {
+  "en": "Contact Email",
+  "de": "Kontakt-E-Mail"
+ },
+ {
+  "en": "Contact email",
+  "de": "Kontakt-E-Mail"
+ },
+ {
+  "en": "Contact first name",
+  "de": "Vorname des Kontakts"
+ },
+ {
+  "en": "Contact last name",
+  "de": "Nachname des Kontakts"
+ },
+ {
+  "en": "Contact Name",
+  "de": "Kontaktname"
+ },
+ {
+  "en": "Contact name",
+  "de": "Kontaktname"
+ },
+ {
+  "en": "Contact Title",
+  "de": "Kontakttitel"
+ },
+ {
+  "en": "Contact title",
+  "de": "Kontakttitel"
+ },
+ {
+  "en": "Contains",
+  "de": "Enthält"
+ },
+ {
+  "en": "Content type",
+  "de": "Inhaltstyp"
+ },
+ {
+  "en": "Continue",
+  "de": "Weiter"
+ },
+ {
+  "en": "Continue with ChatGPT",
+  "de": "Weiter mit ChatGPT"
+ },
+ {
+  "en": "Conversation with the AI assistant",
+  "de": "Unterhaltung mit dem KI-Assistenten"
+ },
+ {
+  "en": "Copy",
+  "de": "Kopieren"
+ },
+ {
+  "en": "Copy Action",
+  "de": "Aktion kopieren"
+ },
+ {
+  "en": "Copy All Actions From Here",
+  "de": "Alle Aktionen ab hier kopieren"
+ },
+ {
+  "en": "Copy URL",
+  "de": "URL kopieren"
+ },
+ {
+  "en": "Correct the JSON body before running this action.",
+  "de": "Korrigieren Sie den JSON-Body, bevor Sie diese Aktion ausführen."
+ },
+ {
+  "en": "Could not change workflow status.",
+  "de": "Der Status des Ablaufs konnte nicht geändert werden."
+ },
+ {
+  "en": "Could not generate the endpoint. Resolve the workflow validation message, then save.",
+  "de": "Der Endpunkt konnte nicht erzeugt werden. Beheben Sie die Meldung zur Ablaufprüfung und speichern Sie dann."
+ },
+ {
+  "en": "Could not load the catalog.",
+  "de": "Der Katalog konnte nicht geladen werden."
+ },
+ {
+  "en": "Could not start workflow run.",
+  "de": "Die Ablaufausführung konnte nicht gestartet werden."
+ },
+ {
+  "en": "Could not switch models. Try again.",
+  "de": "Das Modell konnte nicht gewechselt werden. Versuchen Sie es erneut."
+ },
+ {
+  "en": "Create a document",
+  "de": "Dokument erstellen"
+ },
+ {
+  "en": "Create a task for {0} to review and send the draft «{1}»",
+  "de": "Eine Aufgabe für {0} erstellen, um den Entwurf „{1}“ zu prüfen und zu senden"
+ },
+ {
+  "en": "Create note",
+  "de": "Notiz erstellen"
+ },
+ {
+  "en": "Create task",
+  "de": "Aufgabe erstellen"
+ },
+ {
+  "en": "Create the task «{0}» for {1}",
+  "de": "Die Aufgabe „{0}“ für {1} erstellen"
+ },
+ {
+  "en": "Created",
+  "de": "Erstellt"
+ },
+ {
+  "en": "Created by the automation builder for one workflow step.",
+  "de": "Vom Automatisierungs-Builder für einen Ablaufschritt erstellt."
+ },
+ {
+  "en": "CRM deal updated",
+  "de": "CRM-Deal aktualisiert"
+ },
+ {
+  "en": "CRM email changed. Review the cancellation record before generating a draft.",
+  "de": "Die CRM-E-Mail hat sich geändert. Prüfen Sie den Stornierungsdatensatz, bevor Sie einen Entwurf erzeugen."
+ },
+ {
+  "en": "CRM: send campaign email",
+  "de": "CRM: Kampagnen-E-Mail senden"
+ },
+ {
+  "en": "CRM: send SMS",
+  "de": "CRM: SMS senden"
+ },
+ {
+  "en": "CRM: send WhatsApp template",
+  "de": "CRM: WhatsApp-Vorlage senden"
+ },
+ {
+  "en": "Currency",
+  "de": "Währung"
+ },
+ {
+  "en": "Current date",
+  "de": "Aktuelles Datum"
+ },
+ {
+  "en": "Current Day of Week",
+  "de": "Aktueller Wochentag"
+ },
+ {
+  "en": "Current day of week",
+  "de": "Aktueller Wochentag"
+ },
+ {
+  "en": "Current deal stage",
+  "de": "Aktuelle Deal-Phase"
+ },
+ {
+  "en": "Current task status",
+  "de": "Aktueller Aufgabenstatus"
+ },
+ {
+  "en": "Current task title",
+  "de": "Aktueller Aufgabentitel"
+ },
+ {
+  "en": "Current workflow",
+  "de": "Aktueller Ablauf"
+ },
+ {
+  "en": "Custom",
+  "de": "Benutzerdefiniert"
+ },
+ {
+  "en": "Custom Date Reminder",
+  "de": "Individuelle Datumserinnerung"
+ },
+ {
+  "en": "Custom field",
+  "de": "Benutzerdefiniertes Feld"
+ },
+ {
+  "en": "Custom values",
+  "de": "Eigene Werte"
+ },
+ {
+  "en": "Custom values for {0}",
+  "de": "Eigene Werte für {0}"
+ },
+ {
+  "en": "Customer",
+  "de": "Kunde"
+ },
+ {
+  "en": "Customer did not show",
+  "de": "Kunde nicht erschienen"
+ },
+ {
+  "en": "Customer from the incoming payload",
+  "de": "Kunde aus der eingehenden Nutzlast"
+ },
+ {
+  "en": "Customer name",
+  "de": "Kundenname"
+ },
+ {
+  "en": "Dark mode",
+  "de": "Dunkler Modus"
+ },
+ {
+  "en": "Data for {0}",
+  "de": "Daten für {0}"
+ },
+ {
+  "en": "Data received by the trigger",
+  "de": "Vom Auslöser empfangene Daten"
+ },
+ {
+  "en": "Date & time",
+  "de": "Datum und Uhrzeit"
+ },
+ {
+  "en": "day",
+  "de": "Tag"
+ },
+ {
+  "en": "Days",
+  "de": "Tage"
+ },
+ {
+  "en": "days",
+  "de": "Tage"
+ },
+ {
+  "en": "Days from run",
+  "de": "Tage ab Ausführung"
+ },
+ {
+  "en": "Days to look ahead",
+  "de": "Tage im Voraus"
+ },
+ {
+  "en": "Deal",
+  "de": "Deal"
+ },
+ {
+  "en": "Deal added from the CRM",
+  "de": "Deal aus dem CRM hinzugefügt"
+ },
+ {
+  "en": "Deal amount",
+  "de": "Deal-Betrag"
+ },
+ {
+  "en": "Deal name",
+  "de": "Deal-Name"
+ },
+ {
+  "en": "Deal stage",
+  "de": "Deal-Phase"
+ },
+ {
+  "en": "Deals",
+  "de": "Deals"
+ },
+ {
+  "en": "Default",
+  "de": "Standard"
+ },
+ {
+  "en": "Define the inputs and result, test with sample data, then publish. Testing does not run CRM or email actions.",
+  "de": "Legen Sie Eingaben und Ergebnis fest, testen Sie mit Beispieldaten und veröffentlichen Sie dann. Beim Testen werden keine CRM- oder E-Mail-Aktionen ausgeführt."
+ },
+ {
+  "en": "Definition fingerprint",
+  "de": "Fingerabdruck der Definition"
+ },
+ {
+  "en": "Definition used",
+  "de": "Verwendete Definition"
+ },
+ {
+  "en": "Delete",
+  "de": "Löschen"
+ },
+ {
+  "en": "Delete Action",
+  "de": "Aktion löschen"
+ },
+ {
+  "en": "Delete branch {0}",
+  "de": "Zweig {0} löschen"
+ },
+ {
+  "en": "Delete the workflow «{0}»",
+  "de": "Den Ablauf „{0}“ löschen"
+ },
+ {
+  "en": "Delete the workflow «{0}» with its webhook endpoints, captured samples, schedules, versions and run history? This cannot be undone.",
+  "de": "Den Ablauf „{0}“ mit seinen Webhook-Endpunkten, erfassten Beispielen, Zeitplänen, Versionen und dem Ausführungsverlauf löschen? Dies kann nicht rückgängig gemacht werden."
+ },
+ {
+  "en": "Delete this workflow and all its stored automation records? This cannot be undone.",
+  "de": "Diesen Ablauf und alle zugehörigen gespeicherten Automatisierungsdatensätze löschen? Dies kann nicht rückgängig gemacht werden."
+ },
+ {
+  "en": "Delete Trigger",
+  "de": "Auslöser löschen"
+ },
+ {
+  "en": "Delete workflow",
+  "de": "Ablauf löschen"
+ },
+ {
+  "en": "Deleting removes this workflow, its webhook endpoints, captured samples, schedules, versions, and run history.",
+  "de": "Beim Löschen werden dieser Ablauf, seine Webhook-Endpunkte, erfasste Beispiele, Zeitpläne, Versionen und der Ausführungsverlauf entfernt."
+ },
+ {
+  "en": "Delivered",
+  "de": "Zugestellt"
+ },
+ {
+  "en": "Describe it and I will build it",
+  "de": "Beschreiben Sie es, und ich baue es"
+ },
+ {
+  "en": "Describe the automation you want…",
+  "de": "Beschreiben Sie die gewünschte Automatisierung…"
+ },
+ {
+  "en": "Describe what should happen in a sentence or two.",
+  "de": "Beschreiben Sie in ein oder zwei Sätzen, was geschehen soll."
+ },
+ {
+  "en": "Description",
+  "de": "Beschreibung"
+ },
+ {
+  "en": "Designed with blocks in the CRM (Campaigns → Templates). Each email uses the template as it is when it is sent, so edits there apply to the next emails.",
+  "de": "Mit Blöcken im CRM gestaltet (Kampagnen → Vorlagen). Jede E-Mail verwendet die Vorlage so, wie sie beim Senden ist; Änderungen dort gelten also für die nächsten E-Mails."
+ },
+ {
+  "en": "Destination",
+  "de": "Ziel"
+ },
+ {
+  "en": "Details & troubleshooting",
+  "de": "Details und Fehlersuche"
+ },
+ {
+  "en": "Discard",
+  "de": "Verwerfen"
+ },
+ {
+  "en": "Discarded, nothing changed",
+  "de": "Verworfen, nichts wurde geändert"
+ },
+ {
+  "en": "Disconnect ChatGPT",
+  "de": "ChatGPT trennen"
+ },
+ {
+  "en": "Disconnect Go To",
+  "de": "„Gehe zu“ trennen"
+ },
+ {
+  "en": "Disconnect Goto",
+  "de": "„Gehe zu“ trennen"
+ },
+ {
+  "en": "Disconnect this ChatGPT session?",
+  "de": "Diese ChatGPT-Sitzung trennen?"
+ },
+ {
+  "en": "Disconnected",
+  "de": "Getrennt"
+ },
+ {
+  "en": "Dismiss",
+  "de": "Schließen"
+ },
+ {
+  "en": "Dismiss follow-up",
+  "de": "Nachfassnachricht verwerfen"
+ },
+ {
+  "en": "Dismissed",
+  "de": "Verworfen"
+ },
+ {
+  "en": "DocType",
+  "de": "DocType"
+ },
+ {
+  "en": "Document data",
+  "de": "Dokumentdaten"
+ },
+ {
+  "en": "Document event",
+  "de": "Dokumentereignis"
+ },
+ {
+  "en": "Document events are connected directly inside ERPNext. Publishing enables the selected trigger.",
+  "de": "Dokumentereignisse werden direkt in ERPNext verbunden. Mit dem Veröffentlichen wird der gewählte Auslöser aktiviert."
+ },
+ {
+  "en": "Document ID",
+  "de": "Dokument-ID"
+ },
+ {
+  "en": "Document name",
+  "de": "Dokumentname"
+ },
+ {
+  "en": "Document type",
+  "de": "Dokumenttyp"
+ },
+ {
+  "en": "Does not contain",
+  "de": "Enthält nicht"
+ },
+ {
+  "en": "Does not equal",
+  "de": "Ist nicht gleich"
+ },
+ {
+  "en": "doesn’t apply",
+  "de": "trifft nicht zu"
+ },
+ {
+  "en": "Domain",
+  "de": "Domain"
+ },
+ {
+  "en": "Done",
+  "de": "Erledigt"
+ },
+ {
+  "en": "Done and turned on!",
+  "de": "Fertig und eingeschaltet!"
+ },
+ {
+  "en": "Down",
+  "de": "Nach unten"
+ },
+ {
+  "en": "Draft",
+  "de": "Entwurf"
+ },
+ {
+  "en": "draft",
+  "de": "Entwurf"
+ },
+ {
+  "en": "Draft failed",
+  "de": "Entwurf fehlgeschlagen"
+ },
+ {
+  "en": "Draft needs attention",
+  "de": "Entwurf erfordert Aufmerksamkeit"
+ },
+ {
+  "en": "Draft notice",
+  "de": "Entwurfshinweis"
+ },
+ {
+  "en": "Draft playbook snapshot",
+  "de": "Schnappschuss des Entwurfsleitfadens"
+ },
+ {
+  "en": "Draft preparation queued.",
+  "de": "Die Entwurfserstellung wurde eingereiht."
+ },
+ {
+  "en": "Draft preparation queued. Refresh shortly.",
+  "de": "Entwurfserstellung eingereiht. Aktualisieren Sie in Kürze."
+ },
+ {
+  "en": "Draft saved",
+  "de": "Entwurf gespeichert"
+ },
+ {
+  "en": "Drafting instructions",
+  "de": "Anweisungen zur Entwurfserstellung"
+ },
+ {
+  "en": "Drafting policy details unavailable",
+  "de": "Details zur Entwurfsrichtlinie nicht verfügbar"
+ },
+ {
+  "en": "Drafting policy: {0}",
+  "de": "Entwurfsrichtlinie: {0}"
+ },
+ {
+  "en": "Due",
+  "de": "Fällig"
+ },
+ {
+  "en": "Due date when set",
+  "de": "Fälligkeitsdatum, falls festgelegt"
+ },
+ {
+  "en": "Due offset",
+  "de": "Fälligkeitsversatz"
+ },
+ {
+  "en": "E.g. also let Maria know",
+  "de": "Z. B. auch Maria informieren"
+ },
+ {
+  "en": "E.g. When a new lead comes in, create a call task for the lead owner and let me know if it came from the website.",
+  "de": "Z. B. Wenn ein neuer Interessent eingeht, eine Anrufaufgabe für den Verantwortlichen erstellen und mich informieren, wenn er von der Website kam."
+ },
+ {
+  "en": "Each key must be unique.",
+  "de": "Jeder Schlüssel muss eindeutig sein."
+ },
+ {
+  "en": "Earlier action results",
+  "de": "Ergebnisse früherer Aktionen"
+ },
+ {
+  "en": "Edit drafting playbook",
+  "de": "Entwurfsleitfaden bearbeiten"
+ },
+ {
+  "en": "Edit this interface",
+  "de": "Diese Oberfläche bearbeiten"
+ },
+ {
+  "en": "Edit workflow settings",
+  "de": "Ablaufeinstellungen bearbeiten"
+ },
+ {
+  "en": "Edits stay here until you save. Review & send saves first and shows a final confirmation.",
+  "de": "Änderungen bleiben hier, bis Sie speichern. „Prüfen und senden“ speichert zuerst und zeigt eine abschließende Bestätigung."
+ },
+ {
+  "en": "Else Branch",
+  "de": "Sonst-Zweig"
+ },
+ {
+  "en": "Email",
+  "de": "E-Mail"
+ },
+ {
+  "en": "Email body",
+  "de": "E-Mail-Text"
+ },
+ {
+  "en": "Email body custom values",
+  "de": "Eigene Werte für den E-Mail-Text"
+ },
+ {
+  "en": "Email body editor",
+  "de": "Editor für den E-Mail-Text"
+ },
+ {
+  "en": "Email draft",
+  "de": "E-Mail-Entwurf"
+ },
+ {
+  "en": "Email font",
+  "de": "E-Mail-Schriftart"
+ },
+ {
+  "en": "Email font size",
+  "de": "E-Mail-Schriftgröße"
+ },
+ {
+  "en": "Email HTML",
+  "de": "E-Mail-HTML"
+ },
+ {
+  "en": "Email paragraph style",
+  "de": "E-Mail-Absatzformat"
+ },
+ {
+  "en": "Email preview",
+  "de": "E-Mail-Vorschau"
+ },
+ {
+  "en": "Email signature",
+  "de": "E-Mail-Signatur"
+ },
+ {
+  "en": "Email template",
+  "de": "E-Mail-Vorlage"
+ },
+ {
+  "en": "Email the lead or deal, as a campaign or from the owner’s mailbox. Opens, clicks and replies can steer later steps.",
+  "de": "Dem Interessenten oder Deal eine E-Mail senden, als Kampagne oder aus dem Postfach des Verantwortlichen. Öffnungen, Klicks und Antworten können spätere Schritte steuern."
+ },
+ {
+  "en": "Email to your contact",
+  "de": "E-Mail an Ihren Kontakt"
+ },
+ {
+  "en": "Email {0}: «{1}»",
+  "de": "{0} eine E-Mail senden: „{1}“"
+ },
+ {
+  "en": "Empty",
+  "de": "Leer"
+ },
+ {
+  "en": "Empty value",
+  "de": "Leerer Wert"
+ },
+ {
+  "en": "Enabled for workflows",
+  "de": "Für Abläufe aktiviert"
+ },
+ {
+  "en": "Enrollment History",
+  "de": "Anmeldeverlauf"
+ },
+ {
+  "en": "Enter a key for each value.",
+  "de": "Geben Sie für jeden Wert einen Schlüssel ein."
+ },
+ {
+  "en": "Enter a value",
+  "de": "Einen Wert eingeben"
+ },
+ {
+  "en": "Enter valid JSON for the example response.",
+  "de": "Geben Sie gültiges JSON für die Beispielantwort ein."
+ },
+ {
+  "en": "Enter value",
+  "de": "Wert eingeben"
+ },
+ {
+  "en": "Entire incoming document",
+  "de": "Gesamtes eingehendes Dokument"
+ },
+ {
+  "en": "Entire saved API response",
+  "de": "Gesamte gespeicherte API-Antwort"
+ },
+ {
+  "en": "Entire {0} document",
+  "de": "Gesamtes {0}-Dokument"
+ },
+ {
+  "en": "Equals",
+  "de": "Ist gleich"
+ },
+ {
+  "en": "ERPNext & Webhooks",
+  "de": "ERPNext und Webhooks"
+ },
+ {
+  "en": "ERPNext / Webhook",
+  "de": "ERPNext / Webhook"
+ },
+ {
+  "en": "ERPNext / Webhook Customer",
+  "de": "ERPNext / Webhook-Kunde"
+ },
+ {
+  "en": "ERPNext / Webhook Status",
+  "de": "ERPNext / Webhook-Status"
+ },
+ {
+  "en": "ERPNext action",
+  "de": "ERPNext-Aktion"
+ },
+ {
+  "en": "ERPNext attachment",
+  "de": "ERPNext-Anhang"
+ },
+ {
+  "en": "ERPNext Automations",
+  "de": "ERPNext-Automatisierungen"
+ },
+ {
+  "en": "ERPNext default sender",
+  "de": "ERPNext-Standardabsender"
+ },
+ {
+  "en": "ERPNext DocType",
+  "de": "ERPNext-DocType"
+ },
+ {
+  "en": "ERPNext document",
+  "de": "ERPNext-Dokument"
+ },
+ {
+  "en": "ERPNext document event",
+  "de": "ERPNext-Dokumentereignis"
+ },
+ {
+  "en": "Every",
+  "de": "Alle"
+ },
+ {
+  "en": "Every Monday, remind me of deals with no activity",
+  "de": "Jeden Montag an Deals ohne Aktivität erinnern"
+ },
+ {
+  "en": "Every {0} {1}",
+  "de": "Alle {0} {1}"
+ },
+ {
+  "en": "Every {0}m",
+  "de": "Alle {0} Min."
+ },
+ {
+  "en": "Evidence behind the draft",
+  "de": "Belege für den Entwurf"
+ },
+ {
+  "en": "Example API response",
+  "de": "Beispiel für eine API-Antwort"
+ },
+ {
+  "en": "Execution Logs",
+  "de": "Ausführungsprotokolle"
+ },
+ {
+  "en": "exit condition",
+  "de": "Ausstiegsbedingung"
+ },
+ {
+  "en": "Expected a ready plan.",
+  "de": "Ein fertiger Plan wurde erwartet."
+ },
+ {
+  "en": "expires unpaid",
+  "de": "unbezahlt abläuft"
+ },
+ {
+  "en": "Explain what this workflow does",
+  "de": "Erklären, was dieser Ablauf tut"
+ },
+ {
+  "en": "Extra high",
+  "de": "Sehr hoch"
+ },
+ {
+  "en": "Extra large",
+  "de": "Sehr groß"
+ },
+ {
+  "en": "Failed",
+  "de": "Fehlgeschlagen"
+ },
+ {
+  "en": "Fetch any ERPNext document and use its fields in later actions.",
+  "de": "Ein beliebiges ERPNext-Dokument abrufen und seine Felder in späteren Aktionen verwenden."
+ },
+ {
+  "en": "Field",
+  "de": "Feld"
+ },
+ {
+  "en": "Field for {0}",
+  "de": "Feld für {0}"
+ },
+ {
+  "en": "Field name",
+  "de": "Feldname"
+ },
+ {
+  "en": "Field to add",
+  "de": "Hinzuzufügendes Feld"
+ },
+ {
+  "en": "Fill {0} with",
+  "de": "{0} füllen mit"
+ },
+ {
+  "en": "Filter matching",
+  "de": "Filterabgleich"
+ },
+ {
+  "en": "Filter {0}",
+  "de": "Filter {0}"
+ },
+ {
+  "en": "Filter {0} comparison",
+  "de": "Vergleich von Filter {0}"
+ },
+ {
+  "en": "Filter {0} field",
+  "de": "Feld von Filter {0}"
+ },
+ {
+  "en": "Filter {0} value",
+  "de": "Wert von Filter {0}"
+ },
+ {
+  "en": "Filters",
+  "de": "Filter"
+ },
+ {
+  "en": "Find a document",
+  "de": "Ein Dokument suchen"
+ },
+ {
+  "en": "Find free times",
+  "de": "Freie Zeiten finden"
+ },
+ {
+  "en": "First word of the contact name",
+  "de": "Erstes Wort des Kontaktnamens"
+ },
+ {
+  "en": "Fixed record id",
+  "de": "Feste Datensatz-ID"
+ },
+ {
+  "en": "Fixing the changes…",
+  "de": "Änderungen werden korrigiert…"
+ },
+ {
+  "en": "Flow",
+  "de": "Flow"
+ },
+ {
+  "en": "Follow up on deals",
+  "de": "Deals nachfassen"
+ },
+ {
+  "en": "For example, Website enquiries",
+  "de": "Zum Beispiel Website-Anfragen"
+ },
+ {
+  "en": "For example: status is Qualified. Checked before every step.",
+  "de": "Zum Beispiel: Status ist Qualifiziert. Wird vor jedem Schritt geprüft."
+ },
+ {
+  "en": "Form field",
+  "de": "Formularfeld"
+ },
+ {
+  "en": "Format code",
+  "de": "Code formatieren"
+ },
+ {
+  "en": "Formatted amount and currency",
+  "de": "Formatierter Betrag und Währung"
+ },
+ {
+  "en": "Formatting…",
+  "de": "Wird formatiert…"
+ },
+ {
+  "en": "Free bookings right away; paid ones once the bank approves.",
+  "de": "Kostenlose Buchungen sofort; kostenpflichtige, sobald die Bank zustimmt."
+ },
+ {
+  "en": "Free text",
+  "de": "Freitext"
+ },
+ {
+  "en": "From",
+  "de": "Von"
+ },
+ {
+  "en": "From an earlier visit, nothing changed",
+  "de": "Von einem früheren Besuch, nichts wurde geändert"
+ },
+ {
+  "en": "From date (YYYY-MM-DD, empty for today)",
+  "de": "Ab Datum (JJJJ-MM-TT, leer für heute)"
+ },
+ {
+  "en": "From email",
+  "de": "Absender-E-Mail"
+ },
+ {
+  "en": "From name",
+  "de": "Absendername"
+ },
+ {
+  "en": "From the owner’s own mailbox (Gmail, Outlook or the ERP account), like a one-to-one email. No campaign layout; a small unsubscribe line is added.",
+  "de": "Aus dem eigenen Postfach des Verantwortlichen (Gmail, Outlook oder das ERP-Konto), wie eine Einzel-E-Mail. Kein Kampagnenlayout; eine kleine Abmeldezeile wird hinzugefügt."
+ },
+ {
+  "en": "From:",
+  "de": "Von:"
+ },
+ {
+  "en": "Full contact name",
+  "de": "Vollständiger Kontaktname"
+ },
+ {
+  "en": "Generate test draft",
+  "de": "Testentwurf erzeugen"
+ },
+ {
+  "en": "Generating your webhook URL…",
+  "de": "Ihre Webhook-URL wird erzeugt…"
+ },
+ {
+  "en": "Get an ERPNext document",
+  "de": "Ein ERPNext-Dokument abrufen"
+ },
+ {
+  "en": "Get document",
+  "de": "Dokument abrufen"
+ },
+ {
+  "en": "Get the booking link ({0})",
+  "de": "Den Buchungslink abrufen ({0})"
+ },
+ {
+  "en": "Get the link where the customer picks a time, to send in an email or WhatsApp.",
+  "de": "Den Link abrufen, über den der Kunde einen Termin wählt, um ihn per E-Mail oder WhatsApp zu senden."
+ },
+ {
+  "en": "Get {0}",
+  "de": "{0} abrufen"
+ },
+ {
+  "en": "gets its reminder",
+  "de": "ihre Erinnerung erhält"
+ },
+ {
+  "en": "Give the plan 1-40 steps.",
+  "de": "Geben Sie dem Plan 1–40 Schritte."
+ },
+ {
+  "en": "Go To",
+  "de": "Gehe zu"
+ },
+ {
+  "en": "Go to Action {0}",
+  "de": "Gehe zu Aktion {0}"
+ },
+ {
+  "en": "Go To destination",
+  "de": "Ziel für „Gehe zu“"
+ },
+ {
+  "en": "Header",
+  "de": "Header"
+ },
+ {
+  "en": "Headers",
+  "de": "Header"
+ },
+ {
+  "en": "Heading",
+  "de": "Überschrift"
+ },
+ {
+  "en": "Here’s how it would work",
+  "de": "So würde es funktionieren"
+ },
+ {
+  "en": "Hide preview",
+  "de": "Vorschau ausblenden"
+ },
+ {
+  "en": "High",
+  "de": "Hoch"
+ },
+ {
+  "en": "Highlight",
+  "de": "Hervorheben"
+ },
+ {
+  "en": "Highlight color",
+  "de": "Hervorhebungsfarbe"
+ },
+ {
+  "en": "Hold expired",
+  "de": "Reservierung abgelaufen"
+ },
+ {
+  "en": "Host ID",
+  "de": "Host-ID"
+ },
+ {
+  "en": "Host ID:",
+  "de": "Host-ID:"
+ },
+ {
+  "en": "hour",
+  "de": "Stunde"
+ },
+ {
+  "en": "Hours",
+  "de": "Stunden"
+ },
+ {
+  "en": "hours",
+  "de": "Stunden"
+ },
+ {
+  "en": "How to write follow-ups",
+  "de": "Wie Nachfassnachrichten geschrieben werden"
+ },
+ {
+  "en": "HTML source",
+  "de": "HTML-Quelltext"
+ },
+ {
+  "en": "HTTP method",
+  "de": "HTTP-Methode"
+ },
+ {
+  "en": "HTTP status code",
+  "de": "HTTP-Statuscode"
+ },
+ {
+  "en": "I couldn’t turn that into an automation ({0}). Try describing it differently.",
+  "de": "Daraus konnte ich keine Automatisierung machen ({0}). Versuchen Sie, es anders zu beschreiben."
+ },
+ {
+  "en": "If",
+  "de": "Wenn"
+ },
+ {
+  "en": "If / Else",
+  "de": "Wenn / Sonst"
+ },
+ {
+  "en": "If {0}",
+  "de": "Wenn {0}"
+ },
+ {
+  "en": "If {0} {1}",
+  "de": "Wenn {0} {1}"
+ },
+ {
+  "en": "If {0} {1} \"{2}\"",
+  "de": "Wenn {0} {1} \"{2}\""
+ },
+ {
+  "en": "Image",
+  "de": "Bild"
+ },
+ {
+  "en": "Image URL",
+  "de": "Bild-URL"
+ },
+ {
+  "en": "Import protected registration",
+  "de": "Geschützte Registrierung importieren"
+ },
+ {
+  "en": "In progress",
+  "de": "In Arbeit"
+ },
+ {
+  "en": "Incoming document status",
+  "de": "Status des eingehenden Dokuments"
+ },
+ {
+  "en": "Incoming document type",
+  "de": "Typ des eingehenden Dokuments"
+ },
+ {
+  "en": "Incoming trigger data",
+  "de": "Eingehende Auslöserdaten"
+ },
+ {
+  "en": "Incoming webhook",
+  "de": "Eingehender Webhook"
+ },
+ {
+  "en": "Industry",
+  "de": "Branche"
+ },
+ {
+  "en": "Industry value",
+  "de": "Branchenwert"
+ },
+ {
+  "en": "Input",
+  "de": "Eingabe"
+ },
+ {
+  "en": "Input format",
+  "de": "Eingabeformat"
+ },
+ {
+  "en": "Inputs",
+  "de": "Eingaben"
+ },
+ {
+  "en": "Inputs and results",
+  "de": "Eingaben und Ergebnisse"
+ },
+ {
+  "en": "Insert",
+  "de": "Einfügen"
+ },
+ {
+  "en": "Insert custom value",
+  "de": "Eigenen Wert einfügen"
+ },
+ {
+  "en": "Install FAC Model Bridge and choose a model in the AI Command Center (/ai).",
+  "de": "Installieren Sie FAC Model Bridge und wählen Sie in der KI-Zentrale (/ai) ein Modell."
+ },
+ {
+  "en": "Internal bookings do not receive customer cancellation follow-ups.",
+  "de": "Interne Buchungen erhalten keine Nachfassnachrichten zu Kundenstornierungen."
+ },
+ {
+  "en": "Invalid registration file.",
+  "de": "Ungültige Registrierungsdatei."
+ },
+ {
+  "en": "Invite them to reschedule",
+  "de": "Zum Verschieben des Termins einladen"
+ },
+ {
+  "en": "Is",
+  "de": "Ist"
+ },
+ {
+  "en": "is a no-show",
+  "de": "nicht erscheint"
+ },
+ {
+  "en": "is cancelled",
+  "de": "storniert wird"
+ },
+ {
+  "en": "is completed",
+  "de": "abgeschlossen wird"
+ },
+ {
+  "en": "is confirmed",
+  "de": "bestätigt wird"
+ },
+ {
+  "en": "Is empty",
+  "de": "Ist leer"
+ },
+ {
+  "en": "is made",
+  "de": "erstellt wird"
+ },
+ {
+  "en": "is moved",
+  "de": "verschoben wird"
+ },
+ {
+  "en": "Is not",
+  "de": "Ist nicht"
+ },
+ {
+  "en": "Is not empty",
+  "de": "Ist nicht leer"
+ },
+ {
+  "en": "It shows in the lead’s Conversations. People who opted out of WhatsApp are skipped.",
+  "de": "Sie erscheint in den Unterhaltungen des Interessenten. Personen, die WhatsApp abgelehnt haben, werden übersprungen."
+ },
+ {
+  "en": "It starts with the next record that matches. Every run shows in its history.",
+  "de": "Sie startet mit dem nächsten passenden Datensatz. Jede Ausführung erscheint in ihrem Verlauf."
+ },
+ {
+  "en": "Italic",
+  "de": "Kursiv"
+ },
+ {
+  "en": "Item {0}",
+  "de": "Eintrag {0}"
+ },
+ {
+  "en": "Jump to another action in this workflow.",
+  "de": "Zu einer anderen Aktion in diesem Ablauf springen."
+ },
+ {
+  "en": "just now",
+  "de": "gerade eben"
+ },
+ {
+  "en": "Keep a placeholder step in the version.",
+  "de": "Einen Platzhalterschritt in der Version behalten."
+ },
+ {
+  "en": "Keeps going after a reply",
+  "de": "Läuft nach einer Antwort weiter"
+ },
+ {
+  "en": "Key",
+  "de": "Schlüssel"
+ },
+ {
+  "en": "Key name",
+  "de": "Schlüsselname"
+ },
+ {
+  "en": "Key value",
+  "de": "Schlüsselwert"
+ },
+ {
+  "en": "Kind",
+  "de": "Art"
+ },
+ {
+  "en": "Large",
+  "de": "Groß"
+ },
+ {
+  "en": "Last published",
+  "de": "Zuletzt veröffentlicht"
+ },
+ {
+  "en": "Last update",
+  "de": "Letzte Aktualisierung"
+ },
+ {
+  "en": "Later steps can use the booking’s fields: {0}. Use {1} for “this booking” in Reservas steps.",
+  "de": "Spätere Schritte können die Felder der Buchung verwenden: {0}. Verwenden Sie {1} für „diese Buchung“ in Schritten von Buchungen."
+ },
+ {
+  "en": "Launch manually",
+  "de": "Manuell starten"
+ },
+ {
+  "en": "Lead added from the CRM",
+  "de": "Interessent aus dem CRM hinzugefügt"
+ },
+ {
+  "en": "Leads",
+  "de": "Interessenten"
+ },
+ {
+  "en": "Leave From name and From email empty to use ERPNext defaults.",
+  "de": "Lassen Sie Absendername und Absender-E-Mail leer, um die ERPNext-Standards zu verwenden."
+ },
+ {
+  "en": "Leave the workflow",
+  "de": "Den Ablauf verlassen"
+ },
+ {
+  "en": "Leaves when they reply",
+  "de": "Verlässt den Ablauf bei einer Antwort"
+ },
+ {
+  "en": "Light",
+  "de": "Leicht",
+  "ctx": "Thinking level"
+ },
+ {
+  "en": "Light mode",
+  "de": "Heller Modus"
+ },
+ {
+  "en": "Link",
+  "de": "Link"
+ },
+ {
+  "en": "Link URL",
+  "de": "Link-URL"
+ },
+ {
+  "en": "Linked company name",
+  "de": "Name des verknüpften Unternehmens"
+ },
+ {
+  "en": "List",
+  "de": "Liste"
+ },
+ {
+  "en": "Listen for test event",
+  "de": "Auf Testereignis warten"
+ },
+ {
+  "en": "Listening for 5 minutes.",
+  "de": "Zuhören für 5 Minuten."
+ },
+ {
+  "en": "Live version",
+  "de": "Live-Version"
+ },
+ {
+  "en": "Loading accounts…",
+  "de": "Konten werden geladen…"
+ },
+ {
+  "en": "Loading published capabilities…",
+  "de": "Veröffentlichte Funktionen werden geladen…"
+ },
+ {
+  "en": "Loading workflow...",
+  "de": "Ablauf wird geladen..."
+ },
+ {
+  "en": "Loading...",
+  "de": "Wird geladen..."
+ },
+ {
+  "en": "Log event",
+  "de": "Ereignis protokollieren"
+ },
+ {
+  "en": "Log message",
+  "de": "Protokollnachricht"
+ },
+ {
+  "en": "Look up open times for a service. Later steps can use the earliest one.",
+  "de": "Freie Zeiten für eine Leistung abfragen. Spätere Schritte können die früheste verwenden."
+ },
+ {
+  "en": "Mail",
+  "de": "E-Mail"
+ },
+ {
+  "en": "Make the messages friendlier",
+  "de": "Die Nachrichten freundlicher formulieren"
+ },
+ {
+  "en": "Manage capabilities",
+  "de": "Funktionen verwalten"
+ },
+ {
+  "en": "Manual",
+  "de": "Manuell"
+ },
+ {
+  "en": "Mark as",
+  "de": "Markieren als"
+ },
+ {
+  "en": "Mark booking",
+  "de": "Buchung markieren"
+ },
+ {
+  "en": "Match",
+  "de": "Übereinstimmung"
+ },
+ {
+  "en": "Match all filters (AND)",
+  "de": "Alle Filter müssen zutreffen (UND)"
+ },
+ {
+  "en": "Match any filter (OR)",
+  "de": "Ein beliebiger Filter muss zutreffen (ODER)"
+ },
+ {
+  "en": "Max",
+  "de": "Maximal"
+ },
+ {
+  "en": "Medium",
+  "de": "Mittel"
+ },
+ {
+  "en": "Meeting",
+  "de": "Besprechung"
+ },
+ {
+  "en": "Meeting context",
+  "de": "Besprechungskontext"
+ },
+ {
+  "en": "Message",
+  "de": "Nachricht"
+ },
+ {
+  "en": "Message to the AI assistant",
+  "de": "Nachricht an den KI-Assistenten"
+ },
+ {
+  "en": "Method",
+  "de": "Methode"
+ },
+ {
+  "en": "Minimal",
+  "de": "Minimal"
+ },
+ {
+  "en": "minute",
+  "de": "Minute"
+ },
+ {
+  "en": "Minutes",
+  "de": "Minuten"
+ },
+ {
+  "en": "minutes",
+  "de": "Minuten"
+ },
+ {
+  "en": "Model",
+  "de": "Modell"
+ },
+ {
+  "en": "Model: {0}",
+  "de": "Modell: {0}"
+ },
+ {
+  "en": "Move",
+  "de": "Verschieben"
+ },
+ {
+  "en": "Move a booking to another time. The customer is emailed the change.",
+  "de": "Eine Buchung auf einen anderen Termin verschieben. Der Kunde erhält die Änderung per E-Mail."
+ },
+ {
+  "en": "Move Action",
+  "de": "Aktion verschieben"
+ },
+ {
+  "en": "Move All Actions From Here",
+  "de": "Alle Aktionen ab hier verschieben"
+ },
+ {
+  "en": "Move booking",
+  "de": "Buchung verschieben"
+ },
+ {
+  "en": "Move Here",
+  "de": "Hierher verschieben"
+ },
+ {
+  "en": "Move here after {0}",
+  "de": "Hierher verschieben nach {0}"
+ },
+ {
+  "en": "Moved {0}",
+  "de": "{0} verschoben"
+ },
+ {
+  "en": "Mutations require POST",
+  "de": "Änderungen erfordern POST"
+ },
+ {
+  "en": "Name",
+  "de": "Name"
+ },
+ {
+  "en": "Name from the incoming payload",
+  "de": "Name aus der eingehenden Nutzlast"
+ },
+ {
+  "en": "Name of the incoming document",
+  "de": "Name des eingehenden Dokuments"
+ },
+ {
+  "en": "Name the recipe and keep a short internal note for the workflow list.",
+  "de": "Benennen Sie das Rezept und halten Sie eine kurze interne Notiz für die Ablaufliste fest."
+ },
+ {
+  "en": "needs attention",
+  "de": "Aufmerksamkeit erfordert"
+ },
+ {
+  "en": "Needs review",
+  "de": "Zu prüfen"
+ },
+ {
+  "en": "Negotiation",
+  "de": "Verhandlung"
+ },
+ {
+  "en": "New conversation",
+  "de": "Neue Unterhaltung"
+ },
+ {
+  "en": "New field name",
+  "de": "Neuer Feldname"
+ },
+ {
+  "en": "New start (YYYY-MM-DD HH:MM, site time)",
+  "de": "Neuer Beginn (JJJJ-MM-TT HH:MM, Zeit der Website)"
+ },
+ {
+  "en": "New Workflow",
+  "de": "Neuer Ablauf"
+ },
+ {
+  "en": "New Workflow : {0}",
+  "de": "Neuer Ablauf : {0}"
+ },
+ {
+  "en": "Next month",
+  "de": "Nächster Monat"
+ },
+ {
+  "en": "No",
+  "de": "Nein"
+ },
+ {
+  "en": "No approved templates yet",
+  "de": "Noch keine genehmigten Vorlagen"
+ },
+ {
+  "en": "No cancellation reason was provided.",
+  "de": "Es wurde kein Stornierungsgrund angegeben."
+ },
+ {
+  "en": "No description",
+  "de": "Keine Beschreibung"
+ },
+ {
+  "en": "No email recommended",
+  "de": "Keine E-Mail empfohlen"
+ },
+ {
+  "en": "No email to send",
+  "de": "Keine E-Mail zu senden"
+ },
+ {
+  "en": "No filters",
+  "de": "Keine Filter"
+ },
+ {
+  "en": "No follow-up",
+  "de": "Keine Nachfassnachricht"
+ },
+ {
+  "en": "No matches",
+  "de": "Keine Treffer"
+ },
+ {
+  "en": "No matches. Try a different name.",
+  "de": "Keine Treffer. Versuchen Sie einen anderen Namen."
+ },
+ {
+  "en": "No notes yet",
+  "de": "Noch keine Notizen"
+ },
+ {
+  "en": "No operation",
+  "de": "Keine Operation"
+ },
+ {
+  "en": "No output",
+  "de": "Keine Ausgabe"
+ },
+ {
+  "en": "No runs recorded",
+  "de": "Keine Ausführungen aufgezeichnet"
+ },
+ {
+  "en": "No supporting records were provided.",
+  "de": "Es wurden keine unterstützenden Datensätze angegeben."
+ },
+ {
+  "en": "No versions recorded",
+  "de": "Keine Versionen aufgezeichnet"
+ },
+ {
+  "en": "No workflows yet",
+  "de": "Noch keine Abläufe"
+ },
+ {
+  "en": "No-show",
+  "de": "Nicht erschienen"
+ },
+ {
+  "en": "no_follow_up",
+  "de": "no_follow_up"
+ },
+ {
+  "en": "None",
+  "de": "Keine"
+ },
+ {
+  "en": "None branch label",
+  "de": "Bezeichnung des Keine-Zweigs"
+ },
+ {
+  "en": "Normal",
+  "de": "Normal"
+ },
+ {
+  "en": "Not done: {0}",
+  "de": "Nicht erledigt: {0}"
+ },
+ {
+  "en": "Not permitted to read this document type",
+  "de": "Keine Berechtigung, diesen Dokumenttyp zu lesen"
+ },
+ {
+  "en": "Not yet queued",
+  "de": "Noch nicht eingereiht"
+ },
+ {
+  "en": "Not yet selected",
+  "de": "Noch nicht ausgewählt"
+ },
+ {
+  "en": "Note",
+  "de": "Notiz"
+ },
+ {
+  "en": "Note Added",
+  "de": "Notiz hinzugefügt"
+ },
+ {
+  "en": "Note body",
+  "de": "Notizinhalt"
+ },
+ {
+  "en": "Note Changed",
+  "de": "Notiz geändert"
+ },
+ {
+  "en": "Note title",
+  "de": "Notiztitel"
+ },
+ {
+  "en": "Notes",
+  "de": "Notizen"
+ },
+ {
+  "en": "Notes (optional)",
+  "de": "Notizen (optional)"
+ },
+ {
+  "en": "Nothing was created, changed or sent.",
+  "de": "Es wurde nichts erstellt, geändert oder gesendet."
+ },
+ {
+  "en": "Nothing was created, changed or sent. AI steps did run so you can see what they would write.",
+  "de": "Es wurde nichts erstellt, geändert oder gesendet. KI-Schritte wurden ausgeführt, damit Sie sehen, was sie schreiben würden."
+ },
+ {
+  "en": "Notice",
+  "de": "Hinweis"
+ },
+ {
+  "en": "Notification channel",
+  "de": "Benachrichtigungskanal"
+ },
+ {
+  "en": "Notification message",
+  "de": "Benachrichtigungstext"
+ },
+ {
+  "en": "Notifications to you come from {0}.",
+  "de": "Benachrichtigungen an Sie kommen von {0}."
+ },
+ {
+  "en": "Notify me when it finishes",
+  "de": "Mich benachrichtigen, wenn er fertig ist"
+ },
+ {
+  "en": "Notify {0}: «{1}»",
+  "de": "{0} benachrichtigen: „{1}“"
+ },
+ {
+  "en": "Numbered",
+  "de": "Nummeriert"
+ },
+ {
+  "en": "Object",
+  "de": "Objekt"
+ },
+ {
+  "en": "On hold",
+  "de": "Pausiert"
+ },
+ {
+  "en": "One per line, e.g. mybusiness.com. Meetings booked by these addresses (and by any ERP user) never get customer follow-ups, and AI workflows may only email these people.",
+  "de": "Eine pro Zeile, z. B. mybusiness.com. Besprechungen, die von diesen Adressen (und von jedem ERP-Benutzer) gebucht wurden, erhalten nie Kunden-Nachfassnachrichten, und KI-Abläufe dürfen nur diesen Personen E-Mails senden."
+ },
+ {
+  "en": "Only a System Manager can manage Quest Automations AI and approve follow-ups.",
+  "de": "Nur ein System Manager kann die KI von Quest Automations verwalten und Nachfassnachrichten genehmigen."
+ },
+ {
+  "en": "Only bookings for this page, or any.",
+  "de": "Nur Buchungen für diese Seite oder für jede."
+ },
+ {
+  "en": "Only documents matching at least one filter start a run.",
+  "de": "Nur Dokumente, die mindestens einem Filter entsprechen, starten eine Ausführung."
+ },
+ {
+  "en": "Only documents matching every filter start a run.",
+  "de": "Nur Dokumente, die jedem Filter entsprechen, starten eine Ausführung."
+ },
+ {
+  "en": "Only drafts awaiting review can be edited.",
+  "de": "Nur Entwürfe, die auf Prüfung warten, können bearbeitet werden."
+ },
+ {
+  "en": "Only Joseph can manage this connection and approve follow-ups.",
+  "de": "Nur Joseph kann diese Verbindung verwalten und Nachfassnachrichten genehmigen."
+ },
+ {
+  "en": "Only matching documents start a run. Other events are ignored.",
+  "de": "Nur passende Dokumente starten eine Ausführung. Andere Ereignisse werden ignoriert."
+ },
+ {
+  "en": "Only templates Meta approved can start a WhatsApp conversation. Create them in the CRM: Campaigns → Templates.",
+  "de": "Nur von Meta genehmigte Vorlagen können eine WhatsApp-Unterhaltung beginnen. Erstellen Sie sie im CRM: Kampagnen → Vorlagen."
+ },
+ {
+  "en": "Only the HTTP status will be kept. The response body will not be available to later actions.",
+  "de": "Nur der HTTP-Status wird behalten. Der Antwort-Body steht späteren Aktionen nicht zur Verfügung."
+ },
+ {
+  "en": "Only the model connection can be changed here.",
+  "de": "Hier kann nur die Modellverbindung geändert werden."
+ },
+ {
+  "en": "Open a follow-up task with an optional due offset.",
+  "de": "Eine Folgeaufgabe mit optionalem Fälligkeitsversatz anlegen."
+ },
+ {
+  "en": "Open AI Command Center",
+  "de": "KI-Zentrale öffnen"
+ },
+ {
+  "en": "Open capability",
+  "de": "Funktion öffnen"
+ },
+ {
+  "en": "Open in the advanced editor",
+  "de": "Im erweiterten Editor öffnen"
+ },
+ {
+  "en": "Open meeting",
+  "de": "Besprechung öffnen"
+ },
+ {
+  "en": "Open outgoing email",
+  "de": "Ausgehende E-Mail öffnen"
+ },
+ {
+  "en": "Open test result",
+  "de": "Testergebnis öffnen"
+ },
+ {
+  "en": "Opened",
+  "de": "Geöffnet"
+ },
+ {
+  "en": "Opportunities",
+  "de": "Chancen"
+ },
+ {
+  "en": "Opportunity",
+  "de": "Chance"
+ },
+ {
+  "en": "Opportunity Created",
+  "de": "Opportunity erstellt"
+ },
+ {
+  "en": "Opportunity name",
+  "de": "Opportunity-Name"
+ },
+ {
+  "en": "Opportunity Stage",
+  "de": "Opportunity-Phase"
+ },
+ {
+  "en": "Opportunity Stage Changed",
+  "de": "Opportunity-Phase geändert"
+ },
+ {
+  "en": "Opted out of any channel",
+  "de": "Bei einem Kanal abgemeldet"
+ },
+ {
+  "en": "Opted out of email",
+  "de": "Von E-Mail abgemeldet"
+ },
+ {
+  "en": "Opted out of SMS",
+  "de": "Von SMS abgemeldet"
+ },
+ {
+  "en": "Opted out of WhatsApp",
+  "de": "Von WhatsApp abgemeldet"
+ },
+ {
+  "en": "Optional input",
+  "de": "Optionale Eingabe"
+ },
+ {
+  "en": "Optional Pulse input",
+  "de": "Optionale Pulse-Eingabe"
+ },
+ {
+  "en": "Optional. A FAC Model Bridge Model Connection for this capability only, shared with everyone or belonging to the AI manager. Empty: the Quest Automations model, else the site default model from the AI Command Center (/ai). Takes effect on the next run without publishing.",
+  "de": "Optional. Eine Modellverbindung von FAC Model Bridge nur für diese Funktion, für alle freigegeben oder dem KI-Verantwortlichen gehörend. Leer: das Modell von Quest Automations, sonst das Standardmodell der Website aus der KI-Zentrale (/ai). Gilt ab der nächsten Ausführung, ohne zu veröffentlichen."
+ },
+ {
+  "en": "Or start from one of these",
+  "de": "Oder starten Sie mit einem dieser Beispiele"
+ },
+ {
+  "en": "Otherwise",
+  "de": "Andernfalls"
+ },
+ {
+  "en": "Otherwise:",
+  "de": "Andernfalls:"
+ },
+ {
+  "en": "Our email domains",
+  "de": "Unsere E-Mail-Domains"
+ },
+ {
+  "en": "Outgoing webhook",
+  "de": "Ausgehender Webhook"
+ },
+ {
+  "en": "Output format",
+  "de": "Ausgabeformat"
+ },
+ {
+  "en": "Owner",
+  "de": "Verantwortlich"
+ },
+ {
+  "en": "Owner email",
+  "de": "E-Mail des Verantwortlichen"
+ },
+ {
+  "en": "Owner name",
+  "de": "Name des Verantwortlichen"
+ },
+ {
+  "en": "Paid after the hold ran out, or cancelled after paying: someone has to decide.",
+  "de": "Nach Ablauf der Reservierung bezahlt oder nach der Zahlung storniert: Jemand muss entscheiden."
+ },
+ {
+  "en": "Paragraph",
+  "de": "Absatz"
+ },
+ {
+  "en": "Parent Record",
+  "de": "Übergeordneter Datensatz"
+ },
+ {
+  "en": "Password",
+  "de": "Passwort"
+ },
+ {
+  "en": "Paste a Convex record id",
+  "de": "Eine Convex-Datensatz-ID einfügen"
+ },
+ {
+  "en": "Paste after {0}",
+  "de": "Nach {0} einfügen"
+ },
+ {
+  "en": "Paste an example JSON response to make its fields available before running the API.",
+  "de": "Fügen Sie eine JSON-Beispielantwort ein, damit ihre Felder vor dem Ausführen der API verfügbar sind."
+ },
+ {
+  "en": "Paste Below",
+  "de": "Darunter einfügen"
+ },
+ {
+  "en": "Paste here",
+  "de": "Hier einfügen"
+ },
+ {
+  "en": "Pause before continuing to the next action.",
+  "de": "Pausieren, bevor es mit der nächsten Aktion weitergeht."
+ },
+ {
+  "en": "Paused",
+  "de": "Pausiert"
+ },
+ {
+  "en": "Payload",
+  "de": "Payload"
+ },
+ {
+  "en": "People join from the CRM (a lead or deal, ticked rows or a filtered list), from an agent (FAC) or the API. Someone already in this workflow is not added twice.",
+  "de": "Personen kommen aus dem CRM (ein Interessent oder Deal, markierte Zeilen oder eine gefilterte Liste), von einem Agenten (FAC) oder über die API in den Ablauf. Wer bereits in diesem Ablauf ist, wird nicht doppelt hinzugefügt."
+ },
+ {
+  "en": "People who unsubscribed from email are skipped.",
+  "de": "Personen, die sich von E-Mails abgemeldet haben, werden übersprungen."
+ },
+ {
+  "en": "Person (CRM)",
+  "de": "Person (CRM)"
+ },
+ {
+  "en": "Personal email from the owner",
+  "de": "Persönliche E-Mail des Verantwortlichen"
+ },
+ {
+  "en": "Phone (WhatsApp)",
+  "de": "Telefon (WhatsApp)"
+ },
+ {
+  "en": "Pick a date",
+  "de": "Datum auswählen"
+ },
+ {
+  "en": "Plain text",
+  "de": "Nur Text"
+ },
+ {
+  "en": "Planned",
+  "de": "Geplant"
+ },
+ {
+  "en": "Policy {0}",
+  "de": "Richtlinie {0}"
+ },
+ {
+  "en": "Pre-header (preview text)",
+  "de": "Vorschautext (Pre-Header)"
+ },
+ {
+  "en": "Prepare AI draft",
+  "de": "KI-Entwurf vorbereiten"
+ },
+ {
+  "en": "Prepare draft again",
+  "de": "Entwurf erneut vorbereiten"
+ },
+ {
+  "en": "Prepare sign-in first.",
+  "de": "Bereiten Sie zuerst die Anmeldung vor."
+ },
+ {
+  "en": "Prepare waiting follow-ups",
+  "de": "Wartende Nachfassnachrichten vorbereiten"
+ },
+ {
+  "en": "Prepared before playbook version tracking",
+  "de": "Vor der Versionsverfolgung des Leitfadens vorbereitet"
+ },
+ {
+  "en": "Preparing the draft",
+  "de": "Entwurf wird vorbereitet"
+ },
+ {
+  "en": "Press Save to keep it.",
+  "de": "Klicken Sie auf „Speichern“, um es zu behalten."
+ },
+ {
+  "en": "Preview email",
+  "de": "E-Mail-Vorschau"
+ },
+ {
+  "en": "Preview text (optional)",
+  "de": "Vorschautext (optional)"
+ },
+ {
+  "en": "Previous actions",
+  "de": "Vorherige Aktionen"
+ },
+ {
+  "en": "Previous month",
+  "de": "Vorheriger Monat"
+ },
+ {
+  "en": "Primary email address",
+  "de": "Primäre E-Mail-Adresse"
+ },
+ {
+  "en": "Priority",
+  "de": "Priorität"
+ },
+ {
+  "en": "Project",
+  "de": "Projekt"
+ },
+ {
+  "en": "Project name",
+  "de": "Projektname"
+ },
+ {
+  "en": "Project status",
+  "de": "Projektstatus"
+ },
+ {
+  "en": "Proposal",
+  "de": "Vorschlag"
+ },
+ {
+  "en": "Propose the next project step",
+  "de": "Den nächsten Projektschritt vorschlagen"
+ },
+ {
+  "en": "Protected credentials",
+  "de": "Geschützte Zugangsdaten"
+ },
+ {
+  "en": "Provide a single-line email subject up to 140 characters.",
+  "de": "Geben Sie einen einzeiligen E-Mail-Betreff mit bis zu 140 Zeichen an."
+ },
+ {
+  "en": "Provide a test scenario under 12,000 characters.",
+  "de": "Geben Sie ein Testszenario mit weniger als 12.000 Zeichen an."
+ },
+ {
+  "en": "Provide a valid Cal.com booking UID.",
+  "de": "Geben Sie eine gültige Cal.com-Buchungs-UID an."
+ },
+ {
+  "en": "Provide the protected registration file produced by the sign-in helper.",
+  "de": "Geben Sie die geschützte Registrierungsdatei an, die der Anmeldehelfer erzeugt hat."
+ },
+ {
+  "en": "Publish",
+  "de": "Veröffentlichen"
+ },
+ {
+  "en": "Publish a capability in ERPNext to make it available here.",
+  "de": "Veröffentlichen Sie eine Funktion in ERPNext, damit sie hier verfügbar ist."
+ },
+ {
+  "en": "Publish capability",
+  "de": "Funktion veröffentlichen"
+ },
+ {
+  "en": "Publish these instructions and formats for future workflow runs?",
+  "de": "Diese Anweisungen und Formate für künftige Ablaufausführungen veröffentlichen?"
+ },
+ {
+  "en": "Published definition",
+  "de": "Veröffentlichte Definition"
+ },
+ {
+  "en": "Published revision",
+  "de": "Veröffentlichte Revision"
+ },
+ {
+  "en": "Published revision {0}",
+  "de": "Veröffentlichte Revision {0}"
+ },
+ {
+  "en": "Publishing status",
+  "de": "Veröffentlichungsstatus"
+ },
+ {
+  "en": "Pulse approval decision",
+  "de": "Pulse-Genehmigungsentscheidung"
+ },
+ {
+  "en": "Pulse delivery handoff",
+  "de": "Pulse-Lieferübergabe"
+ },
+ {
+  "en": "Pulse due or overdue reminder",
+  "de": "Pulse-Erinnerung für fällige oder überfällige Aufgaben"
+ },
+ {
+  "en": "Pulse external discussion",
+  "de": "Pulse-Externe Diskussion"
+ },
+ {
+  "en": "Pulse mention",
+  "de": "Pulse-Erwähnung"
+ },
+ {
+  "en": "Pulse module membership changed",
+  "de": "Pulse-Modulmitgliedschaft geändert"
+ },
+ {
+  "en": "Pulse module updated",
+  "de": "Pulse-Modul aktualisiert"
+ },
+ {
+  "en": "Pulse page updated",
+  "de": "Pulse-Seite aktualisiert"
+ },
+ {
+  "en": "Pulse project created",
+  "de": "Pulse-Projekt erstellt"
+ },
+ {
+  "en": "Pulse project updated",
+  "de": "Pulse-Projekt aktualisiert"
+ },
+ {
+  "en": "Pulse request reviewed",
+  "de": "Pulse-Anfrage geprüft"
+ },
+ {
+  "en": "Pulse request submitted",
+  "de": "Pulse-Anfrage eingereicht"
+ },
+ {
+  "en": "Pulse task assigned",
+  "de": "Pulse-Aufgabe zugewiesen"
+ },
+ {
+  "en": "Pulse task comment",
+  "de": "Pulse-Aufgabenkommentar"
+ },
+ {
+  "en": "Pulse task completed",
+  "de": "Pulse-Aufgabe abgeschlossen"
+ },
+ {
+  "en": "Pulse task created",
+  "de": "Pulse-Aufgabe erstellt"
+ },
+ {
+  "en": "Pulse task updated",
+  "de": "Pulse-Aufgabe aktualisiert"
+ },
+ {
+  "en": "Pulse: accept request",
+  "de": "Pulse: Anfrage annehmen"
+ },
+ {
+  "en": "Pulse: add checklist item",
+  "de": "Pulse: Checklistenpunkt hinzufügen"
+ },
+ {
+  "en": "Pulse: add comment",
+  "de": "Pulse: Kommentar hinzufügen"
+ },
+ {
+  "en": "Pulse: add dependency",
+  "de": "Pulse: Abhängigkeit hinzufügen"
+ },
+ {
+  "en": "Pulse: add module tasks",
+  "de": "Pulse: Modulaufgaben hinzufügen"
+ },
+ {
+  "en": "Pulse: add page comment",
+  "de": "Pulse: Seitenkommentar hinzufügen"
+ },
+ {
+  "en": "Pulse: add project member",
+  "de": "Pulse: Projektmitglied hinzufügen"
+ },
+ {
+  "en": "Pulse: add subtask",
+  "de": "Pulse: Unteraufgabe hinzufügen"
+ },
+ {
+  "en": "Pulse: archive task",
+  "de": "Pulse: Aufgabe archivieren"
+ },
+ {
+  "en": "Pulse: assign task",
+  "de": "Pulse: Aufgabe zuweisen"
+ },
+ {
+  "en": "Pulse: bulk update tasks",
+  "de": "Pulse: Aufgaben massenhaft aktualisieren"
+ },
+ {
+  "en": "Pulse: clone project template",
+  "de": "Pulse: Projektvorlage klonen"
+ },
+ {
+  "en": "Pulse: create custom task field",
+  "de": "Pulse: benutzerdefiniertes Aufgabenfeld erstellen"
+ },
+ {
+  "en": "Pulse: create delivery handoff",
+  "de": "Pulse: Lieferübergabe erstellen"
+ },
+ {
+  "en": "Pulse: create module",
+  "de": "Pulse: Modul erstellen"
+ },
+ {
+  "en": "Pulse: create page",
+  "de": "Pulse: Seite erstellen"
+ },
+ {
+  "en": "Pulse: create project",
+  "de": "Pulse: Projekt erstellen"
+ },
+ {
+  "en": "Pulse: create request",
+  "de": "Pulse: Anfrage erstellen"
+ },
+ {
+  "en": "Pulse: create task",
+  "de": "Pulse: Aufgabe erstellen"
+ },
+ {
+  "en": "Pulse: decide task approval",
+  "de": "Pulse: über Aufgabengenehmigung entscheiden"
+ },
+ {
+  "en": "Pulse: describe operations",
+  "de": "Pulse: Operationen beschreiben"
+ },
+ {
+  "en": "Pulse: export tasks",
+  "de": "Pulse: Aufgaben exportieren"
+ },
+ {
+  "en": "Pulse: find tasks",
+  "de": "Pulse: Aufgaben suchen"
+ },
+ {
+  "en": "Pulse: get delivery handoff",
+  "de": "Pulse: Lieferübergabe abrufen"
+ },
+ {
+  "en": "Pulse: get module",
+  "de": "Pulse: Modul abrufen"
+ },
+ {
+  "en": "Pulse: get page",
+  "de": "Pulse: Seite abrufen"
+ },
+ {
+  "en": "Pulse: get project",
+  "de": "Pulse: Projekt abrufen"
+ },
+ {
+  "en": "Pulse: get project field config",
+  "de": "Pulse: Feldkonfiguration des Projekts abrufen"
+ },
+ {
+  "en": "Pulse: get project team",
+  "de": "Pulse: Projektteam abrufen"
+ },
+ {
+  "en": "Pulse: get request",
+  "de": "Pulse: Anfrage abrufen"
+ },
+ {
+  "en": "Pulse: get task",
+  "de": "Pulse: Aufgabe abrufen"
+ },
+ {
+  "en": "Pulse: get task approvals",
+  "de": "Pulse: Aufgabengenehmigungen abrufen"
+ },
+ {
+  "en": "Pulse: get task creation fields",
+  "de": "Pulse: Felder zum Erstellen von Aufgaben abrufen"
+ },
+ {
+  "en": "Pulse: get task fields",
+  "de": "Pulse: Aufgabenfelder abrufen"
+ },
+ {
+  "en": "Pulse: import tasks",
+  "de": "Pulse: Aufgaben importieren"
+ },
+ {
+  "en": "Pulse: invite project member",
+  "de": "Pulse: Projektmitglied einladen"
+ },
+ {
+  "en": "Pulse: list modules",
+  "de": "Pulse: Module auflisten"
+ },
+ {
+  "en": "Pulse: list pages",
+  "de": "Pulse: Seiten auflisten"
+ },
+ {
+  "en": "Pulse: list requests",
+  "de": "Pulse: Anfragen auflisten"
+ },
+ {
+  "en": "Pulse: offboard user",
+  "de": "Pulse: Benutzer offboarden"
+ },
+ {
+  "en": "Pulse: preview offboarding",
+  "de": "Pulse: Offboarding in der Vorschau anzeigen"
+ },
+ {
+  "en": "Pulse: preview task import",
+  "de": "Pulse: Aufgabenimport in der Vorschau anzeigen"
+ },
+ {
+  "en": "Pulse: remove dependency",
+  "de": "Pulse: Abhängigkeit entfernen"
+ },
+ {
+  "en": "Pulse: remove module tasks",
+  "de": "Pulse: Modulaufgaben entfernen"
+ },
+ {
+  "en": "Pulse: remove project member",
+  "de": "Pulse: Projektmitglied entfernen"
+ },
+ {
+  "en": "Pulse: reply external",
+  "de": "Pulse: extern antworten"
+ },
+ {
+  "en": "Pulse: request task approval",
+  "de": "Pulse: Aufgabengenehmigung anfordern"
+ },
+ {
+  "en": "Pulse: restore task",
+  "de": "Pulse: Aufgabe wiederherstellen"
+ },
+ {
+  "en": "Pulse: review request",
+  "de": "Pulse: Anfrage prüfen"
+ },
+ {
+  "en": "Pulse: revoke task external",
+  "de": "Pulse: externe Freigabe der Aufgabe widerrufen"
+ },
+ {
+  "en": "Pulse: save project field config",
+  "de": "Pulse: Feldkonfiguration des Projekts speichern"
+ },
+ {
+  "en": "Pulse: set checklist item",
+  "de": "Pulse: Checklistenpunkt setzen"
+ },
+ {
+  "en": "Pulse: set status",
+  "de": "Pulse: Status setzen"
+ },
+ {
+  "en": "Pulse: share task external",
+  "de": "Pulse: Aufgabe extern teilen"
+ },
+ {
+  "en": "Pulse: transfer project owner",
+  "de": "Pulse: Projektverantwortung übertragen"
+ },
+ {
+  "en": "Pulse: unassign task",
+  "de": "Pulse: Aufgabenzuweisung aufheben"
+ },
+ {
+  "en": "Pulse: update module",
+  "de": "Pulse: Modul aktualisieren"
+ },
+ {
+  "en": "Pulse: update page",
+  "de": "Pulse: Seite aktualisieren"
+ },
+ {
+  "en": "Pulse: update project",
+  "de": "Pulse: Projekt aktualisieren"
+ },
+ {
+  "en": "Pulse: update task",
+  "de": "Pulse: Aufgabe aktualisieren"
+ },
+ {
+  "en": "Pulse: update task fields",
+  "de": "Pulse: Aufgabenfelder aktualisieren"
+ },
+ {
+  "en": "Qualified",
+  "de": "Qualifiziert"
+ },
+ {
+  "en": "Query parameter",
+  "de": "Abfrageparameter"
+ },
+ {
+  "en": "Query parameters",
+  "de": "Abfrageparameter"
+ },
+ {
+  "en": "Quest AI Capability",
+  "de": "Quest AI Capability"
+ },
+ {
+  "en": "Quest AI Run",
+  "de": "Quest AI Run"
+ },
+ {
+  "en": "Quest Automations",
+  "de": "Quest Automations"
+ },
+ {
+  "en": "Quest Automations uses Model Connections from FAC Model Bridge for every AI request. Choose one here, or leave it empty to use the site default model from the AI Command Center. Usage limits are set on the connection.",
+  "de": "Quest Automations verwendet für jede KI-Anfrage Modellverbindungen von FAC Model Bridge. Wählen Sie hier eine aus oder lassen Sie das Feld leer, um das Standardmodell der Website aus der KI-Zentrale zu verwenden. Nutzungslimits werden an der Verbindung festgelegt."
+ },
+ {
+  "en": "Quest ChatGPT Connection",
+  "de": "Quest ChatGPT Connection"
+ },
+ {
+  "en": "Quest Followup Playbook",
+  "de": "Quest Followup Playbook"
+ },
+ {
+  "en": "Quest Meeting Followup",
+  "de": "Quest Meeting Followup"
+ },
+ {
+  "en": "Queued",
+  "de": "In der Warteschlange"
+ },
+ {
+  "en": "Raw body",
+  "de": "Roher Body"
+ },
+ {
+  "en": "Read the recommendation below. You can close this follow-up without contacting them.",
+  "de": "Lesen Sie die Empfehlung unten. Sie können diese Nachfassnachricht schließen, ohne die Person zu kontaktieren."
+ },
+ {
+  "en": "Read, create, update, or approve a document.",
+  "de": "Ein Dokument lesen, erstellen, aktualisieren oder genehmigen."
+ },
+ {
+  "en": "Reading the workflow…",
+  "de": "Ablauf wird gelesen…"
+ },
+ {
+  "en": "Ready for your review",
+  "de": "Bereit zur Prüfung"
+ },
+ {
+  "en": "Reason (optional, shown on the booking)",
+  "de": "Grund (optional, wird bei der Buchung angezeigt)"
+ },
+ {
+  "en": "Receive a JSON payload",
+  "de": "Eine JSON-Nutzlast empfangen"
+ },
+ {
+  "en": "Receive JSON from another app.",
+  "de": "JSON von einer anderen App empfangen."
+ },
+ {
+  "en": "Recipe name",
+  "de": "Rezeptname"
+ },
+ {
+  "en": "Recommended next step",
+  "de": "Empfohlener nächster Schritt"
+ },
+ {
+  "en": "Record an activity or queue a Slack alert.",
+  "de": "Eine Aktivität erfassen oder eine Slack-Meldung in die Warteschlange stellen."
+ },
+ {
+  "en": "Record type",
+  "de": "Datensatztyp"
+ },
+ {
+  "en": "Record workflow event",
+  "de": "Ablaufereignis erfassen"
+ },
+ {
+  "en": "Records",
+  "de": "Datensätze"
+ },
+ {
+  "en": "Redo",
+  "de": "Wiederholen"
+ },
+ {
+  "en": "Refresh",
+  "de": "Aktualisieren"
+ },
+ {
+  "en": "Refresh accounts",
+  "de": "Konten aktualisieren"
+ },
+ {
+  "en": "Refresh capabilities",
+  "de": "Funktionen aktualisieren"
+ },
+ {
+  "en": "Refresh result",
+  "de": "Ergebnis aktualisieren"
+ },
+ {
+  "en": "Refresh this record shortly to see the recommendation.",
+  "de": "Aktualisieren Sie diesen Datensatz in Kürze, um die Empfehlung zu sehen."
+ },
+ {
+  "en": "Refresh this record shortly to see the recommendation. If the notice asks for a model, choose one in the AI Command Center (/ai) and prepare the draft again.",
+  "de": "Aktualisieren Sie diesen Datensatz in Kürze, um die Empfehlung zu sehen. Wenn der Hinweis ein Modell verlangt, wählen Sie eines in der KI-Zentrale (/ai) und bereiten Sie den Entwurf erneut vor."
+ },
+ {
+  "en": "Refresh workflow builder",
+  "de": "Ablauf-Builder aktualisieren"
+ },
+ {
+  "en": "Registration could not be verified. Start a fresh sign-in attempt.",
+  "de": "Die Registrierung konnte nicht überprüft werden. Starten Sie einen neuen Anmeldeversuch."
+ },
+ {
+  "en": "Registration ID",
+  "de": "Registrierungs-ID"
+ },
+ {
+  "en": "Registration ID:",
+  "de": "Registrierungs-ID:"
+ },
+ {
+  "en": "Remaining contact name",
+  "de": "Restlicher Kontaktname"
+ },
+ {
+  "en": "Reminder sent",
+  "de": "Erinnerung gesendet"
+ },
+ {
+  "en": "Remote revocation was not confirmed. Disconnect the app in ChatGPT Settings too.",
+  "de": "Der Widerruf auf der Gegenseite wurde nicht bestätigt. Trennen Sie die App auch in den ChatGPT-Einstellungen."
+ },
+ {
+  "en": "Remove attachment {0}",
+  "de": "Anhang {0} entfernen"
+ },
+ {
+  "en": "Remove condition",
+  "de": "Bedingung entfernen"
+ },
+ {
+  "en": "Remove field",
+  "de": "Feld entfernen"
+ },
+ {
+  "en": "Remove filter",
+  "de": "Filter entfernen"
+ },
+ {
+  "en": "Remove filter {0}",
+  "de": "Filter {0} entfernen"
+ },
+ {
+  "en": "Remove row",
+  "de": "Zeile entfernen"
+ },
+ {
+  "en": "Remove rule {0}",
+  "de": "Regel {0} entfernen"
+ },
+ {
+  "en": "Remove the trigger «{0}»?",
+  "de": "Den Auslöser „{0}“ entfernen?"
+ },
+ {
+  "en": "Remove the trigger «{0}»? Its webhook address, captured samples and schedule are deleted too. This cannot be undone.",
+  "de": "Den Auslöser „{0}“ entfernen? Seine Webhook-Adresse, erfasste Beispiele und der Zeitplan werden ebenfalls gelöscht. Dies kann nicht rückgängig gemacht werden."
+ },
+ {
+  "en": "Remove trigger filter",
+  "de": "Auslöser-Filter entfernen"
+ },
+ {
+  "en": "Remove {0}",
+  "de": "{0} entfernen"
+ },
+ {
+  "en": "Remove {0} {1}",
+  "de": "{0} {1} entfernen"
+ },
+ {
+  "en": "Removed a trigger",
+  "de": "Einen Auslöser entfernt"
+ },
+ {
+  "en": "Removed {0}",
+  "de": "{0} entfernt"
+ },
+ {
+  "en": "Renamed it to {0}",
+  "de": "In {0} umbenannt"
+ },
+ {
+  "en": "Replace FIELD_KEY with the custom field key",
+  "de": "Ersetzen Sie FIELD_KEY durch den Schlüssel des benutzerdefinierten Felds"
+ },
+ {
+  "en": "Replied",
+  "de": "Geantwortet"
+ },
+ {
+  "en": "Replied since joining",
+  "de": "Seit dem Beitritt geantwortet"
+ },
+ {
+  "en": "Request body must be an object",
+  "de": "Der Anfrage-Body muss ein Objekt sein"
+ },
+ {
+  "en": "Request exceeds 1 MB",
+  "de": "Die Anfrage überschreitet 1 MB"
+ },
+ {
+  "en": "Request URL",
+  "de": "Anfrage-URL"
+ },
+ {
+  "en": "reschedule",
+  "de": "Zur Terminverschiebung einladen"
+ },
+ {
+  "en": "Reservas booking event",
+  "de": "Buchungsereignis"
+ },
+ {
+  "en": "Reservas · any booking page",
+  "de": "Buchungen · jede Buchungsseite"
+ },
+ {
+  "en": "Reservas: book a time",
+  "de": "Buchungen: einen Termin buchen"
+ },
+ {
+  "en": "Reservas: booking page link",
+  "de": "Buchungen: Link zur Buchungsseite"
+ },
+ {
+  "en": "Reservas: cancel a booking",
+  "de": "Buchungen: eine Buchung stornieren"
+ },
+ {
+  "en": "Reservas: find free times",
+  "de": "Buchungen: freie Termine finden"
+ },
+ {
+  "en": "Reservas: mark completed or no-show",
+  "de": "Buchungen: als abgeschlossen oder nicht erschienen markieren"
+ },
+ {
+  "en": "Reservas: move a booking",
+  "de": "Buchungen: eine Buchung verschieben"
+ },
+ {
+  "en": "Result fields",
+  "de": "Ergebnisfelder"
+ },
+ {
+  "en": "Returns first (the earliest start), count and days. If nothing is free, next_free has the next day with times.",
+  "de": "Gibt first (den frühesten Beginn), count und days zurück. Ist nichts frei, enthält next_free den nächsten Tag mit freien Zeiten."
+ },
+ {
+  "en": "Review & send",
+  "de": "Prüfen und senden"
+ },
+ {
+  "en": "Review and approve sending",
+  "de": "Senden prüfen und genehmigen"
+ },
+ {
+  "en": "Review and send: {0}",
+  "de": "Prüfen und senden: {0}"
+ },
+ {
+  "en": "Review email queued",
+  "de": "Prüf-E-Mail eingereiht"
+ },
+ {
+  "en": "Review notification introduction",
+  "de": "Einleitung der Prüfbenachrichtigung"
+ },
+ {
+  "en": "Review notification: {0}",
+  "de": "Prüfbenachrichtigung: {0}"
+ },
+ {
+  "en": "Review task",
+  "de": "Prüfaufgabe"
+ },
+ {
+  "en": "Role or job title",
+  "de": "Rolle oder Berufsbezeichnung"
+ },
+ {
+  "en": "Route actions using conditions",
+  "de": "Aktionen anhand von Bedingungen leiten"
+ },
+ {
+  "en": "Route documents through named branches.",
+  "de": "Dokumente über benannte Zweige leiten."
+ },
+ {
+  "en": "Row {0}",
+  "de": "Zeile {0}"
+ },
+ {
+  "en": "Run",
+  "de": "Ausführung"
+ },
+ {
+  "en": "Run a published AI capability with mapped inputs and a structured result.",
+  "de": "Eine veröffentlichte KI-Funktion mit zugeordneten Eingaben ausführen und ein strukturiertes Ergebnis erhalten."
+ },
+ {
+  "en": "Run AI Capability",
+  "de": "KI-Funktion ausführen"
+ },
+ {
+  "en": "Run AI test",
+  "de": "KI-Test ausführen"
+ },
+ {
+  "en": "Run Code",
+  "de": "Code ausführen"
+ },
+ {
+  "en": "Run history",
+  "de": "Ausführungsverlauf"
+ },
+ {
+  "en": "Run it intentionally from the workflow page.",
+  "de": "Gezielt von der Ablaufseite aus ausführen."
+ },
+ {
+  "en": "Run it on a recurring interval.",
+  "de": "In einem wiederkehrenden Intervall ausführen."
+ },
+ {
+  "en": "Run type",
+  "de": "Ausführungstyp"
+ },
+ {
+  "en": "Running",
+  "de": "Läuft"
+ },
+ {
+  "en": "Running workflow name",
+  "de": "Name des laufenden Ablaufs"
+ },
+ {
+  "en": "Runs",
+  "de": "Ausführungen"
+ },
+ {
+  "en": "Runs only when these fields change: {0}. Creating a record or editing other fields does not enroll it.",
+  "de": "Läuft nur, wenn sich diese Felder ändern: {0}. Das Erstellen eines Datensatzes oder das Bearbeiten anderer Felder nimmt ihn nicht auf."
+ },
+ {
+  "en": "Runs when a contact record is updated.",
+  "de": "Läuft, wenn ein Kontaktdatensatz aktualisiert wird."
+ },
+ {
+  "en": "Runs when a deal moves to another stage.",
+  "de": "Läuft, wenn ein Deal in eine andere Phase wechselt."
+ },
+ {
+  "en": "Runs when a new contact is added.",
+  "de": "Läuft, wenn ein neuer Kontakt hinzugefügt wird."
+ },
+ {
+  "en": "Runs when a note is added.",
+  "de": "Läuft, wenn eine Notiz hinzugefügt wird."
+ },
+ {
+  "en": "Runs when a note is updated.",
+  "de": "Läuft, wenn eine Notiz aktualisiert wird."
+ },
+ {
+  "en": "Runs when a task is added.",
+  "de": "Läuft, wenn eine Aufgabe hinzugefügt wird."
+ },
+ {
+  "en": "Runs when a task status changes.",
+  "de": "Läuft, wenn sich der Status einer Aufgabe ändert."
+ },
+ {
+  "en": "Runs when an opportunity is created for a contact.",
+  "de": "Läuft, wenn für einen Kontakt eine Opportunity erstellt wird."
+ },
+ {
+  "en": "Sales order submitted",
+  "de": "Auftrag gebucht"
+ },
+ {
+  "en": "Save",
+  "de": "Speichern"
+ },
+ {
+  "en": "Save any new trigger before capturing a test event.",
+  "de": "Speichern Sie jeden neuen Auslöser, bevor Sie ein Testereignis erfassen."
+ },
+ {
+  "en": "Save draft",
+  "de": "Entwurf speichern"
+ },
+ {
+  "en": "Save response",
+  "de": "Antwort speichern"
+ },
+ {
+  "en": "Save this workflow to get webhook endpoints.",
+  "de": "Speichern Sie diesen Ablauf, um Webhook-Endpunkte zu erhalten."
+ },
+ {
+  "en": "Save without turning on",
+  "de": "Speichern, ohne einzuschalten"
+ },
+ {
+  "en": "Saved capability",
+  "de": "Gespeicherte Funktion"
+ },
+ {
+  "en": "Saved selection · verify connection",
+  "de": "Gespeicherte Auswahl · Verbindung prüfen"
+ },
+ {
+  "en": "Saved, not turned on",
+  "de": "Gespeichert, nicht eingeschaltet"
+ },
+ {
+  "en": "Saving updates future drafts immediately. Existing drafts keep their original policy. Use Test instructions to try unsaved changes without sending email.",
+  "de": "Beim Speichern werden künftige Entwürfe sofort aktualisiert. Bestehende Entwürfe behalten ihre ursprüngliche Richtlinie. Verwenden Sie „Anweisungen testen“, um ungespeicherte Änderungen auszuprobieren, ohne E-Mails zu senden."
+ },
+ {
+  "en": "Say what should happen. The AI builds the automation; you review and test it before turning it on.",
+  "de": "Sagen Sie, was geschehen soll. Die KI baut die Automatisierung; Sie prüfen und testen sie, bevor Sie sie einschalten."
+ },
+ {
+  "en": "Scenario",
+  "de": "Szenario"
+ },
+ {
+  "en": "Scenario recipe",
+  "de": "Szenario-Rezept"
+ },
+ {
+  "en": "Schedule needs every.amount and every.unit.",
+  "de": "Der Zeitplan benötigt every.amount und every.unit."
+ },
+ {
+  "en": "Search Actions",
+  "de": "Aktionen suchen"
+ },
+ {
+  "en": "Search actions and flow blocks.",
+  "de": "Aktionen und Ablaufblöcke suchen."
+ },
+ {
+  "en": "Search by field label…",
+  "de": "Nach Feldbezeichnung suchen…"
+ },
+ {
+  "en": "Search by name or module…",
+  "de": "Nach Name oder Modul suchen…"
+ },
+ {
+  "en": "Search fields",
+  "de": "Felder suchen"
+ },
+ {
+  "en": "Search Triggers",
+  "de": "Auslöser suchen"
+ },
+ {
+  "en": "Search {0}",
+  "de": "{0} suchen"
+ },
+ {
+  "en": "Secret",
+  "de": "Secret"
+ },
+ {
+  "en": "See the outgoing email record",
+  "de": "Den Datensatz der ausgehenden E-Mail ansehen"
+ },
+ {
+  "en": "Select a trigger or action to edit its settings.",
+  "de": "Wählen Sie einen Auslöser oder eine Aktion, um die Einstellungen zu bearbeiten."
+ },
+ {
+  "en": "Select a workflow",
+  "de": "Einen Ablauf auswählen"
+ },
+ {
+  "en": "Select destination",
+  "de": "Ziel auswählen"
+ },
+ {
+  "en": "Select or create a workflow to test.",
+  "de": "Wählen oder erstellen Sie einen Ablauf zum Testen."
+ },
+ {
+  "en": "Send (Enter)",
+  "de": "Senden (Eingabe)"
+ },
+ {
+  "en": "Send a one-recipient notification email.",
+  "de": "Eine Benachrichtigungs-E-Mail an einen Empfänger senden."
+ },
+ {
+  "en": "Send an approved WhatsApp template. It shows in the lead’s Conversations.",
+  "de": "Eine genehmigte WhatsApp-Vorlage senden. Sie erscheint in den Unterhaltungen des Interessenten."
+ },
+ {
+  "en": "Send an SMS with the opt-out line. It shows in the lead’s Conversations.",
+  "de": "Eine SMS mit der Abmeldezeile senden. Sie erscheint in den Unterhaltungen des Interessenten."
+ },
+ {
+  "en": "Send an SMS: «{0}»",
+  "de": "Eine SMS senden: „{0}“"
+ },
+ {
+  "en": "Send API key in",
+  "de": "API-Schlüssel senden in"
+ },
+ {
+  "en": "Send as",
+  "de": "Senden als"
+ },
+ {
+  "en": "Send email",
+  "de": "E-Mail senden"
+ },
+ {
+  "en": "Send follow-ups from",
+  "de": "Nachfassnachrichten senden von"
+ },
+ {
+  "en": "Send notification",
+  "de": "Benachrichtigung senden"
+ },
+ {
+  "en": "Send SMS",
+  "de": "SMS senden"
+ },
+ {
+  "en": "Send WhatsApp",
+  "de": "WhatsApp senden"
+ },
+ {
+  "en": "Sent, Delivered, Read, Clicked, Replied, Failed or Skipped",
+  "de": "Gesendet, Zugestellt, Gelesen, Geklickt, Geantwortet, Fehlgeschlagen oder Übersprungen"
+ },
+ {
+  "en": "Set \"Send follow-ups from\" in Quest Automations settings to an email account with outgoing mail on.",
+  "de": "Legen Sie „Send follow-ups from“ in den Einstellungen von Quest Automations auf ein E-Mail-Konto mit aktiviertem Postausgang fest."
+ },
+ {
+  "en": "Set Go To Destination",
+  "de": "Ziel für „Gehe zu“ festlegen"
+ },
+ {
+  "en": "Set {0} to «{1}»",
+  "de": "{0} auf „{1}“ setzen"
+ },
+ {
+  "en": "Settings",
+  "de": "Einstellungen"
+ },
+ {
+  "en": "Shared with everyone",
+  "de": "Für alle freigegeben"
+ },
+ {
+  "en": "Show webhook details",
+  "de": "Webhook-Details anzeigen"
+ },
+ {
+  "en": "Shown as preview text in email clients that support it.",
+  "de": "Wird in E-Mail-Programmen, die dies unterstützen, als Vorschautext angezeigt."
+ },
+ {
+  "en": "Skipped (no address or opted out)",
+  "de": "Übersprungen (keine Adresse oder abgemeldet)"
+ },
+ {
+  "en": "Small",
+  "de": "Klein"
+ },
+ {
+  "en": "SMS",
+  "de": "SMS"
+ },
+ {
+  "en": "SMS can only be sent to CRM leads or deals.",
+  "de": "SMS können nur an CRM-Interessenten oder -Deals gesendet werden."
+ },
+ {
+  "en": "Snippets",
+  "de": "Snippets"
+ },
+ {
+  "en": "So the automation does exactly what you want.",
+  "de": "Damit die Automatisierung genau das tut, was Sie möchten."
+ },
+ {
+  "en": "Some steps read fields that {0} does not have: {1}. Check those steps.",
+  "de": "Einige Schritte lesen Felder, die {0} nicht hat: {1}. Prüfen Sie diese Schritte."
+ },
+ {
+  "en": "Someone booked, on the page, through an agent, in Desk or from a workflow. Paid services are still awaiting payment.",
+  "de": "Jemand hat gebucht, auf der Seite, über einen Agenten, im Desk oder aus einem Ablauf. Kostenpflichtige Leistungen warten noch auf die Zahlung."
+ },
+ {
+  "en": "Something went wrong. Try again.",
+  "de": "Etwas ist schiefgelaufen. Versuchen Sie es erneut."
+ },
+ {
+  "en": "Soon",
+  "de": "Demnächst"
+ },
+ {
+  "en": "Sort incoming leads",
+  "de": "Eingehende Interessenten sortieren"
+ },
+ {
+  "en": "Staff marked it as a no-show.",
+  "de": "Das Team hat sie als nicht erschienen markiert."
+ },
+ {
+  "en": "Stage",
+  "de": "Phase"
+ },
+ {
+  "en": "Stage changed",
+  "de": "Phase geändert"
+ },
+ {
+  "en": "Start (YYYY-MM-DD HH:MM, site time)",
+  "de": "Beginn (JJJJ-MM-TT HH:MM, Zeit der Website)"
+ },
+ {
+  "en": "Start from a permission-checked CRM Deal event.",
+  "de": "Mit einem berechtigungsgeprüften CRM-Deal-Ereignis starten."
+ },
+ {
+  "en": "Start from a permission-checked Project event.",
+  "de": "Mit einem berechtigungsgeprüften Projektereignis starten."
+ },
+ {
+  "en": "Start from a permission-checked Pulse Activity Log event.",
+  "de": "Mit einem berechtigungsgeprüften Pulse-Aktivitätsprotokollereignis starten."
+ },
+ {
+  "en": "Start from a permission-checked Pulse Business Handoff event.",
+  "de": "Mit einem berechtigungsgeprüften Pulse-Geschäftsübergabeereignis starten."
+ },
+ {
+  "en": "Start from a permission-checked Pulse Comment event.",
+  "de": "Mit einem berechtigungsgeprüften Pulse-Kommentarereignis starten."
+ },
+ {
+  "en": "Start from a permission-checked Pulse Document event.",
+  "de": "Mit einem berechtigungsgeprüften Pulse-Dokumentereignis starten."
+ },
+ {
+  "en": "Start from a permission-checked Pulse External Comment event.",
+  "de": "Mit einem berechtigungsgeprüften Pulse-Ereignis für externe Kommentare starten."
+ },
+ {
+  "en": "Start from a permission-checked Pulse Module event.",
+  "de": "Mit einem berechtigungsgeprüften Pulse-Modulereignis starten."
+ },
+ {
+  "en": "Start from a permission-checked Pulse Notification event.",
+  "de": "Mit einem berechtigungsgeprüften Pulse-Benachrichtigungsereignis starten."
+ },
+ {
+  "en": "Start from a permission-checked Pulse Request event.",
+  "de": "Mit einem berechtigungsgeprüften Pulse-Anfrageereignis starten."
+ },
+ {
+  "en": "Start from a permission-checked Pulse Task Approval event.",
+  "de": "Mit einem berechtigungsgeprüften Pulse-Aufgabengenehmigungsereignis starten."
+ },
+ {
+  "en": "Start from a permission-checked Sales Order event.",
+  "de": "Mit einem berechtigungsgeprüften Auftragsereignis starten."
+ },
+ {
+  "en": "Start from a permission-checked Task event.",
+  "de": "Mit einem berechtigungsgeprüften Aufgabenereignis starten."
+ },
+ {
+  "en": "Start from a permission-checked ToDo event.",
+  "de": "Mit einem berechtigungsgeprüften ToDo-Ereignis starten."
+ },
+ {
+  "en": "Start on an ERPNext document event.",
+  "de": "Bei einem ERPNext-Dokumentereignis starten."
+ },
+ {
+  "en": "Start over",
+  "de": "Neu beginnen"
+ },
+ {
+  "en": "Start this workflow another way",
+  "de": "Diesen Ablauf auf andere Weise starten"
+ },
+ {
+  "en": "Start when someone adds a deal from the CRM, an agent or the API.",
+  "de": "Startet, wenn jemand einen Deal aus dem CRM, von einem Agenten oder über die API hinzufügt."
+ },
+ {
+  "en": "Start when someone adds a lead from the CRM, an agent or the API.",
+  "de": "Startet, wenn jemand einen Interessenten aus dem CRM, von einem Agenten oder über die API hinzufügt."
+ },
+ {
+  "en": "Start when the document is",
+  "de": "Starten, wenn das Dokument"
+ },
+ {
+  "en": "Starts when another app sends JSON. Its URL is generated automatically. Capture a test event to map incoming fields.",
+  "de": "Startet, wenn eine andere App JSON sendet. Die URL wird automatisch erzeugt. Erfassen Sie ein Testereignis, um eingehende Felder zuzuordnen."
+ },
+ {
+  "en": "Status",
+  "de": "Status"
+ },
+ {
+  "en": "Status changed",
+  "de": "Status geändert"
+ },
+ {
+  "en": "Step",
+  "de": "Schritt"
+ },
+ {
+  "en": "Step name",
+  "de": "Schrittname"
+ },
+ {
+  "en": "Stopped, nothing changed",
+  "de": "Gestoppt, nichts wurde geändert"
+ },
+ {
+  "en": "Strike",
+  "de": "Durchgestrichen"
+ },
+ {
+  "en": "Subject",
+  "de": "Betreff"
+ },
+ {
+  "en": "Subject (optional: empty uses the template’s)",
+  "de": "Betreff (optional: leer verwendet den der Vorlage)"
+ },
+ {
+  "en": "Subject:",
+  "de": "Betreff:"
+ },
+ {
+  "en": "Submitted",
+  "de": "Gebucht"
+ },
+ {
+  "en": "Succeeded",
+  "de": "Erfolgreich"
+ },
+ {
+  "en": "Supporting CRM records",
+  "de": "Unterstützende CRM-Datensätze"
+ },
+ {
+  "en": "System",
+  "de": "System"
+ },
+ {
+  "en": "System Manager or Sales Manager access is required",
+  "de": "Zugriff als System Manager oder Sales Manager erforderlich"
+ },
+ {
+  "en": "Tab indents · Shift+Tab outdents · Ctrl/⌘+F searches · Alt+Shift+F formats. Press Esc then Tab to leave the editor.",
+  "de": "Tab rückt ein · Umschalt+Tab rückt aus · Strg/⌘+F sucht · Alt+Umschalt+F formatiert. Drücken Sie Esc und dann Tab, um den Editor zu verlassen."
+ },
+ {
+  "en": "Tags",
+  "de": "Tags"
+ },
+ {
+  "en": "Task",
+  "de": "Aufgabe"
+ },
+ {
+  "en": "Task Added",
+  "de": "Aufgabe hinzugefügt"
+ },
+ {
+  "en": "Task Completed",
+  "de": "Aufgabe abgeschlossen"
+ },
+ {
+  "en": "Task description",
+  "de": "Aufgabenbeschreibung"
+ },
+ {
+  "en": "Task due date",
+  "de": "Fälligkeitsdatum der Aufgabe"
+ },
+ {
+  "en": "Task Status",
+  "de": "Aufgabenstatus"
+ },
+ {
+  "en": "Task status",
+  "de": "Aufgabenstatus"
+ },
+ {
+  "en": "Task title",
+  "de": "Aufgabentitel"
+ },
+ {
+  "en": "Template",
+  "de": "Vorlage"
+ },
+ {
+  "en": "Template subject: {0}",
+  "de": "Betreff der Vorlage: {0}"
+ },
+ {
+  "en": "Test",
+  "de": "Test"
+ },
+ {
+  "en": "Test draft",
+  "de": "Entwurf testen"
+ },
+ {
+  "en": "Test event received. Its fields are available in the data picker.",
+  "de": "Testereignis empfangen. Seine Felder stehen in der Datenauswahl bereit."
+ },
+ {
+  "en": "Test input",
+  "de": "Testeingabe"
+ },
+ {
+  "en": "Test input (JSON)",
+  "de": "Testeingabe (JSON)"
+ },
+ {
+  "en": "Test instructions",
+  "de": "Anweisungen testen"
+ },
+ {
+  "en": "Test payload",
+  "de": "Test-Nutzlast"
+ },
+ {
+  "en": "Test payload must be valid JSON",
+  "de": "Die Test-Nutzlast muss gültiges JSON sein"
+ },
+ {
+  "en": "Test result — nothing sent",
+  "de": "Testergebnis – nichts gesendet"
+ },
+ {
+  "en": "Test this capability",
+  "de": "Diese Funktion testen"
+ },
+ {
+  "en": "Test Workflow",
+  "de": "Ablauf testen"
+ },
+ {
+  "en": "Test Workflow previews the full graph without sending external requests. Results appear in Enrollment History.",
+  "de": "„Ablauf testen“ zeigt den gesamten Graphen in der Vorschau, ohne externe Anfragen zu senden. Die Ergebnisse erscheinen im Anmeldeverlauf."
+ },
+ {
+  "en": "Text color",
+  "de": "Textfarbe"
+ },
+ {
+  "en": "That message is too long. Keep it under 4,000 characters.",
+  "de": "Diese Nachricht ist zu lang. Halten Sie sie unter 4.000 Zeichen."
+ },
+ {
+  "en": "The address in Quest Automations settings",
+  "de": "Die Adresse in den Einstellungen von Quest Automations"
+ },
+ {
+  "en": "The AI did not answer properly. Try again.",
+  "de": "Die KI hat nicht richtig geantwortet. Versuchen Sie es erneut."
+ },
+ {
+  "en": "The AI recommends closing this follow-up. Read the reasoning and supporting records alongside, then choose Close without sending.",
+  "de": "Die KI empfiehlt, diese Nachfassnachricht zu schließen. Lesen Sie die Begründung und die unterstützenden Datensätze daneben und wählen Sie dann „Ohne Senden schließen“."
+ },
+ {
+  "en": "The AI returned an unreadable answer. Try rephrasing.",
+  "de": "Die KI hat eine unlesbare Antwort zurückgegeben. Formulieren Sie es anders."
+ },
+ {
+  "en": "The AI step \"{1}\" has no result called \"{0}\".",
+  "de": "Der KI-Schritt \"{1}\" hat kein Ergebnis namens \"{0}\"."
+ },
+ {
+  "en": "The AI took too long. Try again.",
+  "de": "Die KI hat zu lange gebraucht. Versuchen Sie es erneut."
+ },
+ {
+  "en": "The approved email needs a subject and message.",
+  "de": "Die genehmigte E-Mail benötigt einen Betreff und eine Nachricht."
+ },
+ {
+  "en": "The assistant needs FAC Model Bridge. Ask your administrator to install it.",
+  "de": "Der Assistent benötigt FAC Model Bridge. Bitten Sie Ihren Administrator, es zu installieren."
+ },
+ {
+  "en": "The assistant uses your AI models. No model is available to you yet.",
+  "de": "Der Assistent verwendet Ihre KI-Modelle. Für Sie ist noch kein Modell verfügbar."
+ },
+ {
+  "en": "The booking that started the workflow",
+  "de": "Die Buchung, die den Ablauf gestartet hat"
+ },
+ {
+  "en": "The booking that started this workflow, or another booking ID from an earlier step.",
+  "de": "Die Buchung, die diesen Ablauf gestartet hat, oder eine andere Buchungs-ID aus einem früheren Schritt."
+ },
+ {
+  "en": "The booking took place (marked by staff, or 12 hours after it ended).",
+  "de": "Die Buchung hat stattgefunden (vom Team markiert oder 12 Stunden nach ihrem Ende)."
+ },
+ {
+  "en": "The choice result \"{0}\" needs its choices.",
+  "de": "Das Auswahlergebnis \"{0}\" benötigt seine Auswahlmöglichkeiten."
+ },
+ {
+  "en": "The CRM email changed. Review the recipient before approving.",
+  "de": "Die CRM-E-Mail hat sich geändert. Prüfen Sie den Empfänger, bevor Sie genehmigen."
+ },
+ {
+  "en": "the customer",
+  "de": "der Kunde"
+ },
+ {
+  "en": "The customer did not pay in time and the time was released.",
+  "de": "Der Kunde hat nicht rechtzeitig bezahlt, und der Termin wurde freigegeben."
+ },
+ {
+  "en": "The customer or staff cancelled it.",
+  "de": "Der Kunde oder das Team hat sie storniert."
+ },
+ {
+  "en": "The customer or staff moved it to another time.",
+  "de": "Der Kunde oder das Team hat sie auf einen anderen Termin verschoben."
+ },
+ {
+  "en": "The draft changed. Review the current recipient and message again.",
+  "de": "Der Entwurf hat sich geändert. Prüfen Sie den aktuellen Empfänger und die Nachricht erneut."
+ },
+ {
+  "en": "The draft must be under 12,000 characters.",
+  "de": "Der Entwurf muss weniger als 12.000 Zeichen haben."
+ },
+ {
+  "en": "the ERP email account",
+  "de": "das ERP-E-Mail-Konto"
+ },
+ {
+  "en": "The FAC Model Bridge Model Connection used by Quest Automations (AI capabilities and meeting follow-ups). It must be shared with everyone on this ERP site or belong to the AI manager. Leave empty to use the site default model from the AI Command Center (/ai). A capability can choose its own model. Usage limits are set on the connection.",
+  "de": "Die Modellverbindung von FAC Model Bridge, die Quest Automations verwendet (KI-Funktionen und Nachfassnachrichten nach Besprechungen). Sie muss für alle auf dieser ERP-Website freigegeben sein oder dem KI-Verantwortlichen gehören. Leer lassen, um das Standardmodell der Website aus der KI-Zentrale (/ai) zu verwenden. Eine Funktion kann ihr eigenes Modell wählen. Nutzungslimits werden an der Verbindung festgelegt."
+ },
+ {
+  "en": "The field \"{0}\" does not exist on {1}.",
+  "de": "Das Feld \"{0}\" existiert bei {1} nicht."
+ },
+ {
+  "en": "The first matching branch runs. Otherwise, the Else branch runs.",
+  "de": "Der erste passende Zweig wird ausgeführt. Andernfalls läuft der Sonst-Zweig."
+ },
+ {
+  "en": "The Joseph email account must be enabled before sending.",
+  "de": "Das E-Mail-Konto von Joseph muss vor dem Senden aktiviert sein."
+ },
+ {
+  "en": "The line “{0}” is added at the end.",
+  "de": "Die Zeile „{0}“ wird am Ende hinzugefügt."
+ },
+ {
+  "en": "The meeting must link to a CRM Lead or Contact.",
+  "de": "Die Besprechung muss mit einem CRM-Interessenten oder -Kontakt verknüpft sein."
+ },
+ {
+  "en": "The model connection {0} is private. Share it with everyone in the AI Command Center (/ai).",
+  "de": "Die Modellverbindung {0} ist privat. Geben Sie sie in der KI-Zentrale (/ai) für alle frei."
+ },
+ {
+  "en": "The plan needs a name.",
+  "de": "Der Plan benötigt einen Namen."
+ },
+ {
+  "en": "The recommendation will appear after the draft is ready.",
+  "de": "Die Empfehlung erscheint, sobald der Entwurf fertig ist."
+ },
+ {
+  "en": "the record’s owner",
+  "de": "der Verantwortliche des Datensatzes"
+ },
+ {
+  "en": "The reminder email went out, before the booking.",
+  "de": "Die Erinnerungs-E-Mail wurde vor der Buchung versendet."
+ },
+ {
+  "en": "The result below passed the declared output format. Test runs do not execute CRM or email actions.",
+  "de": "Das Ergebnis unten hat das deklarierte Ausgabeformat bestanden. Testläufe führen keine CRM- oder E-Mail-Aktionen aus."
+ },
+ {
+  "en": "The template “{0}” is no longer in the CRM. Pick another one or write the email.",
+  "de": "Die Vorlage „{0}“ ist nicht mehr im CRM vorhanden. Wählen Sie eine andere oder schreiben Sie die E-Mail."
+ },
+ {
+  "en": "The time must be free, exactly like on the booking page. A paid service holds the time; send payment_url to the customer. url is their booking page.",
+  "de": "Der Termin muss frei sein, genau wie auf der Buchungsseite. Eine kostenpflichtige Leistung reserviert den Termin; senden Sie payment_url an den Kunden. url ist seine Buchungsseite."
+ },
+ {
+  "en": "The workflow changed since this was proposed. Ask again.",
+  "de": "Der Ablauf hat sich seit diesem Vorschlag geändert. Fragen Sie erneut."
+ },
+ {
+  "en": "There are no «{0}» records yet to try this on. Create one and try again.",
+  "de": "Es gibt noch keine Datensätze „{0}“, an denen dies ausprobiert werden kann. Legen Sie einen an und versuchen Sie es erneut."
+ },
+ {
+  "en": "Thinking",
+  "de": "Denken"
+ },
+ {
+  "en": "Thinking…",
+  "de": "Denkt nach…"
+ },
+ {
+  "en": "This action has an unreadable configuration. Its content is preserved below so you can repair it.",
+  "de": "Diese Aktion hat eine unlesbare Konfiguration. Ihr Inhalt bleibt unten erhalten, damit Sie sie reparieren können."
+ },
+ {
+  "en": "This action requires no inputs.",
+  "de": "Diese Aktion benötigt keine Eingaben."
+ },
+ {
+  "en": "This answer expired. Ask again.",
+  "de": "Diese Antwort ist abgelaufen. Fragen Sie erneut."
+ },
+ {
+  "en": "This automation was edited in the advanced editor. Open it there to change it.",
+  "de": "Diese Automatisierung wurde im erweiterten Editor bearbeitet. Öffnen Sie sie dort, um sie zu ändern."
+ },
+ {
+  "en": "This booking",
+  "de": "Diese Buchung"
+ },
+ {
+  "en": "This cancellation is no longer current. Review the meeting before following up.",
+  "de": "Diese Stornierung ist nicht mehr aktuell. Prüfen Sie die Besprechung, bevor Sie nachfassen."
+ },
+ {
+  "en": "This capability is unpublished, disabled or unavailable. Publish and enable it before running.",
+  "de": "Diese Funktion ist nicht veröffentlicht, deaktiviert oder nicht verfügbar. Veröffentlichen und aktivieren Sie sie vor dem Ausführen."
+ },
+ {
+  "en": "This connects ChatGPT plan usage. It does not provide access to your ChatGPT conversations. Manage access and limits in {0}.",
+  "de": "Dies verbindet die Nutzung Ihres ChatGPT-Tarifs. Es gewährt keinen Zugriff auf Ihre ChatGPT-Unterhaltungen. Verwalten Sie Zugriff und Limits in {0}."
+ },
+ {
+  "en": "This draft is no longer available for sending. Refresh to see its current state.",
+  "de": "Dieser Entwurf steht zum Senden nicht mehr zur Verfügung. Aktualisieren Sie, um den aktuellen Stand zu sehen."
+ },
+ {
+  "en": "This draft is not available for sending.",
+  "de": "Dieser Entwurf steht zum Senden nicht zur Verfügung."
+ },
+ {
+  "en": "This follow-up was dismissed.",
+  "de": "Diese Nachfassnachricht wurde verworfen."
+ },
+ {
+  "en": "This message cannot be edited in its current state.",
+  "de": "Diese Nachricht kann in ihrem aktuellen Zustand nicht bearbeitet werden."
+ },
+ {
+  "en": "This message has already been queued.",
+  "de": "Diese Nachricht wurde bereits in die Warteschlange gestellt."
+ },
+ {
+  "en": "This model does not offer that thinking level.",
+  "de": "Dieses Modell bietet diese Denkstufe nicht."
+ },
+ {
+  "en": "This proposal expired. Ask again.",
+  "de": "Dieser Vorschlag ist abgelaufen. Fragen Sie erneut."
+ },
+ {
+  "en": "This Pulse operation is unavailable in this editor version. Its JSON is preserved below.",
+  "de": "Diese Pulse-Operation ist in dieser Editor-Version nicht verfügbar. Ihr JSON bleibt unten erhalten."
+ },
+ {
+  "en": "This run is queued or processing. Refresh shortly to see the result.",
+  "de": "Diese Ausführung ist eingereiht oder wird verarbeitet. Aktualisieren Sie in Kürze, um das Ergebnis zu sehen."
+ },
+ {
+  "en": "This run stopped. Read the notice and inspect the saved input and definition before starting a new test.",
+  "de": "Diese Ausführung wurde gestoppt. Lesen Sie den Hinweis und prüfen Sie die gespeicherte Eingabe und Definition, bevor Sie einen neuen Test starten."
+ },
+ {
+  "en": "this workflow",
+  "de": "diesem Ablauf"
+ },
+ {
+  "en": "This workflow sent an email.",
+  "de": "Dieser Ablauf hat eine E-Mail gesendet."
+ },
+ {
+  "en": "Title",
+  "de": "Titel"
+ },
+ {
+  "en": "To",
+  "de": "An"
+ },
+ {
+  "en": "To do",
+  "de": "Zu erledigen"
+ },
+ {
+  "en": "To:",
+  "de": "An:"
+ },
+ {
+  "en": "Today",
+  "de": "Heute"
+ },
+ {
+  "en": "Token",
+  "de": "Token"
+ },
+ {
+  "en": "Tone, decision guidance and business context. Approval and safety checks stay enforced in code.",
+  "de": "Ton, Entscheidungshilfen und Geschäftskontext. Genehmigungs- und Sicherheitsprüfungen bleiben im Code erzwungen."
+ },
+ {
+  "en": "Transform child table rows",
+  "de": "Zeilen der untergeordneten Tabelle umwandeln"
+ },
+ {
+  "en": "Transform data with JavaScript",
+  "de": "Daten mit JavaScript umwandeln"
+ },
+ {
+  "en": "Transform incoming data and return a result.",
+  "de": "Eingehende Daten umwandeln und ein Ergebnis zurückgeben."
+ },
+ {
+  "en": "Trial",
+  "de": "Test"
+ },
+ {
+  "en": "Tried with",
+  "de": "Ausprobiert mit"
+ },
+ {
+  "en": "Trigger",
+  "de": "Auslöser"
+ },
+ {
+  "en": "Trigger data",
+  "de": "Auslöserdaten"
+ },
+ {
+  "en": "Trigger endpoint",
+  "de": "Auslöser-Endpunkt"
+ },
+ {
+  "en": "Trigger filter field",
+  "de": "Auslöser-Filterfeld"
+ },
+ {
+  "en": "Trigger filter operator",
+  "de": "Auslöser-Filteroperator"
+ },
+ {
+  "en": "Trigger filter value",
+  "de": "Auslöser-Filterwert"
+ },
+ {
+  "en": "Trigger filters",
+  "de": "Auslöserfilter"
+ },
+ {
+  "en": "Trigger settings",
+  "de": "Auslöser-Einstellungen"
+ },
+ {
+  "en": "Trigger {0}",
+  "de": "Auslöser {0}"
+ },
+ {
+  "en": "Trigger · {0}",
+  "de": "Auslöser · {0}"
+ },
+ {
+  "en": "Triggers, steps, wording, waits, conditions. You see the list of changes first, and one click on Undo takes the whole thing back. Nothing is saved until you press Save.",
+  "de": "Auslöser, Schritte, Formulierungen, Wartezeiten, Bedingungen. Sie sehen zuerst die Liste der Änderungen, und ein Klick auf „Rückgängig“ nimmt alles zurück. Nichts wird gespeichert, bis Sie auf „Speichern“ klicken."
+ },
+ {
+  "en": "true or false",
+  "de": "wahr oder falsch"
+ },
+ {
+  "en": "Try a cancellation scenario",
+  "de": "Ein Stornierungsszenario ausprobieren"
+ },
+ {
+  "en": "Try it on a real record",
+  "de": "An einem echten Datensatz ausprobieren"
+ },
+ {
+  "en": "Trying…",
+  "de": "Wird ausprobiert…"
+ },
+ {
+  "en": "Turn it on whenever you like, here or from the list.",
+  "de": "Schalten Sie sie ein, wann Sie möchten, hier oder in der Liste."
+ },
+ {
+  "en": "Turn on",
+  "de": "Einschalten"
+ },
+ {
+  "en": "Turning on…",
+  "de": "Wird eingeschaltet…"
+ },
+ {
+  "en": "Type a request first.",
+  "de": "Geben Sie zuerst eine Anfrage ein."
+ },
+ {
+  "en": "Type your answer…",
+  "de": "Geben Sie Ihre Antwort ein…"
+ },
+ {
+  "en": "Underline",
+  "de": "Unterstrichen"
+ },
+ {
+  "en": "Undo",
+  "de": "Rückgängig"
+ },
+ {
+  "en": "Undone, the workflow is back as it was",
+  "de": "Rückgängig gemacht, der Ablauf ist wieder wie zuvor"
+ },
+ {
+  "en": "Unit",
+  "de": "Einheit"
+ },
+ {
+  "en": "Unknown booking event \"{0}\".",
+  "de": "Unbekanntes Buchungsereignis \"{0}\"."
+ },
+ {
+  "en": "Unknown comparison \"{0}\".",
+  "de": "Unbekannter Vergleich \"{0}\"."
+ },
+ {
+  "en": "Unknown step \"{0}\".",
+  "de": "Unbekannter Schritt \"{0}\"."
+ },
+ {
+  "en": "Unknown trigger \"{0}\".",
+  "de": "Unbekannter Auslöser \"{0}\"."
+ },
+ {
+  "en": "Unsaved changes",
+  "de": "Nicht gespeicherte Änderungen"
+ },
+ {
+  "en": "Unsupported method",
+  "de": "Nicht unterstützte Methode"
+ },
+ {
+  "en": "Untitled note",
+  "de": "Unbenannte Notiz"
+ },
+ {
+  "en": "Untitled task",
+  "de": "Unbenannte Aufgabe"
+ },
+ {
+  "en": "Untitled workflow",
+  "de": "Unbenannter Ablauf"
+ },
+ {
+  "en": "Up",
+  "de": "Nach oben"
+ },
+ {
+  "en": "Update a document",
+  "de": "Ein Dokument aktualisieren"
+ },
+ {
+  "en": "Update deal",
+  "de": "Deal aktualisieren"
+ },
+ {
+  "en": "Update field",
+  "de": "Feld aktualisieren"
+ },
+ {
+  "en": "Update project",
+  "de": "Projekt aktualisieren"
+ },
+ {
+  "en": "Update record",
+  "de": "Datensatz aktualisieren"
+ },
+ {
+  "en": "Update record type",
+  "de": "Datensatztyp aktualisieren"
+ },
+ {
+  "en": "Update task",
+  "de": "Aufgabe aktualisieren"
+ },
+ {
+  "en": "Update {0}",
+  "de": "{0} aktualisieren"
+ },
+ {
+  "en": "Updated",
+  "de": "Aktualisiert"
+ },
+ {
+  "en": "Updated after submission",
+  "de": "Nach dem Buchen aktualisiert"
+ },
+ {
+  "en": "Use <code>input</code> for the incoming document and <code>steps</code> for earlier action results. Return a value for the next action.",
+  "de": "Verwenden Sie <code>input</code> für das eingehende Dokument und <code>steps</code> für die Ergebnisse früherer Aktionen. Geben Sie einen Wert für die nächste Aktion zurück."
+ },
+ {
+  "en": "Use native ERPNext records with Pulse permissions and validation.",
+  "de": "Native ERPNext-Datensätze mit Pulse-Berechtigungen und -Validierung verwenden."
+ },
+ {
+  "en": "Use native IDs for records. Objects contain field names and values; arrays contain IDs or rule objects. Advanced JSON supports structured inputs and data references.",
+  "de": "Verwenden Sie native IDs für Datensätze. Objekte enthalten Feldnamen und Werte; Arrays enthalten IDs oder Regelobjekte. Erweitertes JSON unterstützt strukturierte Eingaben und Datenverweise."
+ },
+ {
+  "en": "Use secret:VARIABLE_NAME to read a credential stored on the server.",
+  "de": "Verwenden Sie secret:VARIABLE_NAME, um Zugangsdaten zu lesen, die auf dem Server gespeichert sind."
+ },
+ {
+  "en": "Use the connection buttons to change ChatGPT settings.",
+  "de": "Verwenden Sie die Verbindungsschaltflächen, um die ChatGPT-Einstellungen zu ändern."
+ },
+ {
+  "en": "Use the default model",
+  "de": "Standardmodell verwenden"
+ },
+ {
+  "en": "Use the follow-up actions to change {0}.",
+  "de": "Verwenden Sie die Nachfassnachrichten, um {0} zu ändern."
+ },
+ {
+  "en": "Use the link in a later step as {0}.",
+  "de": "Verwenden Sie den Link in einem späteren Schritt als {0}."
+ },
+ {
+  "en": "Use the response body and its fields in later actions. Fields are discovered after a successful live run, or from an example response below.",
+  "de": "Den Antwort-Body und seine Felder in späteren Aktionen verwenden. Felder werden nach einer erfolgreichen Live-Ausführung oder anhand einer Beispielantwort unten erkannt."
+ },
+ {
+  "en": "Use the result in later actions through the data picker. This action produces data; it does not send email or change CRM records. Use Test draft on the capability to run AI without follow-on actions.",
+  "de": "Verwenden Sie das Ergebnis in späteren Aktionen über die Datenauswahl. Diese Aktion erzeugt Daten; sie sendet keine E-Mails und ändert keine CRM-Datensätze. Verwenden Sie „Entwurf testen“ bei der Funktion, um die KI ohne Folgeaktionen auszuführen."
+ },
+ {
+  "en": "Use this same URL for testing and live events. No custom headers are needed. Keep the URL private—it includes the webhook secret.",
+  "de": "Verwenden Sie dieselbe URL für Tests und Live-Ereignisse. Es sind keine benutzerdefinierten Header nötig. Halten Sie die URL geheim – sie enthält das Webhook-Secret."
+ },
+ {
+  "en": "Use trigger data",
+  "de": "Auslöserdaten verwenden"
+ },
+ {
+  "en": "Use trigger data to use the document that started this workflow.",
+  "de": "Verwenden Sie Auslöserdaten, um das Dokument zu verwenden, das diesen Ablauf gestartet hat."
+ },
+ {
+  "en": "Username",
+  "de": "Benutzername"
+ },
+ {
+  "en": "Uses",
+  "de": "Verwendet"
+ },
+ {
+  "en": "Uses Pulse on this ERPNext site. Permissions and assignment rules apply. Use native record IDs.",
+  "de": "Verwendet Pulse auf dieser ERPNext-Website. Berechtigungen und Zuweisungsregeln gelten. Verwenden Sie native Datensatz-IDs."
+ },
+ {
+  "en": "Uses the capability's Model Connection, or the default model from the AI Command Center (/ai). Map only the data this job needs. New published instructions apply to future runs.",
+  "de": "Verwendet die Modellverbindung der Funktion oder das Standardmodell aus der KI-Zentrale (/ai). Ordnen Sie nur die Daten zu, die diese Aufgabe benötigt. Neue veröffentlichte Anweisungen gelten für künftige Ausführungen."
+ },
+ {
+  "en": "Uses the connected ChatGPT account. Map only the data this job needs. New published instructions apply to future runs.",
+  "de": "Verwendet das verbundene ChatGPT-Konto. Ordnen Sie nur die Daten zu, die diese Aufgabe benötigt. Neue veröffentlichte Anweisungen gelten für künftige Ausführungen."
+ },
+ {
+  "en": "Validated AI result",
+  "de": "Geprüftes KI-Ergebnis"
+ },
+ {
+  "en": "Value",
+  "de": "Wert"
+ },
+ {
+  "en": "value",
+  "de": "Wert"
+ },
+ {
+  "en": "Value returned by JavaScript",
+  "de": "Von JavaScript zurückgegebener Wert"
+ },
+ {
+  "en": "Value to compare",
+  "de": "Vergleichswert"
+ },
+ {
+  "en": "Verified account ID",
+  "de": "Verifizierte Konto-ID"
+ },
+ {
+  "en": "Versions",
+  "de": "Versionen"
+ },
+ {
+  "en": "View captured payload",
+  "de": "Erfasste Nutzlast anzeigen"
+ },
+ {
+  "en": "Visual editor",
+  "de": "Visueller Editor"
+ },
+ {
+  "en": "Wait",
+  "de": "Warten"
+ },
+ {
+  "en": "Wait for",
+  "de": "Warten auf"
+ },
+ {
+  "en": "Wait unit",
+  "de": "Wartezeit-Einheit"
+ },
+ {
+  "en": "Wait {0} {1}",
+  "de": "{0} {1} warten"
+ },
+ {
+  "en": "Waiting for a recommendation",
+  "de": "Warten auf eine Empfehlung"
+ },
+ {
+  "en": "Waiting for a test event…",
+  "de": "Warten auf ein Testereignis…"
+ },
+ {
+  "en": "Waiting for ChatGPT",
+  "de": "Warten auf ChatGPT"
+ },
+ {
+  "en": "Waiting for the AI…",
+  "de": "Warten auf die KI…"
+ },
+ {
+  "en": "Webhook endpoint",
+  "de": "Webhook-Endpunkt"
+ },
+ {
+  "en": "Webhook name",
+  "de": "Webhook-Name"
+ },
+ {
+  "en": "Webhook URL",
+  "de": "Webhook-URL"
+ },
+ {
+  "en": "Webhook URL & test event",
+  "de": "Webhook-URL und Testereignis"
+ },
+ {
+  "en": "Webhook · {0}",
+  "de": "Webhook · {0}"
+ },
+ {
+  "en": "Website domain",
+  "de": "Website-Domain"
+ },
+ {
+  "en": "week",
+  "de": "Woche"
+ },
+ {
+  "en": "weeks",
+  "de": "Wochen"
+ },
+ {
+  "en": "Welcome new leads",
+  "de": "Neue Interessenten begrüßen"
+ },
+ {
+  "en": "What should change here?",
+  "de": "Was soll sich hier ändern?"
+ },
+ {
+  "en": "What should happen?",
+  "de": "Was soll geschehen?"
+ },
+ {
+  "en": "What this capability does",
+  "de": "Was diese Funktion tut"
+ },
+ {
+  "en": "What this workflow does",
+  "de": "Was dieser Ablauf tut"
+ },
+ {
+  "en": "WhatsApp template",
+  "de": "WhatsApp-Vorlage"
+ },
+ {
+  "en": "When",
+  "de": "Wann"
+ },
+ {
+  "en": "When a booking is completed, have the AI summarize the notes",
+  "de": "Wenn eine Buchung abgeschlossen ist, die Notizen von der KI zusammenfassen lassen"
+ },
+ {
+  "en": "When a booking is completed, have the AI summarize the notes into decisions and to-dos, and add the summary as a note.",
+  "de": "Wenn eine Buchung abgeschlossen ist, die KI die Notizen in Entscheidungen und To-dos zusammenfassen lassen und die Zusammenfassung als Notiz hinzufügen."
+ },
+ {
+  "en": "When a booking {0}",
+  "de": "Wenn eine Buchung {0}"
+ },
+ {
+  "en": "When a deal moves to Proposal, wait 3 days and create a follow-up task for the deal owner.",
+  "de": "Wenn ein Deal in „Angebot“ wechselt, 3 Tage warten und eine Nachfassaufgabe für den Verantwortlichen des Deals erstellen."
+ },
+ {
+  "en": "When a new lead comes in, assign a call task to the lead owner for today and email the lead a short welcome from the owner.",
+  "de": "Wenn ein neuer Interessent eingeht, dem Verantwortlichen für heute eine Anrufaufgabe zuweisen und dem Interessenten eine kurze Begrüßung im Namen des Verantwortlichen per E-Mail senden."
+ },
+ {
+  "en": "When a new lead comes in, create a call task for its owner",
+  "de": "Wenn ein neuer Interessent eingeht, eine Anrufaufgabe für den Verantwortlichen erstellen"
+ },
+ {
+  "en": "When a new lead comes in, have the AI read their message and decide if it is urgent. If it is urgent, notify the lead owner right away.",
+  "de": "Wenn ein neuer Interessent eingeht, die KI seine Nachricht lesen und entscheiden lassen, ob sie dringend ist. Ist sie dringend, den Verantwortlichen sofort benachrichtigen."
+ },
+ {
+  "en": "When none of the conditions are met",
+  "de": "Wenn keine der Bedingungen erfüllt ist"
+ },
+ {
+  "en": "When someone doesn’t show up to their booking, wait one hour and send them the link to book again.",
+  "de": "Wenn jemand nicht zu seiner Buchung erscheint, eine Stunde warten und ihm den Link zum erneuten Buchen senden."
+ },
+ {
+  "en": "When someone runs it by hand",
+  "de": "Wenn jemand ihn von Hand ausführt"
+ },
+ {
+  "en": "When the lead or deal matches, it leaves before its next step.",
+  "de": "Wenn der Interessent oder Deal passt, verlässt er den Ablauf vor seinem nächsten Schritt."
+ },
+ {
+  "en": "When the record matches",
+  "de": "Wenn der Datensatz passt"
+ },
+ {
+  "en": "When the status of {0} becomes «{1}»",
+  "de": "Wenn der Status von {0} zu „{1}“ wird"
+ },
+ {
+  "en": "When they reply",
+  "de": "Wenn sie antworten"
+ },
+ {
+  "en": "When {0} is changed",
+  "de": "Wenn {0} geändert wird"
+ },
+ {
+  "en": "When {0} is created",
+  "de": "Wenn {0} erstellt wird"
+ },
+ {
+  "en": "Which booking",
+  "de": "Welche Buchung"
+ },
+ {
+  "en": "Which document?",
+  "de": "Welches Dokument?"
+ },
+ {
+  "en": "Who can be added",
+  "de": "Wer hinzugefügt werden kann"
+ },
+ {
+  "en": "Who runs the AI work",
+  "de": "Wer die KI-Arbeit ausführt"
+ },
+ {
+  "en": "Why they cancelled",
+  "de": "Warum storniert wurde"
+ },
+ {
+  "en": "Why this follow-up",
+  "de": "Warum diese Nachfassnachricht"
+ },
+ {
+  "en": "Win back no-shows",
+  "de": "Nicht erschienene Kunden zurückgewinnen"
+ },
+ {
+  "en": "Workflow executed.",
+  "de": "Ablauf ausgeführt."
+ },
+ {
+  "en": "Workflow failed validation.",
+  "de": "Die Prüfung des Ablaufs ist fehlgeschlagen."
+ },
+ {
+  "en": "Workflow name",
+  "de": "Ablaufname"
+ },
+ {
+  "en": "Workflow name is required.",
+  "de": "Ein Ablaufname ist erforderlich."
+ },
+ {
+  "en": "Workflow not found",
+  "de": "Ablauf nicht gefunden"
+ },
+ {
+  "en": "Workflow note",
+  "de": "Ablaufnotiz"
+ },
+ {
+  "en": "Workflow notification",
+  "de": "Ablaufbenachrichtigung"
+ },
+ {
+  "en": "Workflow notification.",
+  "de": "Ablaufbenachrichtigung."
+ },
+ {
+  "en": "Workflow run",
+  "de": "Ablaufausführung"
+ },
+ {
+  "en": "Workflow settings",
+  "de": "Ablaufeinstellungen"
+ },
+ {
+  "en": "Workflow step",
+  "de": "Ablaufschritt"
+ },
+ {
+  "en": "Workflow supports up to 8 triggers.",
+  "de": "Ein Ablauf unterstützt bis zu 8 Auslöser."
+ },
+ {
+  "en": "Workflow task",
+  "de": "Ablaufaufgabe"
+ },
+ {
+  "en": "Workflow Trigger",
+  "de": "Ablaufauslöser"
+ },
+ {
+  "en": "Workflow trigger is required.",
+  "de": "Ein Ablaufauslöser ist erforderlich."
+ },
+ {
+  "en": "Workflows",
+  "de": "Abläufe"
+ },
+ {
+  "en": "Workflows use published revision {0}. Save keeps your edits as a draft; Publish makes them live. Test draft runs AI only and records a debug result.",
+  "de": "Abläufe verwenden die veröffentlichte Revision {0}. „Speichern“ behält Ihre Änderungen als Entwurf; „Veröffentlichen“ schaltet sie live. „Entwurf testen“ führt nur die KI aus und zeichnet ein Debug-Ergebnis auf."
+ },
+ {
+  "en": "Working on",
+  "de": "Arbeit an"
+ },
+ {
+  "en": "would take this path",
+  "de": "würde diesen Weg nehmen"
+ },
+ {
+  "en": "Write a CRM note linked to a record.",
+  "de": "Eine CRM-Notiz schreiben, die mit einem Datensatz verknüpft ist."
+ },
+ {
+  "en": "Write an audit entry when the workflow runs.",
+  "de": "Einen Prüfeintrag schreiben, wenn der Ablauf läuft."
+ },
+ {
+  "en": "Write it here, or pick a template made in the CRM: Campaigns → Templates, where emails can also be designed by dragging blocks.",
+  "de": "Schreiben Sie sie hier oder wählen Sie eine im CRM erstellte Vorlage: Kampagnen → Vorlagen, wo E-Mails auch per Ziehen von Blöcken gestaltet werden können."
+ },
+ {
+  "en": "Write the message",
+  "de": "Die Nachricht schreiben"
+ },
+ {
+  "en": "Write the person’s fields the ERPNext way, such as {{ first_name }}, or pick them from Custom values.",
+  "de": "Schreiben Sie die Felder der Person auf ERPNext-Art, etwa {{ first_name }}, oder wählen Sie sie unter „Eigene Werte“ aus."
+ },
+ {
+  "en": "Writing…",
+  "de": "Wird geschrieben…"
+ },
+ {
+  "en": "Yes",
+  "de": "Ja"
+ },
+ {
+  "en": "Yes:",
+  "de": "Ja:"
+ },
+ {
+  "en": "You approved this message. It has been queued for delivery; this does not confirm inbox delivery.",
+  "de": "Sie haben diese Nachricht genehmigt. Sie wurde zur Zustellung eingereiht; dies bestätigt nicht die Zustellung im Posteingang."
+ },
+ {
+  "en": "Your connections",
+  "de": "Ihre Verbindungen"
+ },
+ {
+  "en": "Your model provider did not answer. Wait a minute and try again.",
+  "de": "Ihr Modellanbieter hat nicht geantwortet. Warten Sie eine Minute und versuchen Sie es erneut."
+ },
+ {
+  "en": "Your model provider rejected the connection. Reconnect it in the AI Command Center (/ai).",
+  "de": "Ihr Modellanbieter hat die Verbindung abgelehnt. Verbinden Sie sie in der KI-Zentrale (/ai) erneut."
+ },
+ {
+  "en": "Your model provider says the usage limit is reached. Try again later or pick another model.",
+  "de": "Ihr Modellanbieter meldet, dass das Nutzungslimit erreicht ist. Versuchen Sie es später erneut oder wählen Sie ein anderes Modell."
+ },
+ {
+  "en": "Your {0} account is the default, but no model is picked for it yet. Choose one in the AI Command Center → Models and spending.",
+  "de": "Ihr {0}-Konto ist der Standard, aber dafür ist noch kein Modell gewählt. Wählen Sie eines in der KI-Zentrale → Modelle und Ausgaben."
+ },
+ {
+  "en": "{0} (not found)",
+  "de": "{0} (nicht gefunden)"
+ },
+ {
+  "en": "{0} (off)",
+  "de": "{0} (aus)"
+ },
+ {
+  "en": "{0} (required)",
+  "de": "{0} (erforderlich)"
+ },
+ {
+  "en": "{0} action {1}",
+  "de": "{0} Aktion {1}"
+ },
+ {
+  "en": "{0} actions",
+  "de": "{0} Aktionen"
+ },
+ {
+  "en": "{0} Added",
+  "de": "{0} hinzugefügt"
+ },
+ {
+  "en": "{0} branch {1}",
+  "de": "{0} Zweig {1}"
+ },
+ {
+  "en": "{0} branch {1} needs a field.",
+  "de": "Zweig {1} von {0} benötigt ein Feld."
+ },
+ {
+  "en": "{0} branch {1} needs a name.",
+  "de": "Zweig {1} von {0} benötigt einen Namen."
+ },
+ {
+  "en": "{0} branch {1} needs a value.",
+  "de": "Zweig {1} von {0} benötigt einen Wert."
+ },
+ {
+  "en": "{0} branches + none",
+  "de": "{0} Zweige + keine"
+ },
+ {
+  "en": "{0} cannot go to itself.",
+  "de": "{0} kann nicht zu sich selbst springen."
+ },
+ {
+  "en": "{0} Changed",
+  "de": "{0} geändert"
+ },
+ {
+  "en": "{0} characters · {1} words",
+  "de": "{0} Zeichen · {1} Wörter"
+ },
+ {
+  "en": "{0} contains «{1}»",
+  "de": "{0} enthält „{1}“"
+ },
+ {
+  "en": "{0} days",
+  "de": "{0} Tage"
+ },
+ {
+  "en": "{0} doesn’t contain «{1}»",
+  "de": "{0} enthält nicht „{1}“"
+ },
+ {
+  "en": "{0} due offset must be between 0 and 3650 days.",
+  "de": "Der Fälligkeitsversatz von {0} muss zwischen 0 und 3650 Tagen liegen."
+ },
+ {
+  "en": "{0} event",
+  "de": "{0}-Ereignis"
+ },
+ {
+  "en": "{0} filter {1} needs a field.",
+  "de": "Filter {1} von {0} benötigt ein Feld."
+ },
+ {
+  "en": "{0} filter {1} needs a value.",
+  "de": "Filter {1} von {0} benötigt einen Wert."
+ },
+ {
+  "en": "{0} filters",
+  "de": "{0} Filter"
+ },
+ {
+  "en": "{0} follow-ups queued for drafting.",
+  "de": "{0} Nachfassnachrichten zur Entwurfserstellung eingereiht."
+ },
+ {
+  "en": "{0} has an invalid Go To destination.",
+  "de": "{0} hat ein ungültiges Ziel für „Gehe zu“."
+ },
+ {
+  "en": "{0} has no email field to send to.",
+  "de": "{0} hat kein E-Mail-Feld, an das gesendet werden kann."
+ },
+ {
+  "en": "{0} hours",
+  "de": "{0} Stunden"
+ },
+ {
+  "en": "{0} HTTP status",
+  "de": "HTTP-Status von {0}"
+ },
+ {
+  "en": "{0} is empty",
+  "de": "{0} ist leer"
+ },
+ {
+  "en": "{0} is filled in",
+  "de": "{0} ist ausgefüllt"
+ },
+ {
+  "en": "{0} is not a record field, AI result or link.",
+  "de": "{0} ist weder ein Datensatzfeld noch ein KI-Ergebnis oder Link."
+ },
+ {
+  "en": "{0} is not a team member on this site.",
+  "de": "{0} ist kein Teammitglied auf dieser Website."
+ },
+ {
+  "en": "{0} is not available on this site.",
+  "de": "{0} ist auf dieser Website nicht verfügbar."
+ },
+ {
+  "en": "{0} is not «{1}»",
+  "de": "{0} ist nicht „{1}“"
+ },
+ {
+  "en": "{0} is «{1}»",
+  "de": "{0} ist „{1}“"
+ },
+ {
+  "en": "{0} key {1}",
+  "de": "{0} Schlüssel {1}"
+ },
+ {
+  "en": "{0} minutes",
+  "de": "{0} Minuten"
+ },
+ {
+  "en": "{0} needs a Go To destination.",
+  "de": "{0} benötigt ein Ziel für „Gehe zu“."
+ },
+ {
+  "en": "{0} needs a log message.",
+  "de": "{0} benötigt eine Protokollnachricht."
+ },
+ {
+  "en": "{0} needs a name.",
+  "de": "{0} benötigt einen Namen."
+ },
+ {
+  "en": "{0} needs a None branch label.",
+  "de": "{0} benötigt eine Bezeichnung für den Keine-Zweig."
+ },
+ {
+  "en": "{0} needs a notification message.",
+  "de": "{0} benötigt einen Benachrichtigungstext."
+ },
+ {
+  "en": "{0} needs a record id.",
+  "de": "{0} benötigt eine Datensatz-ID."
+ },
+ {
+  "en": "{0} needs a task title.",
+  "de": "{0} benötigt einen Aufgabentitel."
+ },
+ {
+  "en": "{0} needs a trigger that starts from a record.",
+  "de": "{0} benötigt einen Auslöser, der von einem Datensatz startet."
+ },
+ {
+  "en": "{0} needs a value.",
+  "de": "{0} benötigt einen Wert."
+ },
+ {
+  "en": "{0} needs an email body.",
+  "de": "{0} benötigt einen E-Mail-Text."
+ },
+ {
+  "en": "{0} needs an email recipient.",
+  "de": "{0} benötigt einen E-Mail-Empfänger."
+ },
+ {
+  "en": "{0} needs an email subject.",
+  "de": "{0} benötigt einen E-Mail-Betreff."
+ },
+ {
+  "en": "{0} needs at least one branch.",
+  "de": "{0} benötigt mindestens einen Zweig."
+ },
+ {
+  "en": "{0} needs note content.",
+  "de": "{0} benötigt einen Notizinhalt."
+ },
+ {
+  "en": "{0} None branch",
+  "de": "{0} Keine-Zweig"
+ },
+ {
+  "en": "{0} options",
+  "de": "{0} Optionen"
+ },
+ {
+  "en": "{0} response",
+  "de": "Antwort von {0}"
+ },
+ {
+  "en": "{0} response body",
+  "de": "Antwort-Body von {0}"
+ },
+ {
+  "en": "{0} result",
+  "de": "Ergebnis von {0}"
+ },
+ {
+  "en": "{0} results",
+  "de": "{0} Ergebnisse"
+ },
+ {
+  "en": "{0} run",
+  "de": "{0} Ausführung(en)"
+ },
+ {
+  "en": "{0} schedule interval must be at least 5 minutes.",
+  "de": "Das Zeitplanintervall von {0} muss mindestens 5 Minuten betragen."
+ },
+ {
+  "en": "{0} stage/status changes only apply to deals, projects, or tasks.",
+  "de": "Phasen- oder Statusänderungen bei {0} gelten nur für Deals, Projekte oder Aufgaben."
+ },
+ {
+  "en": "{0} supports up to 10 branches.",
+  "de": "{0} unterstützt bis zu 10 Zweige."
+ },
+ {
+  "en": "{0} supports up to 10 filters.",
+  "de": "{0} unterstützt bis zu 10 Filter."
+ },
+ {
+  "en": "{0} targets an unsupported field.",
+  "de": "{0} zielt auf ein nicht unterstütztes Feld."
+ },
+ {
+  "en": "{0} value {1}",
+  "de": "{0} Wert {1}"
+ },
+ {
+  "en": "{0} wait cannot be longer than 365 days.",
+  "de": "Die Wartezeit von {0} darf nicht länger als 365 Tage sein."
+ },
+ {
+  "en": "{0} wait must be at least 1 minute.",
+  "de": "Die Wartezeit von {0} muss mindestens 1 Minute betragen."
+ },
+ {
+  "en": "{0} {1}",
+  "de": "{0} {1}"
+ },
+ {
+  "en": "{0} · designed",
+  "de": "{0} · gestaltet"
+ },
+ {
+  "en": "{0}d ago",
+  "de": "vor {0} T."
+ },
+ {
+  "en": "{0}h ago",
+  "de": "vor {0} Std."
+ },
+ {
+  "en": "{0}m ago",
+  "de": "vor {0} Min."
+ },
+ {
+  "en": "AND",
+  "de": "UND"
+ },
+ {
+  "en": "Select",
+  "de": "Auswählen"
+ },
+ {
+  "en": "Every day",
+  "de": "Jeden Tag"
+ },
+ {
+  "en": "Every {0} days",
+  "de": "Alle {0} Tage"
+ },
+ {
+  "en": "Every hour",
+  "de": "Jede Stunde"
+ },
+ {
+  "en": "Every {0} hours",
+  "de": "Alle {0} Stunden"
+ }
+]

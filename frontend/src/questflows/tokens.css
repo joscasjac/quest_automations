@@ -1,0 +1,160 @@
+/* QuestFlows design tokens: the questflows.com brand as an app theme.
+   SOURCE OF TRUTH: questflows-ui/questflows/tokens.css at the repo root.
+   Apps carry a synced copy; edit the source, then run questflows-ui/sync.sh.
+   Rules for using them: questflows-ui/SKIN.md.
+
+   Warm ivory ground, white panels, ink words, and one signal orange thread.
+   Main buttons are ink pills (--qf-primary); orange marks what is current,
+   moving or worth money. --blue is the accent's historic name: dashboard themes
+   and brand colours repaint it, so components keep reading it. Never write a
+   literal colour in an app; read these.
+
+   The selectors are doubled (:root:root, [data-theme='dark'][data-theme]) on
+   purpose: frappe-ui's Tailwind base layer declares --blue-300/--blue-600 and
+   its own palette on :root, and Tailwind emits that layer after any imported
+   file. The extra weight keeps these values in charge whatever the order. */
+:root:root {
+  /* the accent: filled controls and accent text use --blue (AA with white);
+     lines, series and underlines use the brighter --accent-mark */
+  --blue: #b93c00;
+  --blue-600: #9d3300;
+  --blue-deep: #7a2800;
+  --blue-300: #ffb48a;
+  --accent-mark: #ff5a00;
+  --on-blue: #ffffff;
+
+  /* chart series: the mark's orange leads; the rest stay distinct from it and
+     from the red that means "bad" */
+  --c1: #ff5a00;
+  --c2: #1f6f78;
+  --c3: #c98a00;
+  --c4: #6b5b95;
+  --c5: #8c3f67;
+  --c6: #5f8a3c;
+  --c7: #3f6fb0;
+  --c8: #8a867b;
+
+  /* state: bright fills for marks and dots, -ink for words on any surface */
+  --success: #4c9a4c;
+  --success-bg: #e4eedd;
+  --success-ink: #2f6b2f;
+  --warning: #d99a00;
+  --warning-bg: #f6e9c8;
+  --warning-ink: #7a5200;
+  --danger: #d13a2c;
+  --danger-bg: #f9e0db;
+  --danger-ink: #a3261c;
+  --violet: #6b5b95;
+  --violet-bg: #ece8f3;
+
+  --font: 'Geist', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+
+  --bg: #fbfaf7;
+  --panel: #ffffff;
+  --panel-2: #fcfbf9;
+  --panel-3: #f4f2ed;
+  --border: #e9e6df;
+  --border-2: #d5d1c7;
+  --ink: #141513;
+  --ink-2: #3d3f3a;
+  --muted: #5b5d57;
+  --faint: #6b6d66;
+  --grid-line: #f0ede7;
+  /* the neutral a folded "Other" bucket and empty tracks are drawn in */
+  --baseline: #cfcabd;
+  /* the fine-line engraving behind headline figures */
+  --guilloche: #ebe7df;
+  --shadow: none;
+  --shadow-md: 0 12px 32px rgba(27, 28, 26, 0.10), 0 2px 8px rgba(27, 28, 26, 0.05);
+  --chip: #f0ede6;
+
+  /* card shape and rhythm: a dashboard theme overrides these on its own
+     container, so the app chrome keeps the defaults */
+  --panel-radius: 16px;
+  --panel-pad: 20px;
+  --grid-gap: 16px;
+}
+[data-theme='dark'][data-theme] {
+  --blue: #ff8a4c;
+  --blue-600: #ffa36f;
+  --blue-deep: #ff5a00;
+  --blue-300: #ffc7a6;
+  --accent-mark: #ff5a00;
+  --on-blue: #1b1c1a;
+  --bg: #0e0f0e;
+  --panel: #1a1c19;
+  --panel-2: #151714;
+  --panel-3: #252725;
+  --border: #2e312d;
+  --border-2: #454843;
+  --ink: #f6f3ec;
+  --ink-2: #dedad0;
+  --muted: #b0ada4;
+  --faint: #9b988f;
+  --grid-line: #262925;
+  --baseline: #454843;
+  --guilloche: #30332f;
+  --shadow: none;
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.5);
+  --chip: #2e312d;
+  --c1: #ff7a33;
+  --c2: #5fb3bd;
+  --c3: #e5b23c;
+  --c4: #a798d1;
+  --c5: #d98ab0;
+  --c6: #9cc277;
+  --c7: #82aae0;
+  --c8: #a8a498;
+  --success: #7cc47c;
+  --success-bg: #1c2a1b;
+  --success-ink: #9bd49b;
+  --warning: #e5b23c;
+  --warning-bg: #2d2512;
+  --warning-ink: #efc766;
+  --danger: #ef7a6d;
+  --danger-bg: #331a17;
+  --danger-ink: #f5978c;
+  --violet: #a798d1;
+  --violet-bg: #26222f;
+}
+
+/* plain-language aliases for the other apps (Vista itself keeps the names
+   above). Declared on both selectors so a dark scope re-derives them. */
+:root:root,
+[data-theme='dark'][data-theme] {
+  --qf-accent: var(--blue);
+  --qf-accent-hover: var(--blue-600);
+  --qf-on-accent: var(--on-blue);
+  --qf-accent-wash: color-mix(in srgb, var(--blue) 8%, var(--panel));
+  --qf-accent-halo: color-mix(in srgb, var(--blue) 18%, transparent);
+  /* shape: pills for actions, 10px fields and rows, 16px panels */
+  --qf-radius: 10px;
+  --qf-radius-sm: 8px;
+  --qf-pill: 100px;
+  /* the main button: ink on light, ivory on dark */
+  --qf-primary: var(--ink);
+  --qf-primary-hover: var(--ink-2);
+  --qf-on-primary: var(--bg);
+  --qf-bar-h: 56px;
+  --qf-gutter: 32px;
+  --qf-page-max: 1376px;
+  --qf-scrim: rgb(20 21 19 / 40%); /* always dark: --ink turns light in dark mode */
+}
+/* the three stone steps the set above skips, for icons and strong fills in the
+   frappe-ui apps (see frappe-ui.css and tailwind-preset.cjs) */
+:root:root {
+  --qf-stone-400: #a29f94;
+  --qf-stone-500: #75766f;
+  --qf-stone-800: #2b2d29;
+}
+[data-theme='dark'][data-theme] {
+  --qf-stone-400: #75766f;
+  --qf-stone-500: #a29f94;
+  --qf-stone-800: #ebe7df;
+}
+@media (max-width: 760px) {
+  :root:root {
+    --qf-gutter: 16px;
+  }
+}

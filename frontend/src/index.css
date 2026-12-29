@@ -1,95 +1,142 @@
 @import "tailwindcss";
-@import "@fontsource-variable/mona-sans";
+@import "./questflows/fonts.css";
+@import "./questflows/tokens.css";
+/* in the base layer, so a component's own utilities still win over the shared chrome */
+@import "./questflows/shell.css" layer(base);
 
-/* Two themes, one token set.
-
-   Dark follows the Composio pattern: near-black canvas, achromatic surface
-   steps, hairline borders, a white CTA fill, and #51a2ff reserved for links.
-   Light follows the Minimax pattern: white canvas, soft gray secondary
-   surfaces, a near-black #181e25 CTA fill, and #1456f0 links.
-
-   The palette classes the app uses (white, neutral 200 to 600, and the badge
-   tones) are declared here with their standard dark values and remapped under
-   html.light, so every existing utility class flips with the theme. */
+/* The app's own names, painted with the QuestFlows tokens (questflows-ui/SKIN.md).
+   Light and dark both come from tokens.css through data-theme on <html>, so there is
+   one mapping and no literal colour here. Two historic names to know: `ink` is the
+   page ground and `white` is the main word colour. */
 @theme {
-  --color-ink: #0f0f0f;
-  --color-panel: #1a1a1a;
-  --color-raised: #242424;
-  --color-edge: rgb(255 255 255 / 0.12);
-  --color-edge-strong: rgb(255 255 255 / 0.25);
-  --color-primary: #ffffff;
-  --color-primary-hover: #d9d9d9;
-  --color-primary-ink: #0f0f0f;
-  --color-accent: #51a2ff;
-  --color-glow: #142a45;
+  --color-ink: var(--bg);
+  --color-panel: var(--panel);
+  --color-raised: var(--panel-3);
+  --color-edge: var(--border);
+  --color-edge-strong: var(--border-2);
+  --color-primary: var(--qf-primary);
+  --color-primary-hover: var(--qf-primary-hover);
+  --color-primary-ink: var(--qf-on-primary);
+  /* accent carries words and links; mark is the bright orange for lines, dots and icons */
+  --color-accent: var(--blue);
+  --color-mark: var(--accent-mark);
+  --color-glow: color-mix(in srgb, var(--accent-mark) 16%, var(--panel));
 
-  /* Muted grays stay at or above 4.5:1 on the ink canvas (WCAG AA for
-     normal text); 600 is the floor, not a decoration tone. */
-  --color-white: #ffffff;
-  --color-neutral-200: #e8e8e8;
-  --color-neutral-300: #d6d6d6;
-  --color-neutral-400: #b3b3b3;
-  --color-neutral-500: #9a9a9a;
-  --color-neutral-600: #808080;
-  --color-red-400: #f87171;
-  --color-red-500: #ef4444;
-  --color-red-900: #7f1d1d;
-  --color-yellow-400: #fbbf24;
-  --color-yellow-800: #854d0e;
-  --color-amber-200: #fde68a;
-  --color-amber-500: #f59e0b;
-  --color-emerald-400: #4ade80;
-  --color-emerald-800: #065f46;
+  --color-white: var(--ink);
+  --color-neutral-200: var(--ink-2);
+  --color-neutral-300: var(--ink-2);
+  --color-neutral-400: var(--muted);
+  --color-neutral-500: var(--muted);
+  --color-neutral-600: var(--faint);
+  --color-neutral-700: var(--border-2);
+  --color-neutral-900: var(--panel-3);
 
-  --font-sans:
-    "Mona Sans Variable", -apple-system, system-ui, "Segoe UI", "Noto Sans",
-    Helvetica, Arial, sans-serif;
-}
+  /* states: the light steps carry words, 500 is the dot or fill, 800/900 the stroke */
+  --color-red-300: var(--danger-ink);
+  --color-red-400: var(--danger-ink);
+  --color-red-500: var(--danger);
+  --color-red-900: color-mix(in srgb, var(--danger) 35%, var(--panel));
+  --color-yellow-400: var(--warning-ink);
+  --color-yellow-800: color-mix(in srgb, var(--warning) 45%, var(--panel));
+  --color-amber-200: var(--warning-ink);
+  --color-amber-500: var(--warning);
+  --color-emerald-200: var(--success-ink);
+  --color-emerald-300: var(--success);
+  --color-emerald-400: var(--success-ink);
+  --color-emerald-500: var(--success);
+  --color-emerald-800: color-mix(in srgb, var(--success) 40%, var(--panel));
 
-/* Minimax light theme. Same tokens, light values. text-white intentionally
-   resolves to ink here so headings flip without touching every component. */
-html.light {
-  --color-ink: #ffffff;
-  --color-panel: #fafafa;
-  --color-raised: #eef0f2;
-  --color-edge: #e5e7eb;
-  --color-edge-strong: #c9cdd4;
-  --color-primary: #181e25;
-  --color-primary-hover: #2c3542;
-  --color-primary-ink: #ffffff;
-  --color-accent: #1456f0;
-  --color-glow: #dbeafe;
+  /* what each kind of step is, on its small icon tile only */
+  --color-kind-trigger: var(--accent-mark);
+  --color-kind-message: var(--c7);
+  --color-kind-wait: var(--qf-stone-500);
+  --color-kind-condition: var(--c4);
+  --color-kind-ai: var(--ink);
+  --color-kind-action: var(--c2);
 
-  /* Same AA floor on the white canvas: 600 lands near 4.6:1, 500 near
-     5.3:1, so small helper text stays readable in light mode. */
-  --color-white: #18181b;
-  --color-neutral-200: #3d4854;
-  --color-neutral-300: #46515e;
-  --color-neutral-400: #525d6b;
-  --color-neutral-500: #626d7a;
-  --color-neutral-600: #6d7683;
-  --color-red-400: #dc2626;
-  --color-red-500: #b91c1c;
-  --color-red-900: #fecaca;
-  --color-yellow-400: #b45309;
-  --color-yellow-800: #fcd34d;
-  --color-amber-200: #92400e;
-  --color-amber-500: #d97706;
-  --color-emerald-400: #047857;
-  --color-emerald-800: #6ee7b7;
+  --font-sans: var(--font);
+  --font-mono: var(--mono);
+
+  /* 8px small things, 10px fields and rows, 16px panels; actions are rounded-full */
+  --radius: 8px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+
+  /* panels stay flat; only what floats has a shadow */
+  --shadow-sm: 0 0 #0000;
+  --shadow-lg: var(--shadow-md);
+  --shadow-xl: var(--shadow-md);
+  --shadow-2xl: var(--shadow-md);
 }
 
 html {
-  background: var(--color-ink);
-  color: var(--color-neutral-200);
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
+  color-scheme: light;
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
 }
 
-/* White marks (the Convex logo and the framework icons) invert to ink in
-   light mode so they stay visible on a white canvas. */
-html.light img.themed-logo {
-  filter: invert(1);
+/* A field: white, a stronger hairline, the accent with a soft halo while it is in use. */
+@utility field {
+  border: 1px solid var(--border-2);
+  border-radius: var(--qf-radius);
+  background-color: var(--panel);
+  color: var(--ink);
+  transition: border-color 0.15s, box-shadow 0.15s;
+  &:hover {
+    border-color: var(--faint);
+  }
+  &:focus,
+  &:focus-within,
+  &[aria-expanded="true"] {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px var(--qf-accent-halo);
+    outline: none;
+  }
+  &:disabled {
+    border-color: var(--border);
+    background-color: var(--panel-3);
+  }
+}
+
+/* An icon-only button: round and quiet until the pointer is on it. */
+@utility icon-btn {
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--qf-pill);
+  color: var(--muted);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+  &:hover {
+    background-color: var(--panel-3);
+    color: var(--ink);
+  }
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
+  }
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"],
+  summary {
+    cursor: pointer;
+  }
+  ::placeholder {
+    color: var(--faint);
+    opacity: 1;
+  }
+  /* writing areas show focus on their own edge, not with a second ring */
+  input:not([type="checkbox"], [type="radio"], [type="color"]):focus-visible,
+  textarea:focus-visible {
+    outline: none;
+  }
 }
 
 /* Native number spinners never match the theme; NumberInput draws its own. */
@@ -103,18 +150,13 @@ input[type="number"] {
   appearance: textfield;
 }
 
-::selection {
-  background: color-mix(in srgb, var(--color-accent) 30%, transparent);
-}
-
 * {
   scrollbar-width: thin;
-  scrollbar-color: var(--color-edge-strong) transparent;
 }
 
 .workflow-react-flow {
   --xy-background-color: transparent;
-  --xy-edge-stroke: var(--color-edge-strong);
+  --xy-edge-stroke: var(--baseline);
   --xy-node-boxshadow-default: none;
   --xy-node-border-default: transparent;
   --xy-controls-button-background-color-default: var(--color-panel);
@@ -142,7 +184,7 @@ input[type="number"] {
 
 .workflow-react-flow .workflow-goto-edge:hover .react-flow__edge-path,
 .workflow-react-flow .workflow-goto-edge-active .react-flow__edge-path {
-  stroke: var(--color-accent) !important;
+  stroke: var(--color-mark) !important;
   stroke-width: 2.6px !important;
 }
 
@@ -156,13 +198,15 @@ input[type="number"] {
 }
 
 .workflow-react-flow .react-flow__controls {
+  overflow: hidden;
   border: 1px solid var(--color-edge);
+  border-radius: var(--qf-radius);
   box-shadow: none;
 }
 
 .workflow-react-flow .react-flow__controls-button {
-  width: 28px;
-  height: 28px;
+  width: 34px;
+  height: 34px;
   border-bottom: 1px solid var(--color-edge);
 }
 

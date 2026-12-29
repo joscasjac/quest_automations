@@ -3,6 +3,8 @@ import {CopilotPanel} from './Copilot';
 import type {CopilotContext} from './Copilot';
 import {flowAvailable, useFlowLink} from './flowBridge';
 import {__} from '../lib/i18n';
+import automationsIcon from '../questflows/icons/automations.svg';
+import {Icon} from '../components/icons';
 import {RESERVAS_ACTION_LIBRARY,RESERVAS_TRIGGER_LIBRARY,createReservasStep,isReservasOperation,isReservasTrigger,reservasTriggerTitle,reservasTriggerLabel} from '../adapter/ReservasFields';
 import type {ReservasOperation} from '../adapter/ReservasFields';
 import {CRM_ACTION_LIBRARY,CRM_TRIGGER_LIBRARY,createCrmStep,isCrmOperation,crmTriggerTitle,crmTriggerLabel} from '../adapter/CrmFields';
@@ -17,7 +19,7 @@ import {CodeFields} from '../adapter/CodeFields';
 import { useMutation, useQuery, api } from "../adapter/api";
 import { ErpConditionFields, ErpStepFields, ErpTriggerFields, WorkflowConnections } from "../adapter/ErpFields";
 import type { Workflow, Run as WorkflowRun, Version as WorkflowVersionRow, Id } from "../adapter/types";
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import {
   Background,
@@ -30,10 +32,10 @@ import {
   type Edge,
   type Node,
   type NodeProps,
+  type ReactFlowInstance,
 } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 import {
-  Badge,
   Button,
   EmptyState,
   Input,
@@ -113,6 +115,7 @@ type WorkflowNodeData = {
   tone: "trigger" | "action";
   variant?: "normal" | "add-trigger";
   icon?: WorkflowCatalogIcon;
+  kind?: StepLook;
   onClick: () => void;
   onCloseMenu: () => void;
   onCopy: () => void;
@@ -144,6 +147,7 @@ type WorkflowCanvasNode =
   | Node<ConnectorNodeData, "connector-node">
   | Node<BranchNodeData, "branch-node">;
 type WorkflowCatalogIcon =
+  | "ai"
   | "bell"
   | "branch"
   | "calendar"
@@ -155,6 +159,7 @@ type WorkflowCatalogIcon =
   | "go_to"
   | "log"
   | "manual"
+  | "message"
   | "noop"
   | "note"
   | "record"
@@ -300,7 +305,7 @@ const ACTION_LIBRARY: Array<{
   ...CRM_ACTION_LIBRARY,
   ...RESERVAS_ACTION_LIBRARY,
   ...PULSE_ACTION_LIBRARY,
-  {kind:"run_ai_capability",title:__("Run AI Capability"),description:__("Run a published AI capability with mapped inputs and a structured result."),group:__("AI"),icon:"log"},
+  {kind:"run_ai_capability",title:__("Run AI Capability"),description:__("Run a published AI capability with mapped inputs and a structured result."),group:__("AI"),icon:"ai"},
   {kind:"api_request",title:__("API request"),description:__("Call an API with a URL, method, headers, and body."),group:"Webhooks",icon:"go_to"},
   {kind:"get_document",title:__("Get document"),description:__("Fetch any ERPNext document and use its fields in later actions."),group:"ERPNext",icon:"record"},
   {kind:"custom_code",title:__("Run Code"),description:__("Transform incoming data and return a result."),group:__("Flow"),icon:"log"},
@@ -531,83 +536,86 @@ export function Workflows() {
   };
 
   return (
-    <div className="-mx-6 -my-6 flex min-h-[calc(100vh-48px)] flex-col bg-ink">
-      <div className="border-b border-edge px-6 py-4">
+    <div className="qf-page">
         <PageHeader
           title={__("Workflows")}
           subtitle={__("Automations sorted by the last change.")}
           action={
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               <Button onClick={() => navigate("/app/workflows/new")}>
-                + {__("New Workflow")}
+                <Icon name="plus" />
+                {__("New Workflow")}
               </Button>
-              <Button
-                variant="primary"
-                onClick={() => navigate("/app/workflows/describe")}
-              >
-                ✦ {__("Build with AI")}
-              </Button>
+              {/* with nothing in the list, the empty state below carries this button */}
+              {rows.length > 0 ? (
+                <Button
+                  variant="primary"
+                  onClick={() => navigate("/app/workflows/describe")}
+                >
+                  <Icon name="ai" />
+                  {__("Build with AI")}
+                </Button>
+              ) : null}
             </div>
           }
         />
-      </div>
 
-      <main className="min-h-0 flex-1 overflow-auto p-6">
+      <main>
         <Panel className="overflow-hidden">
-          <div className="flex items-center border-b border-edge pr-4 text-xs font-medium text-neutral-500 max-lg:hidden">
-            <div className="grid flex-1 grid-cols-[minmax(220px,1.3fr)_130px_180px_110px_150px] gap-3 px-4 py-2">
+          <div className={`flex items-center border-b border-edge bg-(--panel-2) pr-4 text-xs font-medium text-neutral-500 max-lg:hidden ${rows.length === 0 ? "hidden" : ""}`}>
+            <div className="grid flex-1 grid-cols-[minmax(260px,1fr)_130px_240px_90px_130px] gap-4 px-5 py-2.5">
               <span>{__("Name")}</span>
               <span>{__("Status")}</span>
               <span>{__("Trigger")}</span>
               <span>{__("Runs")}</span>
               <span>{__("Last update")}</span>
             </div>
-            <span className="w-16" aria-hidden="true" />
+            <span className="w-9" aria-hidden="true" />
           </div>
           {workflows === undefined ? (
             <div className="p-4 text-sm text-neutral-500">{__("Loading...")}</div>
           ) : rows.length === 0 ? (
-            <div className="p-6">
-              <EmptyState message={__("No workflows yet")} />
-              <div className="mt-4 flex justify-center gap-2">
-                <Button onClick={() => navigate("/app/workflows/new")}>
-                  + {__("New Workflow")}
-                </Button>
-                <Button
-                  variant="primary"
-                  onClick={() => navigate("/app/workflows/describe")}
-                >
-                  ✦ {__("Build with AI")}
-                </Button>
-              </div>
-            </div>
+            <EmptyState icon={automationsIcon} message={__("No workflows yet")}>
+              <Button
+                variant="primary"
+                onClick={() => navigate("/app/workflows/describe")}
+              >
+                <Icon name="ai" />
+                {__("Build with AI")}
+              </Button>
+            </EmptyState>
           ) : (
             <div className="divide-y divide-edge">
               {rows.map((workflow) => (
-                <div key={workflow._id} className="flex items-center pr-4 transition-colors hover:bg-raised/50">
+                <div key={workflow._id} className="flex items-center pr-4 transition-colors hover:bg-(--panel-2) max-lg:items-start max-lg:pr-2">
                 <button
                   type="button"
                   onClick={() => navigate(`/app/workflows/${workflow._id}`)}
-                  className="grid min-w-0 flex-1 grid-cols-[minmax(220px,1.3fr)_130px_180px_110px_150px] items-center gap-3 px-4 py-3 text-left max-lg:grid-cols-1 max-lg:gap-2"
+                  className="grid min-w-0 flex-1 grid-cols-[minmax(260px,1fr)_130px_240px_90px_130px] items-center gap-4 px-5 py-4 text-left max-lg:flex max-lg:flex-wrap max-lg:gap-x-3 max-lg:gap-y-2 max-lg:px-4"
                 >
-                  <span className="min-w-0">
-                    <span className="block truncate text-sm font-medium text-white">
-                      {workflow.name}
+                  <span className="flex min-w-0 items-center gap-3 max-lg:w-full">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-raised text-neutral-300">
+                      <TriggerPresetIcon icon={triggerIcon(workflow.trigger)} />
                     </span>
-                    <span className="mt-0.5 block truncate text-xs text-neutral-500">
-                      {workflow.description ?? __("No description")}
+                    <span className="min-w-0">
+                      <span className="line-clamp-2 text-base font-semibold leading-snug tracking-[-0.01em] text-white">
+                        {workflow.name}
+                      </span>
+                      <span className="mt-0.5 line-clamp-2 text-sm text-neutral-500 lg:line-clamp-1">
+                        {workflow.description ?? __("No description")}
+                      </span>
                     </span>
                   </span>
-                  <span>
+                  <span className="max-lg:pl-12">
                     <StatusBadge status={workflow.status} />
                   </span>
-                  <span className="truncate text-sm text-neutral-400">
+                  <span className="min-w-0 truncate text-sm text-neutral-300 max-lg:text-[13px]">
                     {triggerLabel(workflow.trigger)}
                   </span>
-                  <span className="text-sm text-neutral-400">
+                  <span className="text-sm text-neutral-300 max-lg:hidden">
                     {workflow.recentRuns.length}
                   </span>
-                  <span className="text-xs text-neutral-500">
+                  <span className="text-[13px] text-neutral-500 max-lg:hidden">
                     {shortDate(workflow.updatedAt)}
                   </span>
                 </button>
@@ -617,9 +625,9 @@ export function Workflows() {
                   onClick={() => remove(workflow)}
                   aria-label={__("Delete the workflow «{0}»", [workflow.name])}
                   title={__("Delete workflow")}
-                  className="w-16 shrink-0 rounded-md px-2 py-1.5 text-sm text-red-400 transition-colors hover:bg-red-500/10 disabled:opacity-40"
+                  className="icon-btn hover:bg-red-500/10 hover:text-red-400 max-lg:mt-3"
                 >
-                  {deleting === workflow._id ? "…" : __("Delete")}
+                  {deleting === workflow._id ? "…" : <Icon name="trash" />}
                 </button>
                 </div>
               ))}
@@ -1244,7 +1252,7 @@ export function WorkflowBuilderPage({ mode }: { mode: "new" | "detail" }) {
 
 
   return (
-    <WorkflowDraftContext.Provider value={{save:()=>saveBuilder(true),busy:busy!==null,savedTriggerIds:workflowTriggerList(selected).flatMap(t=>t.id?[t.id]:[])}}><FieldSourcesProvider triggers={draftTriggers} steps={draftSteps} selection={selectedNode}><div className="-mx-6 -my-6 flex min-h-[calc(100vh-48px)] bg-ink"><div className="flex min-w-0 flex-1 flex-col">
+    <WorkflowDraftContext.Provider value={{save:()=>saveBuilder(true),busy:busy!==null,savedTriggerIds:workflowTriggerList(selected).flatMap(t=>t.id?[t.id]:[])}}><FieldSourcesProvider triggers={draftTriggers} steps={draftSteps} selection={selectedNode}><div className="flex min-h-[calc(100dvh-var(--qf-bar-h))] lg:h-[calc(100dvh-var(--qf-bar-h))]"><div className="flex min-h-0 min-w-0 flex-1 flex-col">
       {!creating && workflow === undefined ? (
         <main className="flex flex-1 items-center justify-center p-6">
           <Panel className="w-full max-w-md p-6 text-sm text-neutral-500">
@@ -1266,7 +1274,7 @@ export function WorkflowBuilderPage({ mode }: { mode: "new" | "detail" }) {
           </Panel>
         </main>
       ) : (
-        <main className="min-h-0 flex-1">
+        <main className="flex min-h-0 flex-1 flex-col">
           <BuilderTopBar
             creating={creating}
             workflow={selected}
@@ -1289,7 +1297,7 @@ export function WorkflowBuilderPage({ mode }: { mode: "new" | "detail" }) {
           />
 
           {activeTab === "builder" ? (
-            <div className="grid h-[calc(100vh-177px)] min-h-0 lg:grid-cols-[minmax(0,1fr)_360px]">
+            <div className="flex min-h-0 flex-1 flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_380px]">
               <WorkflowCanvas
                 triggers={draftTriggers}
                 steps={draftSteps}
@@ -1342,30 +1350,30 @@ export function WorkflowBuilderPage({ mode }: { mode: "new" | "detail" }) {
               />
             </div>
           ) : activeTab === "settings" ? (
-            <><WorkflowSettingsPanel
+            <div className="min-h-0 flex-1 overflow-y-auto pb-12"><WorkflowSettingsPanel
               name={draftName}
               description={draftDescription}
               formError={formError}
               onName={setDraftName}
               onDescription={setDraftDescription}
-            />{selected&&<div className="border-t border-edge px-6 py-4"><p className="mb-3 text-sm text-neutral-500">{__("Deleting removes this workflow, its webhook endpoints, captured samples, schedules, versions, and run history.")}</p><Button variant="danger" disabled={busy!==null} onClick={async()=>{if(!window.confirm(__('Delete this workflow and all its stored automation records? This cannot be undone.')))return;setBusy('delete');try{await deleteWorkflow({definitionId:selected._id});navigate('/app/workflows')}catch(error){setFormError((error as Error).message)}finally{setBusy(null)}}}>{__("Delete workflow")}</Button></div>}</>
+            />{selected&&<div className="px-4"><div className="mx-auto max-w-2xl border-t border-edge pt-5"><p className="mb-3 text-sm text-neutral-500">{__("Deleting removes this workflow, its webhook endpoints, captured samples, schedules, versions, and run history.")}</p><Button variant="danger" disabled={busy!==null} onClick={async()=>{if(!window.confirm(__('Delete this workflow and all its stored automation records? This cannot be undone.')))return;setBusy('delete');try{await deleteWorkflow({definitionId:selected._id});navigate('/app/workflows')}catch(error){setFormError((error as Error).message)}finally{setBusy(null)}}}>{__("Delete workflow")}</Button></div></div>}</div>
           ) : activeTab === "enrollment" ? (
-            <RunHistory workflow={selected} runs={runs} title={__("Enrollment History")} />
+            <div className="min-h-0 flex-1 overflow-y-auto"><RunHistory workflow={selected} runs={runs} title={__("Enrollment History")} /></div>
           ) : (
-            <VersionHistory
+            <div className="min-h-0 flex-1 overflow-y-auto"><VersionHistory
               workflow={selected}
               versions={versions}
               currentVersionId={selected?.currentVersionId}
               title={__("Execution Logs")}
-            />
+            /></div>
           )}
         </main>
       )}
     </div>
       {copilotOpen && (
         <>
-          <div className="fixed inset-0 z-[999] bg-black/40 xl:hidden" aria-hidden="true" onClick={() => setCopilotOpen(false)} />
-          <div className="fixed inset-y-0 right-0 z-[1000] w-full max-w-[420px] xl:sticky xl:top-0 xl:z-auto xl:h-[calc(100vh-48px)] xl:w-[380px] xl:max-w-none xl:shrink-0">
+          <div className="fixed inset-0 z-[999] bg-(--qf-scrim) xl:hidden" aria-hidden="true" onClick={() => setCopilotOpen(false)} />
+          <div className="fixed inset-y-0 right-0 z-[1000] w-full max-w-[420px] xl:static xl:z-auto xl:h-full xl:w-[380px] xl:max-w-none xl:shrink-0">
             <CopilotPanel ctx={copilotContext} onClose={() => setCopilotOpen(false)} />
           </div>
         </>
@@ -1414,43 +1422,42 @@ function BuilderTopBar({
   const workflowTitle = name.trim() || workflow?.name || __("Untitled workflow");
   const published = workflow?.status === "active";
   return (
-    <div className="border-b border-edge bg-ink">
-      <div className="grid min-h-16 grid-cols-[minmax(220px,1fr)_minmax(0,auto)_minmax(220px,1fr)] items-center gap-3 px-4 py-3 max-lg:grid-cols-1">
-        <div className="flex min-w-0 items-center gap-2 max-lg:justify-center">
+    <div className="shrink-0 border-b border-edge bg-panel">
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 pb-2 pt-4 sm:px-8">
+        <div className="min-w-0 flex-1 basis-64">
           <button
             type="button"
             onClick={onBack}
-            className="flex items-center gap-2 rounded-md px-2 py-1 text-sm font-medium text-white transition-colors hover:bg-raised"
+            className="-ml-0.5 flex items-center gap-1 rounded-full pr-2 text-[13px] leading-[18px] text-neutral-500 transition-colors hover:text-white"
           >
-            <span className="text-2xl leading-none">‹</span>
+            <Icon name="back" size={14} />
             {__("Back to Workflows")}
           </button>
+          <div className="mt-0.5 flex min-w-0 items-center gap-1">
+            <h1 className="truncate text-xl font-semibold tracking-[-0.03em] text-white">
+              {workflowTitle}
+            </h1>
+            <button
+              type="button"
+              onClick={onEditSettings}
+              className="icon-btn h-8 w-8"
+              aria-label={__("Edit workflow settings")}
+              title={__("Edit workflow settings")}
+            >
+              <Icon name="edit" size={15} />
+            </button>
+          </div>
         </div>
 
-        <div className="flex min-w-0 items-center justify-center gap-2">
-          <h1 className="truncate text-lg font-semibold text-white">
-            {workflowTitle}
-          </h1>
-          <button
-            type="button"
-            onClick={onEditSettings}
-            className="flex h-8 w-8 items-center justify-center rounded-md text-neutral-500 transition-colors hover:bg-raised hover:text-white"
-            aria-label={__("Edit workflow settings")}
-            title={__("Edit workflow settings")}
-          >
-            ✎
-          </button>
-        </div>
-
-        <div className="flex items-center justify-end gap-1 max-lg:justify-center">
+        <div className="flex items-center gap-2 max-sm:w-full">
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="flex h-9 w-9 items-center justify-center rounded-md text-neutral-400 transition-colors hover:bg-raised hover:text-white"
+            className="icon-btn"
             aria-label={__("Refresh workflow builder")}
             title={__("Refresh workflow builder")}
           >
-            ↻
+            <Icon name="refresh" />
           </button>
           <button
             type="button"
@@ -1458,11 +1465,11 @@ function BuilderTopBar({
             data-flow-toggle={flowAvailable() ? "" : undefined}
             aria-pressed={flowAvailable() ? undefined : copilotOpen}
             aria-controls={flowAvailable() ? undefined : "copilot-title"}
-            className={`flex h-9 items-center gap-1.5 rounded-md border px-3 text-sm transition-colors ${
-              copilotOpen ? "border-accent text-accent" : "border-edge text-white hover:bg-raised"
+            className={`inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full border bg-panel px-4 text-sm font-semibold text-white transition-colors ${
+              copilotOpen ? "border-mark" : "border-edge-strong hover:border-neutral-600"
             }`}
           >
-            <span aria-hidden="true">✦</span>
+            <Icon name="ai" className={copilotOpen ? "text-mark" : ""} />
             {__("AI assistant")}
           </button>
           <div className="relative">
@@ -1470,14 +1477,14 @@ function BuilderTopBar({
               {__("Save")}
             </Button>
             {dirty ? (
-              <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-red-500" />
+              <span className="absolute right-0 top-0 h-3 w-3 rounded-full border-2 border-panel bg-mark" />
             ) : null}
           </div>
         </div>
       </div>
 
-      <div className="grid min-h-14 grid-cols-[minmax(0,1fr)_auto] items-center gap-4 border-t border-edge px-4 max-lg:grid-cols-1 max-lg:py-2">
-        <div className="flex min-w-0 items-center justify-center gap-6 overflow-x-auto max-md:gap-4 max-md:justify-start">
+      <div className="flex flex-wrap items-center justify-between gap-x-6 px-4 sm:px-8">
+        <div className="qf-tabs -ml-2 h-12 sm:-ml-3 max-lg:w-full max-lg:flex-none">
           <TabButton active={activeTab === "builder"} onClick={() => onTab("builder")}>
             {__("Builder")}
           </TabButton>
@@ -1495,7 +1502,7 @@ function BuilderTopBar({
           </TabButton>
         </div>
 
-        <div className="flex items-center justify-end gap-2 max-lg:justify-center">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 max-lg:pb-3 max-lg:pt-1 lg:py-1.5">
           <Button variant="secondary" onClick={onRun} disabled={!canRun || busy !== null}>
             {__("Test Workflow")}
           </Button>
@@ -1511,16 +1518,16 @@ function BuilderTopBar({
               }}
               className={`relative h-6 w-11 shrink-0 overflow-hidden rounded-full border transition-colors ${
                 published
-                  ? "border-accent bg-accent"
-                  : "border-edge-strong bg-raised"
+                  ? "border-mark bg-mark"
+                  : "border-edge-strong bg-edge-strong"
               } ${
                 creating || !workflow || !canChangeStatus
-                  ? "cursor-not-allowed opacity-80"
-                  : "hover:border-accent"
+                  ? "cursor-not-allowed opacity-60"
+                  : ""
               }`}
             >
               <span
-                className={`absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white shadow-sm transition-transform ${
+                className={`absolute left-px top-px h-5 w-5 rounded-full bg-panel transition-transform ${
                   published ? "translate-x-5" : "translate-x-0"
                 }`}
               />
@@ -1529,7 +1536,7 @@ function BuilderTopBar({
               {__("Publish")}
             </span>
           </div>
-          <span className="text-xs text-neutral-500">
+          <span className="text-xs text-neutral-500 max-sm:hidden">
             {workflow ? `v${versionNumber}` : __("draft")}
           </span>
         </div>
@@ -1551,14 +1558,10 @@ function TabButton({
     <button
       type="button"
       onClick={onClick}
-      className={`relative h-12 whitespace-nowrap px-1 text-sm font-medium transition-colors ${
-        active ? "text-accent" : "text-neutral-400 hover:text-white"
-      }`}
+      aria-current={active ? "page" : undefined}
+      className="qf-tab"
     >
       {children}
-      {active ? (
-        <span className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-accent" />
-      ) : null}
     </button>
   );
 }
@@ -1711,9 +1714,49 @@ function WorkflowCanvas({
     () => buildCanvasEdges(triggers, steps, selectedNode, openNodeMenu, hoveredGotoSource),
     [hoveredGotoSource, openNodeMenu, selectedNode, steps, triggers],
   );
+  const canvas = useRef<HTMLElement>(null);
+  // Opens at a size people can read: a short flow whole and centred, a long one from its first
+  // step (or around the selected step). The control in the corner still shows all of it.
+  const frameFlow = (flow: ReactFlowInstance<WorkflowCanvasNode, Edge>) => {
+    const view = canvas.current?.getBoundingClientRect();
+    if (!view || nodes.length === 0) return;
+    const margin = 36;
+    const size = (node: WorkflowCanvasNode) => NODE_SIZE[node.type ?? "workflow-node"];
+    const left = Math.min(...nodes.map((node) => node.position.x));
+    const right = Math.max(...nodes.map((node) => node.position.x + size(node)[0]));
+    const bottom = Math.max(...nodes.map((node) => node.position.y + size(node)[1]));
+    const fits = Math.min((view.width - 2 * margin) / (right - left), (view.height - 2 * margin) / bottom);
+    const zoom = Math.min(0.9, Math.max(0.8, fits));
+    const height = bottom * zoom;
+    let y = Math.max(margin, (view.height - height) / 2);
+    const selected = nodes.find((node) => node.type === "workflow-node" && node.data.active);
+    const selectedY = selected ? (selected.position.y + 44) * zoom + y : 0;
+    if (selectedY > view.height - 2 * margin) y -= selectedY - view.height / 2;
+    // the trunk stays in the middle; branches wider than the canvas are a drag away
+    const wide = (right - left) * zoom > view.width - 2 * margin;
+    const centre = wide ? nodes[0].position.x + (nodes[1] ? (nodes[1].position.x - nodes[0].position.x) / 2 : 0) + size(nodes[0])[0] / 2 : (left + right) / 2;
+    void flow.setViewport({ x: view.width / 2 - centre * zoom, y, zoom });
+    canvasFlow.current = flow;
+  };
+  // A panel opening or closing beside the canvas changes its width: keep the middle in the middle.
+  const canvasFlow = useRef<ReactFlowInstance<WorkflowCanvasNode, Edge> | null>(null);
+  useEffect(() => {
+    const element = canvas.current;
+    if (!element) return;
+    let width = element.clientWidth;
+    const observer = new ResizeObserver(() => {
+      const moved = element.clientWidth - width;
+      width = element.clientWidth;
+      if (!canvasFlow.current || moved === 0) return;
+      const { x, y, zoom } = canvasFlow.current.getViewport();
+      void canvasFlow.current.setViewport({ x: x + moved / 2, y, zoom });
+    });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <section className="relative h-full min-h-[560px] overflow-hidden">
+    <section ref={canvas} className="relative h-[62dvh] min-h-[380px] overflow-hidden lg:h-full">
       <ReactFlowProvider>
         <ReactFlow
           key={`workflow-flow-${triggers.length}-${steps.length}`}
@@ -1721,14 +1764,9 @@ function WorkflowCanvas({
           edges={edges}
           nodeTypes={WORKFLOW_NODE_TYPES}
           proOptions={{ hideAttribution: true }}
-          defaultViewport={{
-            x: 230,
-            y: 96,
-            zoom: triggers.length > 1 ? 0.72 : 0.78,
-          }}
+          onInit={frameFlow}
           minZoom={0.34}
           maxZoom={1.05}
-          fitView
           fitViewOptions={{
             padding: 0.12,
             minZoom: 0.36,
@@ -1767,9 +1805,9 @@ function WorkflowCanvas({
             onOpenBranchPicker(null);
             onOpenTriggerPicker(false);
           }}
-          className="workflow-react-flow bg-[radial-gradient(color-mix(in_srgb,var(--color-edge)_70%,transparent)_1px,transparent_1px)] [background-size:20px_20px]"
+          className="workflow-react-flow"
         >
-          <Background color="var(--color-edge)" size={2} gap={20} />
+          <Background color="var(--color-edge-strong)" size={1.5} gap={22} />
           <Controls showInteractive={false} position="bottom-left" />
         </ReactFlow>
       </ReactFlowProvider>
@@ -1793,20 +1831,18 @@ function WorkflowFlowNode({ data }: NodeProps<Node<WorkflowNodeData>>) {
         event.stopPropagation();
         data.onClick();
       }}
-      className={`nodrag nopan relative grid h-[88px] w-[360px] cursor-pointer items-center gap-3 rounded-lg border px-3 py-0 text-left shadow-sm transition-colors ${
+      className={`nodrag nopan relative grid h-[88px] w-[360px] cursor-pointer items-center gap-3.5 rounded-lg border px-4 py-0 text-left transition-colors ${
         isAddTrigger
-          ? "grid-cols-[44px_minmax(0,1fr)] border-dashed border-accent bg-accent/10"
-          : "grid-cols-[40px_minmax(0,1fr)_28px] bg-panel"
+          ? "grid-cols-[44px_minmax(0,1fr)] border-dashed border-edge-strong hover:border-neutral-600 hover:bg-panel"
+          : "grid-cols-[44px_minmax(0,1fr)_28px] bg-panel"
       } ${
-        data.gotoConnectionActive && !isAddTrigger
-          ? "border-pink-400 shadow-[0_0_0_4px_color-mix(in_srgb,#f472b6_18%,transparent)]"
-          : (data.gotoCandidate || data.gotoSource) && !isAddTrigger
-            ? "border-emerald-400 bg-emerald-500/10 shadow-[0_0_0_4px_color-mix(in_srgb,#34d399_16%,transparent)] hover:border-emerald-300"
-            : data.active && !isAddTrigger
-              ? "border-accent shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-accent)_16%,transparent)]"
-              : isAddTrigger
-                ? "hover:bg-accent/15"
-                : "border-edge hover:border-edge-strong"
+        isAddTrigger
+          ? ""
+          : (data.gotoCandidate || data.gotoSource) && !data.gotoConnectionActive
+            ? "border-emerald-500 ring-4 ring-emerald-500/15"
+            : data.active || data.gotoConnectionActive
+              ? "border-mark ring-4 ring-mark/12"
+              : "border-edge-strong hover:border-neutral-600"
       }`}
     >
       <Handle
@@ -1814,47 +1850,24 @@ function WorkflowFlowNode({ data }: NodeProps<Node<WorkflowNodeData>>) {
         position={Position.Top}
         className="workflow-handle"
       />
-      <span
-        className={`flex h-10 w-10 self-center items-center justify-center rounded-md border text-sm font-semibold ${
-          isAddTrigger
-            ? "border-accent/20 bg-accent/15 text-accent"
-            : data.tone === "trigger"
-              ? "border-sky-500/30 bg-sky-500/10 text-sky-200"
-              : "border-emerald-500/30 bg-emerald-500/10 text-emerald-200"
-        }`}
-      >
-        {isAddTrigger ? (
-          "+"
-        ) : data.icon ? (
-          <TriggerPresetIcon icon={data.icon} />
-        ) : data.tone === "trigger" ? (
-          "T"
-        ) : (
-          "A"
-        )}
-      </span>
+      {isAddTrigger ? (
+        <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-raised text-neutral-400">
+          <Icon name="plus" size={20} />
+        </span>
+      ) : (
+        <KindTile kind={data.kind ?? "action"} icon={data.icon ?? "record"} size="lg" />
+      )}
       <span className="flex min-w-0 flex-col justify-center">
-        {isAddTrigger ? null : (
-          <span
-            className={`block text-[11px] font-medium ${
-              data.tone === "trigger"
-                ? "text-accent"
-                : "uppercase text-neutral-500"
-            }`}
-          >
-            {data.eyebrow}
-          </span>
-        )}
         <span
-          className={`mt-0.5 block truncate text-sm font-medium ${
-            isAddTrigger ? "text-accent" : "text-white"
+          className={`line-clamp-2 text-base font-semibold leading-5 tracking-[-0.015em] ${
+            isAddTrigger ? "text-neutral-300" : "text-white"
           }`}
         >
           {data.title}
         </span>
         {data.subtitle ? (
-          <span className="mt-0.5 block truncate text-xs text-neutral-500">
-            {data.subtitle}
+          <span className="mt-0.5 block truncate text-sm text-neutral-500">
+            {isAddTrigger ? data.subtitle : `${data.eyebrow} · ${data.subtitle}`}
           </span>
         ) : null}
       </span>
@@ -1865,10 +1878,10 @@ function WorkflowFlowNode({ data }: NodeProps<Node<WorkflowNodeData>>) {
             event.stopPropagation();
             data.onMenuToggle();
           }}
-          className="flex h-7 w-7 items-center justify-center rounded-md text-neutral-600 transition-colors hover:bg-raised hover:text-white"
+          className="icon-btn h-8 w-8"
           aria-label={__("{0} options", [data.title])}
         >
-          ...
+          <Icon name="more" />
         </button>
       ) : isAddTrigger ? null : (
         <span aria-hidden="true" />
@@ -1883,10 +1896,10 @@ function WorkflowFlowNode({ data }: NodeProps<Node<WorkflowNodeData>>) {
             event.stopPropagation();
             data.onDisconnectGoto();
           }}
-          className={`absolute left-1/2 top-[calc(100%+8px)] z-40 flex h-8 w-8 -translate-x-1/2 items-center justify-center rounded-md border shadow-xl transition-colors ${
+          className={`absolute left-1/2 top-[calc(100%+8px)] z-40 flex h-8 w-8 -translate-x-1/2 items-center justify-center rounded-full border bg-panel shadow-xl transition-colors ${
             data.gotoConnectionHighlighted
-              ? "border-pink-400/40 bg-pink-500/15 text-pink-200 hover:bg-pink-500 hover:text-white"
-              : "border-edge bg-panel text-neutral-400 hover:border-pink-400/50 hover:bg-pink-500/15 hover:text-pink-200"
+              ? "border-mark text-accent"
+              : "border-edge-strong text-neutral-400 hover:border-mark hover:text-accent"
           }`}
           aria-label={__("Disconnect Go To")}
           title={__("Disconnect Go To")}
@@ -1928,19 +1941,19 @@ function WorkflowNodeMenu({ data }: { data: WorkflowNodeData }) {
   const isAction = data.tone === "action";
   return (
     <div
-      className="absolute right-3 top-12 z-[10000] w-44 rounded-md border border-edge bg-panel py-1 text-sm text-neutral-300 shadow-2xl"
+      className="absolute right-3 top-12 z-[10000] w-48 rounded-[14px] border border-edge bg-panel p-1.5 text-[15px] text-neutral-300 shadow-2xl"
       onClick={(event) => event.stopPropagation()}
       onPointerDown={(event) => event.stopPropagation()}
     >
-      <div className="flex h-9 items-center justify-between border-b border-edge px-3 text-xs font-medium text-neutral-400">
+      <div className="mb-1 flex h-9 items-center justify-between pl-2.5 text-xs font-medium text-neutral-400">
         <span>{__("Actions")}</span>
         <button
           type="button"
           onClick={data.onCloseMenu}
-          className="flex h-6 w-6 items-center justify-center rounded text-lg leading-none text-neutral-500 transition-colors hover:bg-raised hover:text-white"
+          className="icon-btn h-7 w-7"
           aria-label={__("Close actions menu")}
         >
-          ×
+          <Icon name="close" size={14} />
         </button>
       </div>
 
@@ -2016,13 +2029,13 @@ function MenuFlyout({
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}
-        className={`flex h-9 w-full cursor-pointer items-center justify-between px-3 text-left transition-colors hover:bg-raised ${label === __("Delete") ? "text-red-400 hover:text-red-500" : "text-neutral-300 hover:text-white"}`}
+        className={`flex h-9 w-full cursor-pointer items-center justify-between rounded px-2.5 text-left transition-colors hover:bg-raised ${label === __("Delete") ? "text-red-400 hover:text-red-500" : "text-neutral-300 hover:text-white"}`}
       >
         <span>{label}</span>
-        <span className="text-lg leading-none text-neutral-500">›</span>
+        <Icon name="next" size={14} className="text-neutral-500" />
       </button>
       <div
-        className={`absolute -top-1 left-[calc(100%-1px)] min-w-52 rounded-md border border-edge bg-panel py-1 shadow-2xl transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100 ${
+        className={`absolute -top-1 left-[calc(100%-1px)] min-w-52 rounded-[14px] border border-edge bg-panel p-1.5 shadow-2xl transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100 ${
           open ? "visible opacity-100" : "invisible opacity-0"
         }`}
       >
@@ -2048,7 +2061,7 @@ function MenuItem({
       type="button"
       disabled={disabled}
       onClick={onSelect}
-      className={`flex h-9 w-full items-center px-3 text-left transition-colors disabled:cursor-not-allowed disabled:text-neutral-600 ${
+      className={`flex h-9 w-full items-center whitespace-nowrap rounded px-2.5 text-left transition-colors disabled:cursor-not-allowed disabled:text-neutral-600 ${
         tone === "danger"
           ? "text-red-400 hover:bg-red-500/10 hover:text-red-500 cursor-pointer"
           : "text-neutral-300 hover:bg-raised hover:text-white"
@@ -2075,7 +2088,7 @@ function ConnectorFlowNode({ data }: NodeProps<Node<ConnectorNodeData>>) {
               event.stopPropagation();
               data.onMoveHere();
             }}
-            className="h-7 rounded border border-edge-strong bg-panel px-2 text-xs font-medium text-neutral-200 shadow-sm transition-colors hover:border-accent hover:text-white"
+            className="h-7 rounded-full border border-edge-strong bg-panel px-3 text-xs font-semibold text-white transition-colors hover:border-mark"
             aria-label={__("Move here after {0}", [data.afterIndex + 1])}
           >
             {__("Move Here")}
@@ -2088,14 +2101,14 @@ function ConnectorFlowNode({ data }: NodeProps<Node<ConnectorNodeData>>) {
                 event.stopPropagation();
                 data.onOpen();
               }}
-              className={`flex h-7 w-7 items-center justify-center rounded-full border bg-ink text-lg leading-none shadow-sm transition-colors hover:border-accent hover:text-white ${
+              className={`flex h-7 w-7 items-center justify-center rounded-full border bg-panel transition-colors hover:border-mark hover:text-accent ${
                 data.open
-                  ? "border-accent text-white shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-accent)_16%,transparent)]"
-                  : "border-edge-strong text-neutral-300"
+                  ? "border-mark text-accent ring-4 ring-mark/12"
+                  : "border-edge-strong text-neutral-400"
               }`}
               aria-label={__("Add step after {0}", [data.afterIndex + 1])}
             >
-              +
+              <Icon name="plus" size={14} />
             </button>
             {data.pasteActive ? (
               <button
@@ -2104,7 +2117,7 @@ function ConnectorFlowNode({ data }: NodeProps<Node<ConnectorNodeData>>) {
                   event.stopPropagation();
                   data.onPasteHere();
                 }}
-                className="flex h-7 w-7 items-center justify-center rounded-full border border-edge-strong bg-panel text-neutral-300 shadow-sm transition-colors hover:border-accent hover:text-white"
+                className="flex h-7 w-7 items-center justify-center rounded-full border border-edge-strong bg-panel text-neutral-400 transition-colors hover:border-mark hover:text-accent"
                 aria-label={__("Paste after {0}", [data.afterIndex + 1])}
                 title={__("Paste here")}
               >
@@ -2125,24 +2138,27 @@ function ConnectorFlowNode({ data }: NodeProps<Node<ConnectorNodeData>>) {
 
 function BranchFlowNode({ data }: NodeProps<Node<BranchNodeData>>) {
   return (
-    <div className="nodrag nopan relative grid h-[74px] w-[280px] grid-cols-[26px_minmax(0,1fr)] items-center gap-2 rounded-md border border-edge bg-panel px-3 text-left shadow-sm">
+    <div className="nodrag nopan relative grid h-[74px] w-[280px] grid-cols-[32px_minmax(0,1fr)] items-center gap-3 rounded-lg border border-edge-strong bg-panel px-3.5 text-left">
       <Handle
         type="target"
         position={Position.Top}
         className="workflow-handle"
       />
-      <span className="flex h-7 w-7 items-center justify-center rounded-md bg-violet-500/10 text-violet-300">
+      <span
+        className={`flex h-8 w-8 items-center justify-center rounded ${
+          data.tone === "none" ? "bg-raised text-neutral-400" : "bg-(--violet-bg) text-kind-condition"
+        }`}
+      >
         <TriggerPresetIcon icon={data.tone === "none" ? "noop" : "branch"} />
       </span>
       <span className="flex min-w-0 flex-col">
-        <span className="block text-[10px] font-semibold text-violet-300">
+        <span className="block truncate text-[15px] font-semibold text-white">
           {data.label}
         </span>
-        <span className="mt-1 block truncate text-[11px] text-neutral-300">
+        <span className="mt-0.5 block truncate text-[13px] text-neutral-500">
           {data.description}
         </span>
       </span>
-      <span className="absolute inset-x-0 bottom-0 h-0.5 rounded-b-md bg-violet-500" />
       <Handle
         type="source"
         position={Position.Bottom}
@@ -2152,6 +2168,11 @@ function BranchFlowNode({ data }: NodeProps<Node<BranchNodeData>>) {
   );
 }
 
+const NODE_SIZE: Record<string, [number, number]> = {
+  "workflow-node": [360, 88],
+  "connector-node": [280, 28],
+  "branch-node": [280, 74],
+};
 const WORKFLOW_NODE_TYPES = {
   "workflow-node": WorkflowFlowNode,
   "connector-node": ConnectorFlowNode,
@@ -2328,6 +2349,7 @@ function buildCanvasNodes({
   const cardHeight = 88;
   const stepGap = 104;
   const connectorHeight = 28;
+  const firstStepY = 224;
   const cardCenterX = 0;
   const cardX = cardCenterX - cardWidth / 2;
   const connectorX = cardCenterX - 140;
@@ -2365,6 +2387,7 @@ function buildCanvasNodes({
         tone: "trigger",
         variant: "normal",
         icon: triggerIcon(trigger),
+        kind: "trigger",
         onClick: () => {
           onOpenNodeMenu({ type: "none" });
           onSelectNode(triggerNode);
@@ -2436,7 +2459,7 @@ function buildCanvasNodes({
     type: "connector-node",
     position: {
       x: connectorX,
-      y: cardHeight + (286 - cardHeight) / 2 - connectorHeight / 2,
+      y: cardHeight + (firstStepY - cardHeight) / 2 - connectorHeight / 2,
     },
     draggable: false,
     data: {
@@ -2449,7 +2472,7 @@ function buildCanvasNodes({
       pasteActive: Boolean(workflowClipboard?.steps.length),
     },
   });
-  let nodeY = 286;
+  let nodeY = firstStepY;
   steps.forEach((step, index) => {
     const stepNode: SelectedNode = { type: "step", index };
     const gotoHighlighted =
@@ -2488,7 +2511,8 @@ function buildCanvasNodes({
         title: stepTitle(step),
         subtitle: stepSubtitle(step),
         tone: "action",
-        icon: actionIcon(step.kind),
+        icon: actionIcon(step),
+        kind: stepLook(step),
         onClick: () => {
           if (gotoPickerFor && isGotoDestinationCandidate(gotoPickerFor, index)) {
             onChooseGotoDestination(gotoPickerFor, index);
@@ -2617,7 +2641,8 @@ function buildCanvasNodes({
             title: stepTitle(branchStep),
             subtitle: stepSubtitle(branchStep),
             tone: "action",
-            icon: actionIcon(branchStep.kind),
+            icon: actionIcon(branchStep),
+            kind: stepLook(branchStep),
             onClick: () => {
               onOpenNodeMenu({ type: "none" });
               onSelectNode(branchStepNode);
@@ -2746,13 +2771,11 @@ function buildCanvasEdges(
   ): Edge => {
     const strokeColor = options?.goto
       ? options.active
-        ? "var(--color-accent)"
-        : "var(--color-edge-strong)"
-      : options?.branch
-        ? "color-mix(in_srgb,#a78bfa_80%,white)"
+        ? "var(--accent-mark)"
+        : "var(--baseline)"
       : options?.accent
-        ? "color-mix(in_srgb,var(--color-accent)_85%,white)"
-        : "var(--color-edge-strong)";
+        ? "var(--accent-mark)"
+        : "var(--baseline)";
     return {
       id,
       source,
@@ -2780,9 +2803,9 @@ function buildCanvasEdges(
             ? options.active
               ? 2.4
               : 2.6
-            : options?.branch || options?.accent
+            : options?.accent
               ? 1.75
-              : 1.25,
+              : 1.5,
         strokeDasharray: options?.dashed
           ? options?.goto
             ? "7 6"
@@ -2978,6 +3001,7 @@ function SidebarActionCatalog({
   return (
     <SidebarCatalogList
       searchLabel={__("Search Actions")}
+      look={kindLook}
       options={actionOptions}
       onSelect={(value) => onSelect(value as ActionKind)}
     />
@@ -3007,6 +3031,7 @@ function SidebarTriggerList({
   return (
     <SidebarCatalogList
       searchLabel={__("Search Triggers")}
+      look={() => "trigger"}
       options={options}
       onSelect={(value) => {
         const option = options.find((item) => item.value === value);
@@ -3019,9 +3044,11 @@ function SidebarTriggerList({
 function SidebarCatalogList({
   searchLabel,
   options,
+  look,
   onSelect,
 }: {
   searchLabel: string;
+  look: (value: string) => StepLook;
   options: Array<CatalogOption<string> & { icon: WorkflowCatalogIcon }>;
   onSelect: (value: string) => void;
 }) {
@@ -3043,18 +3070,18 @@ function SidebarCatalogList({
         placeholder={searchLabel}
         aria-label={searchLabel}
       />
-      <div className="min-h-0 flex-1 overflow-y-auto rounded-md border border-edge bg-ink/30 p-2">
+      <div className="-mx-2 min-h-0 flex-1 overflow-y-auto px-2 pb-2">
         {groups.length === 0 ? (
           <div className="px-2 py-8 text-center text-sm text-neutral-500">
             {__("No matches")}
           </div>
         ) : (
           groups.map((group) => (
-            <div key={group} className="mb-3 last:mb-0">
-              <div className="px-1 py-1 text-xs font-semibold text-white">
+            <div key={group} className="mb-4 last:mb-0">
+              <div className="px-2 pb-1 text-xs font-medium text-neutral-500">
                 {group}
               </div>
-              <div className="space-y-1">
+              <div>
                 {filteredOptions
                   .filter((item) => item.group === group)
                   .map((item) => (
@@ -3065,17 +3092,15 @@ function SidebarCatalogList({
                         if (!item.disabled) onSelect(item.value);
                       }}
                       disabled={item.disabled}
-                      className="grid w-full grid-cols-[44px_minmax(0,1fr)] items-center overflow-hidden rounded border border-edge bg-panel text-left transition-colors hover:border-edge-strong hover:bg-raised disabled:cursor-not-allowed disabled:opacity-50"
+                      className="flex w-full items-center gap-3 rounded-md px-2 py-1.5 text-left transition-colors hover:bg-raised disabled:cursor-not-allowed disabled:opacity-50"
                     >
-                      <span className="flex h-11 items-center justify-center border-r border-edge bg-accent/10 text-accent">
-                        <TriggerPresetIcon icon={item.icon} />
-                      </span>
-                      <span className="flex min-w-0 items-center gap-2 px-3">
-                        <span className="truncate text-sm font-medium text-neutral-200">
+                      <KindTile kind={look(item.value)} icon={item.icon} />
+                      <span className="flex min-w-0 items-center gap-2">
+                        <span className="truncate text-sm font-medium text-white">
                           {item.title}
                         </span>
                         {item.disabled ? (
-                          <span className="shrink-0 rounded border border-edge px-1.5 py-0.5 text-[10px] font-normal uppercase text-neutral-500">
+                          <span className="shrink-0 rounded-full bg-raised px-2 py-0.5 text-xs font-normal text-neutral-500">
                             {__("Soon")}
                           </span>
                         ) : null}
@@ -3102,6 +3127,14 @@ function TriggerPresetIcon({ icon }: { icon: WorkflowCatalogIcon }) {
     strokeWidth: 1.8,
     viewBox: "0 0 24 24",
   } as const;
+  if (icon === "ai") return <Icon name="ai" size={20} />;
+  if (icon === "message") {
+    return (
+      <svg {...shared}>
+        <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+      </svg>
+    );
+  }
   if (icon === "calendar") {
     return (
       <svg {...shared}>
@@ -3187,8 +3220,7 @@ function TriggerPresetIcon({ icon }: { icon: WorkflowCatalogIcon }) {
   if (icon === "manual") {
     return (
       <svg {...shared}>
-        <path d="M8 5v14" />
-        <path d="m8 12 8-7v14l-8-7Z" />
+        <path d="M7 5v14l11-7Z" />
       </svg>
     );
   }
@@ -3406,14 +3438,14 @@ function BuilderInspector({
   ) : null;
 
   return (
-    <aside className="flex min-h-0 flex-col border-t border-edge bg-panel/50 lg:border-l lg:border-t-0">
-      <div className="border-b border-edge px-4 py-3">
-        <h2 className="text-sm font-medium text-white">{inspectorTitle}</h2>
-        <p className="mt-1 text-xs text-neutral-500">{inspectorDescription}</p>
+    <aside className="flex min-h-0 flex-col border-t border-edge bg-panel lg:border-l lg:border-t-0">
+      <div className="px-5 pb-3 pt-5">
+        <h2 className="text-base font-semibold tracking-[-0.02em] text-white">{inspectorTitle}</h2>
+        <p className="mt-1 text-[13px] text-neutral-500">{inspectorDescription}</p>
       </div>
-      <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-hidden p-4">
+      <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-hidden px-5 pb-5 pt-1">
         {formError ? (
-          <p className="rounded-md border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs leading-5 text-red-400">
+          <p className="rounded-md bg-(--danger-bg) px-3 py-2 text-[13px] leading-5 text-red-400">
             {formError}
           </p>
         ) : null}
@@ -3431,7 +3463,7 @@ function TriggerEditor({
   onChange: (trigger: DraftTriggerState) => void;
 }) {
   return (
-    <div className="h-full space-y-3 overflow-y-auto">
+    <div className="-mx-1 h-full space-y-4 overflow-y-auto px-1 py-1">
       {trigger && <ErpTriggerFields trigger={trigger} onChange={onChange}/>}
       {trigger?.kind === "schedule" ? (
         <Field label={__("Every")}>
@@ -3447,17 +3479,17 @@ function TriggerEditor({
               }
               min={5}
             />
-            <span className="flex items-center rounded-md border border-edge bg-ink px-3 text-sm text-neutral-400">
-              minutes
+            <span className="flex items-center rounded-md bg-raised px-3 text-sm text-neutral-400">
+              {__("minutes")}
             </span>
           </div>
         </Field>
       ) : null}
       {trigger?.kind === "record" ? (
-        <div className="space-y-3 rounded-md border border-edge bg-ink/30 p-3">
+        <div className="space-y-3 border-t border-edge pt-4">
           <div className="flex items-center justify-between">
             <div>
-              <div className="text-xs font-semibold uppercase text-neutral-500">
+              <div className="text-sm font-semibold text-white">
                 {__("Filters")}
               </div>
               <div className="mt-1 text-xs text-neutral-500">
@@ -3477,7 +3509,8 @@ function TriggerEditor({
               }
               disabled={(trigger.filters ?? []).length >= 10}
             >
-              + {__("Add")}
+              <Icon name="plus" />
+              {__("Add")}
             </Button>
           </div>
           {(trigger.filters ?? []).length === 0 ? (
@@ -3491,8 +3524,8 @@ function TriggerEditor({
                   {filterIndex > 0 ? (
                     <div className="my-2 flex items-center gap-2">
                       <span className="h-px flex-1 bg-edge" />
-                      <span className="rounded border border-edge bg-raised px-2 py-0.5 text-[10px] font-semibold text-neutral-400">
-                        AND
+                      <span className="rounded-full bg-raised px-2 py-0.5 text-xs font-medium text-neutral-400">
+                        {__("AND")}
                       </span>
                       <span className="h-px flex-1 bg-edge" />
                     </div>
@@ -3537,7 +3570,7 @@ function TriggerFilterRow({
 }) {
   const fieldOptions = TRIGGER_FILTER_FIELDS[entityType];
   return (
-    <div className="grid gap-2 rounded border border-edge bg-panel p-2">
+    <div className="grid gap-2">
       <div className="grid grid-cols-[minmax(0,1fr)_32px] gap-2">
         <Select
           value={filter.field}
@@ -3548,10 +3581,10 @@ function TriggerFilterRow({
         <button
           type="button"
           onClick={onRemove}
-          className="flex h-9 w-8 items-center justify-center rounded-md border border-edge text-neutral-500 transition-colors hover:border-red-500/40 hover:text-red-300"
+          className="icon-btn w-8 hover:bg-red-500/10 hover:text-red-400"
           aria-label={__("Remove trigger filter")}
         >
-          ×
+          <Icon name="close" />
         </button>
       </div>
       <div className="grid grid-cols-[120px_minmax(0,1fr)] gap-2">
@@ -3607,7 +3640,7 @@ function StepEditor({
     (item) => !actionKinds || actionKinds.includes(isCatalogOperation(item.kind)?"erpnext":item.kind),
   );
   return (
-    <div className="h-full space-y-3 overflow-y-auto border-t border-edge pt-4">
+    <div className="-mx-1 h-full space-y-4 overflow-y-auto px-1 py-1">
       <Field label={__("Action")}>
         <Select
           value={step.kind==="erpnext"&&step.operation&&isCatalogOperation(step.operation)?step.operation:step.kind}
@@ -3725,13 +3758,13 @@ function StepFields({
           />
         </Field>
         <div className="space-y-3">
-          <div className="text-xs font-semibold uppercase text-neutral-500">
+          <div className="text-sm font-semibold text-white">
             {__("Branches")}
           </div>
           {step.branches.map((branch, branchIndex) => (
             <div
               key={branchIndex}
-              className="rounded-md border border-edge bg-ink/40 p-3"
+              className="border-t border-edge pt-4"
             >
               <div className="mb-3 grid grid-cols-[minmax(0,1fr)_32px] items-center gap-2">
                 <Input
@@ -3758,10 +3791,10 @@ function StepFields({
                     })
                   }
                   disabled={step.branches.length <= 1}
-                  className="flex h-9 w-8 items-center justify-center rounded-md border border-edge text-neutral-500 transition-colors hover:border-red-500/40 hover:text-red-300 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="icon-btn h-8 w-8 hover:bg-red-500/10 hover:text-red-400"
                   aria-label={__("Delete branch {0}", [branchIndex + 1])}
                 >
-                  ×
+                  <Icon name="close" />
                 </button>
               </div>
               <ErpConditionFields branch={branch} onChange={(next) => {const branches=[...step.branches];branches[branchIndex]=next;onChange({...step,branches})}} />
@@ -3786,10 +3819,11 @@ function StepFields({
             }
             disabled={step.branches.length >= 10}
           >
-            + {__("Add Branch")}
+            <Icon name="plus" />
+            {__("Add Branch")}
           </Button>
-          <div className="rounded-md border border-edge bg-ink/40 p-3">
-            <div className="mb-2 text-xs font-semibold text-neutral-400">
+          <div className="border-t border-edge pt-4">
+            <div className="mb-2 text-[13px] font-medium text-white">
               {__("Else Branch")}
             </div>
             <Input
@@ -4029,11 +4063,11 @@ function WorkflowSettingsPanel({
   onDescription: (value: string) => void;
 }) {
   return (
-    <div className="p-4">
-      <Panel className="mx-auto max-w-2xl p-4">
-        <div className="mb-4">
-          <h2 className="text-sm font-medium text-white">{__("Settings")}</h2>
-          <p className="mt-1 text-xs text-neutral-500">
+    <div className="px-4 py-6">
+      <Panel className="mx-auto max-w-2xl p-5">
+        <div className="mb-5">
+          <h2 className="text-base font-semibold tracking-[-0.02em] text-white">{__("Settings")}</h2>
+          <p className="mt-1 text-[13px] text-neutral-500">
             {__("Name the recipe and keep a short internal note for the workflow list.")}
           </p>
         </div>
@@ -4055,7 +4089,7 @@ function WorkflowSettingsPanel({
             />
           </Field>
           {formError ? (
-            <p className="rounded-md border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs leading-5 text-red-400">
+            <p className="rounded-md bg-(--danger-bg) px-3 py-2 text-[13px] leading-5 text-red-400">
               {formError}
             </p>
           ) : null}
@@ -4076,33 +4110,33 @@ function RunHistory({
   title?: string;
 }) {
   return (
-    <div className="p-4">
-      <Panel className="p-4">
-        <div className="mb-4 flex items-center justify-between gap-3">
+    <div className="mx-auto max-w-4xl px-4 py-6">
+      <Panel>
+        <div className="flex items-center justify-between gap-3 border-b border-edge px-5 py-4">
           <div>
-            <h2 className="text-sm font-medium text-white">{title}</h2>
-            <p className="mt-1 text-xs text-neutral-500">
+            <h2 className="text-base font-semibold tracking-[-0.02em] text-white">{title}</h2>
+            <p className="mt-0.5 text-[13px] text-neutral-500">
               {workflow ? workflow.name : __("Select a workflow")}
             </p>
           </div>
           {workflow?.currentVersion ? (
-            <Badge>v{workflow.currentVersion.number}</Badge>
+            <span className="text-[13px] text-neutral-500">v{workflow.currentVersion.number}</span>
           ) : null}
         </div>
         {!workflow ? (
           <EmptyState message={__("Select a workflow")} />
         ) : runs === undefined ? (
-          <p className="text-sm text-neutral-500">{__("Loading...")}</p>
+          <p className="p-5 text-sm text-neutral-500">{__("Loading...")}</p>
         ) : runs.length === 0 ? (
           <EmptyState message={__("No runs recorded")} />
         ) : (
           <div className="divide-y divide-edge">
             {runs.map((run) => (
-              <div key={run._id} className="py-3 first:pt-0 last:pb-0">
+              <div key={run._id} className="px-5 py-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex min-w-0 items-center gap-2">
                     <RunStatusBadge status={run.status} />
-                    <span className="truncate text-sm text-white">
+                    <span className="truncate text-base font-semibold tracking-[-0.01em] text-white">
                       {__("{0} run", [run.triggerKind])}
                     </span>
                   </div>
@@ -4111,25 +4145,34 @@ function RunHistory({
                   </span>
                 </div>
                 {run.error ? (
-                  <p className="mt-2 text-xs text-red-400">{run.error}</p>
+                  <p className={`mt-2 text-sm ${run.status === "failed" ? "text-red-400" : "text-neutral-400"}`}>{run.error}</p>
                 ) : null}
-                <div className="mt-3 space-y-2">
+                <div className="mt-3 rounded-[14px] bg-ink px-4">
                   {run.steps.map((step) => (
                     <div
                       key={step._id}
-                      className="grid grid-cols-[44px_minmax(0,1fr)_96px] gap-2 rounded-md bg-ink px-3 py-2 text-xs"
+                      className="grid grid-cols-[24px_minmax(0,1fr)_auto] items-start gap-3 border-t border-edge py-3 text-sm first:border-t-0"
                     >
-                      <span className="text-neutral-600">#{step.position}</span>
+                      <span className="flex h-6 items-center text-sm text-neutral-500">
+                        {step.position}
+                      </span>
                       <span className="min-w-0">
-                        <span className="block truncate text-neutral-300">
+                        <span className="block font-medium text-white">
                           {step.label}
                         </span>
-                        <span className="mt-1 block truncate text-neutral-500">
+                        <span className={`mt-0.5 line-clamp-2 break-words ${step.error ? "text-red-400" : "text-neutral-500"}`}>
                           {step.error ?? step.output ?? __("No output")}
                         </span>
                       </span>
                       <span className="text-right">
-                        <RunStatusBadge status={step.status} />
+                        {step.status === "succeeded" ? (
+                          <span className="flex h-6 items-center text-emerald-400" title={__("Succeeded")}>
+                            <Icon name="check" />
+                            <span className="sr-only">{__("Succeeded")}</span>
+                          </span>
+                        ) : (
+                          <RunStatusBadge status={step.status} />
+                        )}
                       </span>
                     </div>
                   ))}
@@ -4155,18 +4198,18 @@ function VersionHistory({
   title?: string;
 }) {
   return (
-    <div className="p-4">
-      <Panel className="p-4">
-        <div className="mb-4">
-          <h2 className="text-sm font-medium text-white">{title}</h2>
-          <p className="mt-1 text-xs text-neutral-500">
+    <div className="mx-auto max-w-4xl px-4 py-6">
+      <Panel>
+        <div className="border-b border-edge px-5 py-4">
+          <h2 className="text-base font-semibold tracking-[-0.02em] text-white">{title}</h2>
+          <p className="mt-0.5 text-[13px] text-neutral-500">
             {workflow ? workflow.name : __("Select a workflow")}
           </p>
         </div>
         {!workflow ? (
           <EmptyState message={__("Select a workflow")} />
         ) : versions === undefined ? (
-          <p className="text-sm text-neutral-500">{__("Loading...")}</p>
+          <p className="p-5 text-sm text-neutral-500">{__("Loading...")}</p>
         ) : versions.length === 0 ? (
           <EmptyState message={__("No versions recorded")} />
         ) : (
@@ -4174,10 +4217,10 @@ function VersionHistory({
             {versions.map((version) => (
               <div
                 key={version._id}
-                className="grid grid-cols-[80px_minmax(0,1fr)_130px] items-center gap-3 py-3 text-sm"
+                className="grid grid-cols-[80px_minmax(0,1fr)_auto] items-center gap-3 px-5 py-3.5 text-sm"
               >
                 <div className="flex items-center gap-2">
-                  <Badge>v{version.number}</Badge>
+                  <span className="font-semibold text-white">v{version.number}</span>
                   {version._id === currentVersionId ? <StatusDot status="active" /> : null}
                 </div>
                 <div className="min-w-0">
@@ -4212,7 +4255,7 @@ function Field({
 }) {
   return (
     <label className="block">
-      <span className="mb-1.5 block text-xs font-medium text-neutral-500">
+      <span className="mb-1.5 block text-[13px] font-medium text-white">
         {label}
       </span>
       {children}
@@ -4243,14 +4286,14 @@ function TextArea({
 
 function StatusBadge({ status }: { status: WorkflowStatus }) {
   const classes = {
-    active: "border-emerald-500/30 bg-emerald-500/10 text-emerald-200",
-    draft: "border-amber-500/30 bg-amber-500/10 text-amber-200",
-    paused: "border-sky-500/30 bg-sky-500/10 text-sky-200",
-    archived: "border-neutral-700 bg-neutral-900 text-neutral-400",
+    active: "bg-(--success-bg) text-(--success-ink)",
+    draft: "bg-(--warning-bg) text-(--warning-ink)",
+    paused: "",
+    archived: "opacity-70",
   }[status];
   const label = { active: __("Active"), draft: __("Draft"), paused: __("Paused"), archived: __("Archived") }[status] ?? status;
   return (
-    <span className={`rounded-full border px-2 py-0.5 text-xs ${classes}`}>
+    <span className={`qf-badge ${classes}`}>
       {label}
     </span>
   );
@@ -4258,25 +4301,25 @@ function StatusBadge({ status }: { status: WorkflowStatus }) {
 
 function StatusDot({ status }: { status: WorkflowStatus }) {
   const classes = {
-    active: "bg-emerald-400",
-    draft: "bg-amber-500",
-    paused: "bg-sky-500",
-    archived: "bg-neutral-600",
+    active: "bg-(--success)",
+    draft: "bg-(--warning)",
+    paused: "bg-neutral-600",
+    archived: "bg-neutral-700",
   }[status];
   return <span className={`h-2 w-2 shrink-0 rounded-full ${classes}`} />;
 }
 
 function RunStatusBadge({ status }: { status: WorkflowRun["status"] }) {
   const classes = {
-    queued: "border-sky-500/30 bg-sky-500/10 text-sky-200",
-    running: "border-amber-500/30 bg-amber-500/10 text-amber-200",
-    succeeded: "border-emerald-500/30 bg-emerald-500/10 text-emerald-200",
-    failed: "border-red-500/30 bg-red-500/10 text-red-400",
-    canceled: "border-neutral-700 bg-neutral-900 text-neutral-400",
+    queued: "",
+    running: "bg-(--warning-bg) text-(--warning-ink)",
+    succeeded: "bg-(--success-bg) text-(--success-ink)",
+    failed: "bg-(--danger-bg) text-(--danger-ink)",
+    canceled: "",
   }[status];
   const label = { queued: __("Queued"), running: __("Running"), succeeded: __("Succeeded"), failed: __("Failed"), canceled: __("Canceled") }[status] ?? status;
   return (
-    <span className={`rounded-full border px-2 py-0.5 text-xs ${classes}`}>
+    <span className={`qf-badge ${classes}`}>
       {label}
     </span>
   );
@@ -4800,13 +4843,20 @@ function triggerTitle(trigger: DraftTriggerState) {
   return __("Launch manually");
 }
 
+/** 1440 minutes reads "Every day", 120 "Every 2 hours", 45 "Every 45m". */
+function everyText(minutes: number): string {
+  if (minutes > 0 && minutes % 1440 === 0) return minutes === 1440 ? __("Every day") : __("Every {0} days", [minutes / 1440]);
+  if (minutes > 0 && minutes % 60 === 0) return minutes === 60 ? __("Every hour") : __("Every {0} hours", [minutes / 60]);
+  return __("Every {0}m", [minutes]);
+}
+
 function triggerLabel(trigger: DraftTriggerState) {
   if(trigger?.kind==="crm")return crmTriggerLabel(trigger);
   if(isReservasTrigger(trigger))return reservasTriggerLabel(trigger);
   if(trigger?.kind==="incoming_webhook")return __("Receive a JSON payload");
   if(trigger?.kind==="document_event")return `${trigger.doctype} · ${{after_insert:__("Created"),on_update:__("Updated"),on_submit:__("Submitted"),on_cancel:__("Cancelled"),on_update_after_submit:__("Updated after submission")}[trigger.event]??trigger.event}`;
   if (!trigger) return __("Choose how this workflow starts");
-  if (trigger.kind === "schedule") return __("Every {0}m", [trigger.intervalMinutes]);
+  if (trigger.kind === "schedule") return everyText(Number(trigger.intervalMinutes));
   if (trigger.kind === "record") {
     const filters = trigger.filters?.length
       ? " · " + (trigger.filters.length === 1 ? __("1 filter") : __("{0} filters", [trigger.filters.length]))
@@ -4840,8 +4890,46 @@ function triggerIcon(trigger: DraftTrigger): WorkflowCatalogIcon {
   return "contact";
 }
 
-function actionIcon(kind: StepKind): WorkflowCatalogIcon {
-  return ACTION_LIBRARY.find((item) => item.kind === kind)?.icon ?? "record";
+// The catalog entry behind a step: Pulse, CRM and Reservas actions are ERPNext steps with an operation.
+function catalogKind(step: DraftStep) {
+  return step.kind === "erpnext" && step.operation && isCatalogOperation(step.operation) ? step.operation : step.kind;
+}
+
+function actionIcon(step: DraftStep): WorkflowCatalogIcon {
+  return ACTION_LIBRARY.find((item) => item.kind === catalogKind(step))?.icon ?? "record";
+}
+
+// Five kinds of step have their own tile colour, so a long flow can be read at a glance.
+type StepLook = "trigger" | "message" | "wait" | "condition" | "ai" | "action";
+function kindLook(kind: string): StepLook {
+  if (kind === "run_ai_capability") return "ai";
+  if (kind === "wait") return "wait";
+  if (kind === "if_else" || kind === "go_to") return "condition";
+  if (/^(crm_send_|send_)/.test(kind)) return "message";
+  return "action";
+}
+function stepLook(step: DraftStep): StepLook {
+  return kindLook(step.kind === "erpnext" && step.operation ? step.operation : step.kind);
+}
+
+const KIND_TILE: Record<StepLook, string> = {
+  trigger: "bg-kind-trigger",
+  message: "bg-kind-message",
+  wait: "bg-kind-wait",
+  condition: "bg-kind-condition",
+  ai: "bg-kind-ai",
+  action: "bg-kind-action",
+};
+// The icon is drawn in the panel colour: white on the deep light-theme tiles, near-black on the
+// pale dark-theme ones.
+function KindTile({ kind, icon, size = "md" }: { kind: StepLook; icon: WorkflowCatalogIcon; size?: "md" | "lg" }) {
+  return (
+    <span
+      className={`flex shrink-0 items-center justify-center text-panel ${size === "lg" ? "h-11 w-11 rounded-xl" : "h-9 w-9 rounded-md"} ${KIND_TILE[kind]}`}
+    >
+      <TriggerPresetIcon icon={icon} />
+    </span>
+  );
 }
 
 function stepTitle(step: DraftStep) {

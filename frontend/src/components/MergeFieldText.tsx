@@ -85,7 +85,7 @@ export function MergeFieldTextInput({
     value,
   });
   const boxed =
-    "w-full rounded-md border border-edge bg-ink px-3 py-2 text-sm focus-within:border-accent";
+    "field w-full px-3 py-2 text-sm";
   const bare = "min-w-0 flex-1 bg-transparent py-0 text-sm";
 
   return (
@@ -173,7 +173,7 @@ export function MergeFieldTextarea({
     value,
   });
   const boxed =
-    "w-full rounded-md border border-edge bg-ink px-3 py-2 text-sm focus-within:border-accent";
+    "field w-full px-3 py-2 text-sm";
   const bare = "min-h-0 flex-1 bg-transparent px-3 py-2 text-sm";
 
   return (
@@ -294,7 +294,7 @@ function MergeFieldMenu({
 }) {
   return (
     <span
-      className="absolute z-[10050] block max-h-52 w-[min(260px,calc(100vw-32px))] overflow-y-auto rounded-md border border-edge-strong bg-panel p-1 text-left shadow-2xl"
+      className="absolute z-[10050] block max-h-52 w-[min(260px,calc(100vw-32px))] overflow-y-auto rounded-[14px] border border-edge bg-panel p-1.5 text-left shadow-2xl"
       style={{ left: position.left, top: position.top }}
     >
       {options.map((option, index) => (
@@ -315,7 +315,7 @@ function MergeFieldMenu({
             <span className="min-w-0 truncate text-xs font-medium">
               {option.label}
             </span>
-            <span className="shrink-0 rounded bg-raised px-1 py-0.5 font-mono text-[10px] text-accent">
+            <span className="shrink-0 rounded bg-raised px-1 py-0.5 font-mono text-xs text-neutral-500">
               {`{{${option.path}}}`}
             </span>
           </span>
@@ -423,7 +423,7 @@ function renderHighlightedValue(value: string, multiline: boolean) {
     parts.push(
       <span
         key={`${path}-${index}`}
-        className={`rounded px-0.5 font-medium ${
+        className={`rounded-[5px] px-0.5 font-medium ${
           mergeFieldKnown(path)
             ? "bg-accent/15 text-accent"
             : "bg-amber-500/15 text-amber-200"

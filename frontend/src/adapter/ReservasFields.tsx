@@ -63,7 +63,7 @@ function loadContext():Promise<Context|null>{
 }
 function useReservas(){const [ctx,setCtx]=useState<Context|null>(null);useEffect(()=>{let alive=true;loadContext().then(c=>{if(alive)setCtx(c)});return()=>{alive=false}},[]);return ctx}
 
-function Label({name,hint,children}:{name:string;hint?:string;children:ReactNode}){return <div className="space-y-1.5"><div className="text-sm font-medium text-white">{name}</div>{children}{hint&&<p className="text-xs text-neutral-500">{hint}</p>}</div>}
+function Label({name,hint,children}:{name:string;hint?:string;children:ReactNode}){return <div className="space-y-1.5"><div className="text-[13px] font-medium text-white">{name}</div>{children}{hint&&<p className="text-xs text-neutral-500">{hint}</p>}</div>}
 
 function ServiceSelect({value,onChange,allowAny,ctx}:{value:string;onChange:(v:string)=>void;allowAny?:string;ctx:Context|null}){
  const services=ctx?.services??[];

@@ -3,6 +3,7 @@
 // step and takes them back with one Undo. Nothing is saved until the person presses Save.
 // The server (quest_automations/copilot.py) checks every change; turns run as background jobs and
 // the reply shows as it arrives. The conversation is kept per workflow in this browser.
+import {Icon} from '../components/icons';
 import {useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
 import {__} from '../lib/i18n';
 
@@ -74,24 +75,24 @@ function ModelMenu({status,disabled,onModel,onEffort}:{status:Status;disabled:bo
  return <div ref={root} className="relative" onKeyDown={e=>{if(e.key==='Escape'&&open){e.stopPropagation();setOpen(false)}}}>
   <button type="button" disabled={disabled} aria-haspopup="menu" aria-expanded={open} onClick={()=>setOpen(o=>!o)}
    aria-label={__('Model: {0}',[modelName(active)])}
-   className="flex max-w-[200px] items-center gap-1.5 rounded-md px-2 py-1 text-xs text-neutral-400 hover:bg-raised hover:text-white disabled:opacity-40">
+   className="flex max-w-[200px] items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs text-neutral-400 hover:bg-raised hover:text-white disabled:opacity-40">
    <span className="truncate">{modelName(active)}</span>
    {status.effort!=='default'&&<span className="text-neutral-500">· {__(EFFORTS[status.effort]??status.effort,null,'Thinking level')}</span>}
-   <span aria-hidden="true">▾</span>
+   <Icon name="down" size={13}/>
   </button>
-  {open&&<div role="menu" className="absolute bottom-full left-0 z-20 mb-2 max-h-80 w-72 overflow-y-auto rounded-lg border border-edge bg-panel p-1 shadow-lg">
-   <p className="px-2 pb-1 pt-1.5 text-[11px] uppercase tracking-wide text-neutral-500">{__('Model')}</p>
+  {open&&<div role="menu" className="absolute bottom-full left-0 z-20 mb-2 max-h-80 w-72 overflow-y-auto rounded-[14px] border border-edge bg-panel p-1.5 shadow-lg">
+   <p className="px-2 pb-1 pt-1.5 text-xs font-medium text-neutral-500">{__('Model')}</p>
    {status.models.map(m=><button key={m.name} type="button" role="menuitemradio" aria-checked={isActive(m)} onClick={()=>{onModel(m.name);setOpen(false)}}
     className="flex w-full items-center justify-between gap-2 rounded-md px-2 py-1.5 text-left text-sm text-white hover:bg-raised">
     <span className="min-w-0"><span className="block truncate">{modelName(m)}</span><span className="block truncate text-xs text-neutral-500">{m.provider}{m.tier?' · '+__(m.tier):''}</span></span>
-    {isActive(m)&&<span aria-hidden="true" className="text-accent">✓</span>}
+    {isActive(m)&&<Icon name="check" className="text-mark"/>}
    </button>)}
    {status.selected&&<button type="button" role="menuitem" onClick={()=>{onModel('');setOpen(false)}} className="w-full rounded-md px-2 py-1.5 text-left text-xs text-neutral-400 hover:bg-raised hover:text-white">{__('Use the default model')}</button>}
    {efforts.length>0&&<>
     <div className="my-1 border-t border-edge"/>
-    <p className="px-2 pb-1 pt-1 text-[11px] uppercase tracking-wide text-neutral-500">{__('Thinking')}</p>
+    <p className="px-2 pb-1 pt-1 text-xs font-medium text-neutral-500">{__('Thinking')}</p>
     <div className="flex flex-wrap gap-1 px-2 pb-2">{['default',...efforts].map(level=><button key={level} type="button" role="menuitemradio" aria-checked={status.effort===level} onClick={()=>onEffort(level)}
-     className={`rounded-md border px-2 py-1 text-xs ${status.effort===level?'border-accent text-accent':'border-edge text-neutral-400 hover:text-white'}`}>{__(EFFORTS[level]??level,null,'Thinking level')}</button>)}</div>
+     className={`rounded-full border px-2.5 py-1 text-xs ${status.effort===level?'border-mark text-white':'border-edge-strong text-neutral-400 hover:text-white'}`}>{__(EFFORTS[level]??level,null,'Thinking level')}</button>)}</div>
    </>}
   </div>}
  </div>;
@@ -202,52 +203,52 @@ export function CopilotPanel({ctx,onClose}:{ctx:CopilotContext;onClose:()=>void}
 
  return <aside role="complementary" aria-labelledby="copilot-title" onKeyDown={e=>{if(e.key==='Escape'){e.stopPropagation();onClose()}}}
   className="flex h-full min-h-0 w-full flex-col border-l border-edge bg-panel">
-  <div className="flex items-start gap-2 border-b border-edge px-4 py-3">
+  <div className="flex items-start gap-1 border-b border-edge py-3 pl-5 pr-3">
    <div className="min-w-0 flex-1">
-    <h2 id="copilot-title" className="flex items-center gap-1.5 text-sm font-semibold text-white"><span aria-hidden="true" className="text-accent">✦</span>{__('AI assistant')}</h2>
+    <h2 id="copilot-title" className="flex items-center gap-2 text-base font-semibold tracking-[-0.02em] text-white"><Icon name="ai" className="text-mark"/>{__('AI assistant')}</h2>
     <p className="mt-0.5 truncate text-xs text-neutral-500">
      {ctx.selectedLabel?<>{__('Working on')}: <b className="font-medium text-neutral-300">{ctx.selectedLabel}</b></>:<>{__('Working on')}: <b className="font-medium text-neutral-300">{now.name||__('this workflow')}</b></>}
     </p>
    </div>
-   {messages.length>0&&<button type="button" onClick={newConversation} disabled={busy} title={__('New conversation')} aria-label={__('New conversation')} className="flex h-8 w-8 items-center justify-center rounded-md text-neutral-400 hover:bg-raised hover:text-white disabled:opacity-40">✎</button>}
-   <button type="button" onClick={onClose} title={__('Close (Esc)')} aria-label={__('Close')} className="flex h-8 w-8 items-center justify-center rounded-md text-neutral-400 hover:bg-raised hover:text-white">✕</button>
+   {messages.length>0&&<button type="button" onClick={newConversation} disabled={busy} title={__('New conversation')} aria-label={__('New conversation')} className="icon-btn"><Icon name="newChat"/></button>}
+   <button type="button" onClick={onClose} title={__('Close (Esc)')} aria-label={__('Close')} className="icon-btn"><Icon name="close"/></button>
   </div>
 
-  <div ref={thread} role="log" aria-live="polite" aria-label={__('Conversation with the AI assistant')} className="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-4">
-   {status&&!configured&&<div className="rounded-md border border-edge bg-ink p-3 text-sm text-neutral-300">
+  <div ref={thread} role="log" aria-live="polite" aria-label={__('Conversation with the AI assistant')} className="min-h-0 flex-1 space-y-5 overflow-y-auto px-5 py-5">
+   {status&&!configured&&<div className="rounded-md bg-raised p-4 text-sm leading-6 text-neutral-300">
     <p>{status.bridge_installed?__('The assistant uses your AI models. No model is available to you yet.'):__('The assistant needs FAC Model Bridge. Ask your administrator to install it.')}</p>
     {status.bridge_installed&&<a href={status.setup_url} target="_blank" rel="noopener" className="mt-2 inline-block text-accent hover:underline">{__('Open AI Command Center')} ↗</a>}
    </div>}
 
    {configured&&!messages.length&&<div className="space-y-3">
-    <p className="text-sm font-medium text-white">{empty?__('Describe it and I will build it'):__('Ask for any change to this workflow')}</p>
-    <p className="text-sm leading-6 text-neutral-400">{__('Triggers, steps, wording, waits, conditions. You see the list of changes first, and one click on Undo takes the whole thing back. Nothing is saved until you press Save.')}</p>
-    <div className="flex flex-wrap gap-2">{starters.map(s=><button key={s} type="button" onClick={()=>send(__(s))} className="rounded-full border border-edge px-3 py-1 text-left text-xs text-neutral-300 hover:border-accent hover:text-white">{__(s)}</button>)}</div>
+    <p className="text-lg font-semibold tracking-[-0.02em] text-white">{empty?__('Describe it and I will build it'):__('Ask for any change to this workflow')}</p>
+    <p className="text-[15px] leading-6 text-neutral-400">{__('Triggers, steps, wording, waits, conditions. You see the list of changes first, and one click on Undo takes the whole thing back. Nothing is saved until you press Save.')}</p>
+    <div className="flex flex-wrap gap-2">{starters.map(s=><button key={s} type="button" onClick={()=>send(__(s))} className="rounded-full border border-edge-strong bg-panel px-3 py-1.5 text-left text-[13px] text-neutral-300 transition-colors hover:border-neutral-600 hover:text-white">{__(s)}</button>)}</div>
    </div>}
 
    {messages.map((m,i)=>m.role==='user'
-    ?<div key={i} dir="auto" className="ml-8 whitespace-pre-wrap rounded-lg bg-raised px-3 py-2 text-sm text-white">{m.text}</div>
-    :<div key={i} className="mr-4 space-y-2 text-sm text-neutral-200">
-     {m.error&&<p dir="auto" role="alert" className="rounded-md border border-red-400/50 px-3 py-2 text-red-400">{m.error}</p>}
+    ?<div key={i} dir="auto" className="ml-auto w-fit max-w-[85%] whitespace-pre-wrap rounded-[18px] rounded-br-[5px] bg-primary px-4 py-2.5 text-base leading-6 text-primary-ink">{m.text}</div>
+    :<div key={i} className="space-y-3 text-base text-white">
+     {m.error&&<p dir="auto" role="alert" className="rounded-md bg-(--danger-bg) px-3 py-2 text-red-400">{m.error}</p>}
      {m.cancelled&&<p className="text-xs text-neutral-500">{__('Stopped, nothing changed')}</p>}
      {m.clarify&&<>
       <p dir="auto" className="leading-6">{m.clarify}</p>
-      {m.state==='open'&&<div className="flex flex-wrap gap-2">{m.options?.map(o=><button key={o} type="button" disabled={busy} onClick={()=>{setMessages(ms=>ms.map((x,j)=>j===i?{...x,state:'answered'}:x));send(o,true)}} className="rounded-full border border-edge px-3 py-1 text-xs text-neutral-300 hover:border-accent hover:text-white">{o}</button>)}</div>}
+      {m.state==='open'&&<div className="flex flex-wrap gap-2">{m.options?.map(o=><button key={o} type="button" disabled={busy} onClick={()=>{setMessages(ms=>ms.map((x,j)=>j===i?{...x,state:'answered'}:x));send(o,true)}} className="rounded-full border border-edge-strong bg-panel px-3 py-1.5 text-[13px] text-neutral-300 transition-colors hover:border-neutral-600 hover:text-white">{o}</button>)}</div>}
       {m.state==='superseded'&&<p className="text-xs text-neutral-500">{__('A newer request replaced this question')}</p>}
      </>}
      {m.reply&&<p dir="auto" className="whitespace-pre-wrap leading-6">{m.reply}</p>}
-     {!!m.changes?.length&&<ul dir="auto" className="space-y-1 rounded-md border border-edge bg-ink px-3 py-2">
-      {m.changes.map((c,ci)=><li key={ci} className="flex gap-2 text-sm"><span aria-hidden="true" className="text-accent">+</span><span>{c}</span></li>)}
+     {!!m.changes?.length&&<ul dir="auto" className="divide-y divide-edge rounded-[14px] bg-ink px-4">
+      {m.changes.map((c,ci)=><li key={ci} className="flex gap-2.5 py-2.5 text-[15px] leading-5"><Icon name="plus" size={14} className="mt-[3px] text-mark"/><span>{c}</span></li>)}
      </ul>}
-     {!!m.notes?.length&&<ul dir="auto" className="space-y-1 text-xs text-amber-500">{m.notes.map((n,ni)=><li key={ni}>{n}</li>)}</ul>}
+     {!!m.notes?.length&&<ul dir="auto" className="space-y-1 text-sm text-amber-200">{m.notes.map((n,ni)=><li key={ni}>{n}</li>)}</ul>}
      {m.proposal&&m.state==='proposed'&&<>
       <div className="flex gap-2">
-       <button type="button" disabled={!!m.askedOn&&m.askedOn!==nowJson} onClick={()=>apply(i)} className="rounded-md bg-primary px-3 py-1.5 text-sm text-primary-ink hover:bg-primary-hover disabled:opacity-40">{__('Apply ({0})',[m.changes?.length??0])}</button>
-       <button type="button" onClick={()=>setMessages(ms=>ms.map((x,j)=>j===i?{...x,state:'discarded'}:x))} className="rounded-md bg-white/10 px-3 py-1.5 text-sm text-white hover:bg-white/15">{__('Discard')}</button>
+       <button type="button" disabled={!!m.askedOn&&m.askedOn!==nowJson} onClick={()=>apply(i)} className="h-9 rounded-full bg-primary px-4 text-sm font-semibold text-primary-ink transition-colors hover:bg-primary-hover disabled:opacity-40">{__('Apply ({0})',[m.changes?.length??0])}</button>
+       <button type="button" onClick={()=>setMessages(ms=>ms.map((x,j)=>j===i?{...x,state:'discarded'}:x))} className="h-9 rounded-full border border-edge-strong bg-panel px-4 text-sm font-semibold text-white transition-colors hover:border-neutral-600">{__('Discard')}</button>
       </div>
       {!!m.askedOn&&m.askedOn!==nowJson&&<p className="text-xs text-neutral-500">{__('The workflow changed since this was proposed. Ask again.')}</p>}
      </>}
-     {m.state==='applied'&&<p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-emerald-400"><span aria-hidden="true">✓</span>{__('Applied ({0})',[m.changes?.length??0])}
+     {m.state==='applied'&&<p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-emerald-400"><Icon name="check" size={14}/>{__('Applied ({0})',[m.changes?.length??0])}
       {m.before&&m.appliedAs&&same(JSON.parse(m.appliedAs),now)&&<button type="button" onClick={()=>undo(i)} className="text-accent hover:underline">{__('Undo')}</button>}
       <span className="text-neutral-500">{__('Press Save to keep it.')}</span></p>}
      {m.state==='discarded'&&<p className="text-xs text-neutral-500">{__('Discarded, nothing changed')}</p>}
@@ -256,26 +257,26 @@ export function CopilotPanel({ctx,onClose}:{ctx:CopilotContext;onClose:()=>void}
      {m.state==='expired'&&<p className="text-xs text-neutral-500">{__('From an earlier visit, nothing changed')}</p>}
     </div>)}
 
-   {busy&&<div className="mr-4 space-y-1 text-sm">
-    {partial&&<p dir="auto" className="whitespace-pre-wrap leading-6 text-neutral-200">{partial}</p>}
-    <p className="flex items-center gap-2 text-xs text-neutral-500"><span className="inline-flex gap-0.5" aria-hidden="true"><i className="h-1.5 w-1.5 animate-pulse rounded-full bg-neutral-500"/><i className="h-1.5 w-1.5 animate-pulse rounded-full bg-neutral-500 [animation-delay:150ms]"/><i className="h-1.5 w-1.5 animate-pulse rounded-full bg-neutral-500 [animation-delay:300ms]"/></span>{stage}
+   {busy&&<div className="space-y-1 text-base">
+    {partial&&<p dir="auto" className="whitespace-pre-wrap leading-6 text-white">{partial}</p>}
+    <p className="flex items-center gap-2 text-xs text-neutral-500"><span className="inline-flex gap-0.5" aria-hidden="true"><i className="h-1.5 w-1.5 animate-pulse rounded-full bg-mark"/><i className="h-1.5 w-1.5 animate-pulse rounded-full bg-mark [animation-delay:150ms]"/><i className="h-1.5 w-1.5 animate-pulse rounded-full bg-mark [animation-delay:300ms]"/></span>{stage}
      <button type="button" onClick={cancel} className="text-accent hover:underline">{__('Cancel')}</button></p>
    </div>}
 
-   {suggestions.length>0&&<div className="flex flex-wrap gap-2 pt-1">{suggestions.map(s=><button key={s} type="button" onClick={()=>send(s)} dir="auto" className="rounded-full border border-edge px-3 py-1 text-left text-xs text-neutral-300 hover:border-accent hover:text-white">{s}</button>)}</div>}
+   {suggestions.length>0&&<div className="flex flex-wrap gap-2 pt-1">{suggestions.map(s=><button key={s} type="button" onClick={()=>send(s)} dir="auto" className="rounded-full border border-edge-strong bg-panel px-3 py-1.5 text-left text-[13px] text-neutral-300 transition-colors hover:border-neutral-600 hover:text-white">{s}</button>)}</div>}
   </div>
 
-  <form className="border-t border-edge p-3" onSubmit={e=>{e.preventDefault();send(undefined,!!openClarify)}}>
-   <div className={`rounded-lg border border-edge bg-ink focus-within:border-accent ${busy||!configured?'opacity-60':''}`}>
+  <form className="px-4 pb-4 pt-1" onSubmit={e=>{e.preventDefault();send(undefined,!!openClarify)}}>
+   <div className={`field rounded-lg ${busy||!configured?'opacity-60':''}`}>
     <textarea ref={input} value={draft} onChange={e=>setDraft(e.target.value)} rows={2} dir="auto" disabled={busy||modelSaving||!configured}
      placeholder={placeholder} aria-label={__('Message to the AI assistant')}
      onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.nativeEvent.isComposing){e.preventDefault();send(undefined,!!openClarify)}}}
-     className="block w-full resize-none bg-transparent px-3 pt-2.5 text-sm text-white placeholder:text-neutral-500 focus:outline-none"/>
-    <div className="flex items-center gap-2 px-1.5 pb-1.5">
+     className="block w-full resize-none bg-transparent px-4 pt-3 text-base text-white focus:outline-none"/>
+    <div className="flex items-center gap-2 px-2 pb-2">
      {status&&configured&&<ModelMenu status={status} disabled={busy||modelSaving} onModel={chooseModel} onEffort={chooseEffort}/>}
      <span className="flex-1"/>
      <button type="submit" disabled={busy||modelSaving||!configured||!draft.trim()} title={__('Send (Enter)')} aria-label={__('Send (Enter)')}
-      className="flex h-8 w-8 items-center justify-center rounded-md bg-primary text-primary-ink hover:bg-primary-hover disabled:opacity-30">↑</button>
+      className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-ink transition-colors hover:bg-primary-hover disabled:opacity-30"><Icon name="send"/></button>
     </div>
    </div>
    {modelError&&<p role="alert" className="mt-1 text-xs text-red-400">{modelError}</p>}

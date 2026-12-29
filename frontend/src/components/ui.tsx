@@ -1,3 +1,4 @@
+import { Icon } from "./icons";
 import type { ReactNode } from "react";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -71,9 +72,9 @@ export function PageHeader({
   action?: ReactNode;
 }) {
   return (
-    <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+    <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
       <div>
-        <h1 className="text-xl font-semibold text-white">{title}</h1>
+        <h1 className="qf-title">{title}</h1>
         {subtitle ? (
           <p className="mt-1 text-sm text-neutral-500">{subtitle}</p>
         ) : null}
@@ -100,17 +101,17 @@ export function Button({
     primary:
       "bg-primary text-primary-ink hover:bg-primary-hover border border-transparent",
     secondary:
-      "bg-white/10 text-white hover:bg-white/15 border border-transparent",
-    ghost: "text-neutral-400 hover:text-white border border-transparent",
+      "bg-panel text-white border border-edge-strong hover:border-neutral-600",
+    ghost: "text-neutral-400 hover:bg-raised hover:text-white border border-transparent",
     danger:
-      "border border-red-400 text-red-400 hover:border-red-500 hover:bg-red-500/10 bg-transparent cursor-pointer disabled:cursor-not-allowed",
+      "bg-panel text-red-400 border border-edge-strong hover:border-red-500 hover:bg-red-500/10",
   }[variant];
   return (
     <button
       type={type}
       onClick={onClick}
       disabled={disabled}
-      className={`whitespace-nowrap rounded-md px-3 py-1.5 text-sm transition-colors disabled:opacity-40 ${styles}`}
+      className={`inline-flex h-9 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-4 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${styles}`}
     >
       {children}
     </button>
@@ -121,7 +122,7 @@ export function Input(props: React.InputHTMLAttributes<HTMLInputElement>) {
   return (
     <input
       {...props}
-      className={`w-full rounded-md border border-edge bg-ink px-3 py-2 text-sm text-white placeholder:text-neutral-500 focus:border-accent focus:outline-none ${props.className ?? ""}`}
+      className={`field w-full px-3 py-2 text-sm ${props.className ?? ""}`}
     />
   );
 }
@@ -223,22 +224,10 @@ export function Select({
         aria-label={ariaLabel}
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
-        className={`flex w-full items-center justify-between gap-2 rounded-md border border-edge bg-ink text-left text-neutral-300 transition-colors hover:border-edge-strong focus:border-accent focus:outline-none ${pad}`}
+        className={`field flex w-full items-center justify-between gap-2 text-left ${pad}`}
       >
-        <span className="truncate">{selected?.label ?? "Select"}</span>
-        <svg
-          width="10"
-          height="10"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className={`shrink-0 text-neutral-500 transition-transform ${open ? "rotate-180" : ""}`}
-        >
-          <path d="m6 9 6 6 6-9" transform="translate(0 -1.5)" />
-        </svg>
+        <span className="truncate">{selected?.label ?? __("Select")}</span>
+        <Icon name="down" className={`shrink-0 text-neutral-500 transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
       {open && menuRect
         ? createPortal(
@@ -252,7 +241,7 @@ export function Select({
                 width: menuRect.width,
                 maxHeight: menuRect.maxHeight,
               }}
-              className="z-50 overflow-y-auto rounded-md border border-edge bg-panel p-1 shadow-xl"
+              className="z-50 overflow-y-auto rounded-[14px] border border-edge bg-panel p-1.5 shadow-xl"
             >
               {options.map((option) => (
                 <button
@@ -334,7 +323,7 @@ export function NumberInput({
   );
   return (
     <div
-      className={`flex items-stretch overflow-hidden rounded-md border border-edge bg-ink focus-within:border-accent ${
+      className={`field flex items-stretch overflow-hidden ${
         size === "sm" ? "h-8" : ""
       } ${className}`}
     >
@@ -528,8 +517,8 @@ export function DateInput({
         aria-label={ariaLabel}
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
-        className={`flex h-8 w-full items-center justify-between gap-2 rounded-md border border-edge bg-ink px-2 text-left text-sm transition-colors hover:border-edge-strong focus:border-accent focus:outline-none ${
-          selected ? "text-neutral-300" : "text-neutral-500"
+        className={`field flex h-8 w-full items-center justify-between gap-2 px-2 text-left text-sm ${
+          selected ? "" : "text-neutral-500"
         }`}
       >
         <span className="truncate">{label}</span>
@@ -558,7 +547,7 @@ export function DateInput({
             width: menuRect.width,
             maxHeight: menuRect.maxHeight,
           }}
-          className="z-50 overflow-y-auto rounded-md border border-edge bg-panel p-2 shadow-xl"
+          className="z-50 overflow-y-auto rounded-[14px] border border-edge bg-panel p-2 shadow-xl"
         >
           <div className="mb-1 flex items-center justify-between">
             <button
@@ -583,7 +572,7 @@ export function DateInput({
           </div>
           <div className="grid grid-cols-7 text-center">
             {WEEKDAY_INITIALS.map((d, i) => (
-              <span key={i} className="py-1 text-[10px] text-neutral-600">
+              <span key={i} className="py-1 text-xs text-neutral-600">
                 {d}
               </span>
             ))}
@@ -607,7 +596,7 @@ export function DateInput({
                     setOpen(false);
                     setMenuRect(null);
                   }}
-                  className={`rounded py-1 text-[11px] transition-colors ${
+                  className={`rounded py-1 text-xs transition-colors ${
                     isSelected
                       ? "bg-primary text-primary-ink"
                       : isToday
@@ -649,14 +638,14 @@ export function Checkbox({
         checked={checked}
         disabled={disabled}
         onChange={(e) => onChange(e.target.checked)}
-        className="peer h-4 w-4 cursor-pointer appearance-none rounded border border-edge-strong bg-ink transition-colors duration-150 hover:border-neutral-500 checked:border-accent checked:bg-accent checked:hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-default disabled:opacity-40"
+        className="peer h-4 w-4 cursor-pointer appearance-none rounded-[5px] border border-neutral-600 bg-panel transition-colors duration-150 hover:border-neutral-400 checked:border-accent checked:bg-accent checked:hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-default disabled:opacity-40"
       />
       <svg
         viewBox="0 0 12 12"
         aria-hidden="true"
         className="pointer-events-none absolute h-3 w-3 scale-50 opacity-0 transition-all duration-150 peer-checked:scale-100 peer-checked:opacity-100"
         fill="none"
-        stroke="#ffffff"
+        stroke="var(--on-blue)"
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -690,7 +679,7 @@ export function Avatar({
   }
   return (
     <span
-      className="flex items-center justify-center rounded-full bg-edge text-[10px] font-medium text-neutral-300"
+      className="flex items-center justify-center rounded-full bg-edge text-xs font-medium text-neutral-300"
       style={{ width: size, height: size }}
     >
       {initials(name)}
@@ -710,7 +699,7 @@ export function CompanyLogo({
   if (logoUrl) {
     return (
       <span
-        className="flex shrink-0 items-center justify-center overflow-hidden rounded bg-white shadow-[inset_0_0_0_1px_rgba(0,0,0,0.1)]"
+        className="flex shrink-0 items-center justify-center overflow-hidden rounded border border-edge bg-panel"
         style={{ width: size, height: size }}
       >
         <img
@@ -725,7 +714,7 @@ export function CompanyLogo({
   }
   return (
     <span
-      className="flex shrink-0 items-center justify-center rounded bg-edge text-[10px] font-medium text-neutral-300"
+      className="flex shrink-0 items-center justify-center rounded bg-edge text-xs font-medium text-neutral-300"
       style={{ width: size, height: size }}
     >
       {initials(name)}
@@ -743,24 +732,30 @@ export function Badge({
   className?: string;
 }) {
   const tones = {
-    neutral: "border-edge text-neutral-400",
-    green: "border-emerald-800 text-emerald-400",
-    yellow: "border-yellow-800 text-yellow-400",
-    red: "border-red-900 text-red-400",
+    neutral: "",
+    green: "bg-(--success-bg) text-(--success-ink)",
+    yellow: "bg-(--warning-bg) text-(--warning-ink)",
+    red: "bg-(--danger-bg) text-(--danger-ink)",
   }[tone];
-  return (
-    <span
-      className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] ${className ?? tones}`}
-    >
-      {children}
-    </span>
-  );
+  return <span className={`qf-badge ${className ?? tones}`}>{children}</span>;
 }
 
-export function EmptyState({ message }: { message: string }) {
+// An empty screen or panel: the tile of what will live here, one sentence and, when there is
+// something to do about it, one button.
+export function EmptyState({
+  message,
+  icon,
+  children,
+}: {
+  message: string;
+  icon?: string;
+  children?: ReactNode;
+}) {
   return (
-    <div className="flex items-center justify-center rounded-lg border border-dashed border-edge py-12 text-sm text-neutral-500">
-      {message}
+    <div className="flex flex-col items-center justify-center gap-4 px-6 py-14 text-center">
+      {icon ? <img src={icon} alt="" width={56} height={56} /> : null}
+      <p className="max-w-md text-[15px] leading-6 text-neutral-500">{message}</p>
+      {children}
     </div>
   );
 }

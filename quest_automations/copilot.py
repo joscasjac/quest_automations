@@ -685,7 +685,7 @@ RULES
 - "label" on every operation: one short line telling the person what it does, in THEIR language. Name steps by
   what they do, never by handle, and never mention handles, JSON, capabilities or schemas to the person.
 - "reply": one to three short sentences in THEIR language. THEIR language is Spanish (neutral, "usted") when they
-  wrote Spanish, English when they wrote English, and FALLBACK otherwise. Never use the em dash.
+  wrote Spanish, English when they wrote English, German (formal "Sie") when they wrote German, and FALLBACK otherwise. Never use the em dash.
 - Change only what they asked. Keep every other step exactly as it is.
 - Use only handles from the workflow. Never invent one.
 - Words like this, it, esto, este, esta mean the selected step or trigger when one is selected.
@@ -701,7 +701,7 @@ PLAN LANGUAGE
 
 
 def _prompt(w, prompt, history, selected, answered, error=None):
-	fallback = 'Spanish' if builder._lang() == 'es' else 'English'
+	fallback = builder.FALLBACK_LANGUAGES[builder._lang()]
 	knowledge = builder._knowledge(prompt + ' ' + (w.doctype() or ''), {'trigger': {'doctype': w.doctype()}} if w.doctype() else None)
 	system = ('You are the AI assistant inside Quest Automations, the automation builder of a Frappe/ERPNext business '
 		'system. The person is editing the workflow below in the visual editor. Turn their message into a short reply and '

@@ -19,7 +19,7 @@ const TITLES:Record<string,{title:string;description:string;label:string;config:
  crm_send_whatsapp:{title:__('CRM: send WhatsApp template'),description:__('Send an approved WhatsApp template. It shows in the lead’s Conversations.'),label:__('Send WhatsApp'),config:{template:'',fields:''}},
  crm_send_sms:{title:__('CRM: send SMS'),description:__('Send an SMS with the opt-out line. It shows in the lead’s Conversations.'),label:__('Send SMS'),config:{body:''}},
 };
-export const CRM_ACTION_LIBRARY=CRM_OPERATIONS.map(kind=>({kind:kind as CrmOperation,title:TITLES[kind].title,description:TITLES[kind].description,group:'CRM',icon:'record' as const}));
+export const CRM_ACTION_LIBRARY=CRM_OPERATIONS.map(kind=>({kind:kind as CrmOperation,title:TITLES[kind].title,description:TITLES[kind].description,group:'CRM',icon:kind==='crm_send_email'?'email' as const:'message' as const}));
 export function createCrmStep(operation:CrmOperation):Extract<ErpStep,{kind:'erpnext'}>{
  return {kind:'erpnext',operation,label:TITLES[operation].label,configJson:JSON.stringify(TITLES[operation].config)};
 }
@@ -38,8 +38,8 @@ function loadContext():Promise<Context|null>{
 }
 function useCrmContext(){const [ctx,setCtx]=useState<Context|null>(null);useEffect(()=>{let alive=true;loadContext().then(c=>{if(alive)setCtx(c)});return()=>{alive=false}},[]);return ctx}
 
-function Label({name,hint,children}:{name:string;hint?:string;children:ReactNode}){return <div className="space-y-1.5"><div className="text-sm font-medium text-white">{name}</div>{children}{hint&&<p className="text-xs text-neutral-500">{hint}</p>}</div>}
-function Note({children,tone='info'}:{children:ReactNode;tone?:'info'|'warn'}){return <p className={'rounded-md border px-3 py-2 text-xs leading-5 '+(tone==='warn'?'border-amber-500/30 bg-amber-500/10 text-amber-200':'border-edge bg-ink/40 text-neutral-400')}>{children}</p>}
+function Label({name,hint,children}:{name:string;hint?:string;children:ReactNode}){return <div className="space-y-1.5"><div className="text-[13px] font-medium text-white">{name}</div>{children}{hint&&<p className="text-xs text-neutral-500">{hint}</p>}</div>}
+function Note({children,tone='info'}:{children:ReactNode;tone?:'info'|'warn'}){return <p className={'rounded-md px-3 py-2 text-[13px] leading-5 '+(tone==='warn'?'bg-(--warning-bg) text-amber-200':'bg-raised text-neutral-400')}>{children}</p>}
 
 const FIELD_HINT=__('Write the person’s fields the ERPNext way, such as {{ first_name }}, or pick them from Custom values.');
 
@@ -79,7 +79,7 @@ export function CrmActionFields({step,onChange}:{step:ErpStep;onChange:(s:ErpSte
    <Label name={__('Template')} hint={__('Only templates Meta approved can start a WhatsApp conversation. Create them in the CRM: Campaigns → Templates.')}>
     <Select ariaLabel={__('WhatsApp template')} value={config.template??''} options={[{value:'',label:templates.length?__('Choose a template'):__('No approved templates yet')},...templates.map(t=>({value:t.name,label:t.label}))]} onChange={template=>{const body=(ctx?.templates??[]).find(t=>t.name===template)?.body??'';const n=new Set(body.match(/\{\{\d+\}\}/g)??[]).size;update({template,fields:Array.from({length:n},(_,i)=>i===0?'first_name':'').join(', ')})}}/>
    </Label>
-   {tpl&&<p className="whitespace-pre-wrap rounded-md border border-edge bg-ink/40 px-3 py-2 text-sm leading-6 text-neutral-300">{String(tpl.body).split(/(\{\{\d+\}\})/).map((part,i)=>/^\{\{\d+\}\}$/.test(part)?<mark key={i} className="rounded bg-glow px-1 text-accent">{part}</mark>:part)}</p>}
+   {tpl&&<p className="whitespace-pre-wrap rounded-md bg-raised px-3 py-2 text-sm leading-6 text-neutral-300">{String(tpl.body).split(/(\{\{\d+\}\})/).map((part,i)=>/^\{\{\d+\}\}$/.test(part)?<mark key={i} className="rounded-[5px] bg-glow px-1 text-accent">{part}</mark>:part)}</p>}
    {Array.from({length:blanks},(_,i)=><Label key={i} name={__('Fill {0} with',['{{'+(i+1)+'}}'])}><Select ariaLabel={__('Field for {0}',['{{'+(i+1)+'}}'])} value={chosen[i]??''} options={fieldOptions} onChange={value=>{const next=Array.from({length:blanks},(_,n)=>n===i?value:chosen[n]??'');update({fields:next.join(', ')})}}/></Label>)}
    <p className="text-xs text-neutral-500">{__('It shows in the lead’s Conversations. People who opted out of WhatsApp are skipped.')}</p>
   </div>;
@@ -101,8 +101,8 @@ export function CrmTriggerFields({trigger,onChange}:{trigger:Trigger&{kind:'crm'
    <Select ariaLabel={__('Record type')} value={trigger.doctype} options={[{value:'CRM Lead',label:__('Leads')},{value:'CRM Deal',label:__('Deals')}]} onChange={doctype=>onChange({...trigger,doctype} as Trigger)}/>
   </Label>
   <p className="text-xs text-neutral-500">{__('People join from the CRM (a lead or deal, ticked rows or a filtered list), from an agent (FAC) or the API. Someone already in this workflow is not added twice.')}</p>
-  <div className="space-y-3 rounded-md border border-edge bg-ink/30 p-3">
-   <div className="text-xs font-semibold uppercase text-neutral-500">{__('Leave the workflow')}</div>
+  <div className="space-y-3 border-t border-edge pt-4">
+   <div className="text-sm font-semibold text-white">{__('Leave the workflow')}</div>
    <label className="flex cursor-pointer items-start gap-2.5"><input type="checkbox" className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-[var(--color-accent)]" checked={exit.onReply!==false} onChange={e=>set({onReply:e.target.checked})}/><span><span className="text-white">{__('When they reply')}</span><span className="block text-xs text-neutral-500">{__('A WhatsApp, SMS or email from them ends it, even during a wait, so a person takes over.')}</span></span></label>
    <p className="text-xs text-neutral-500">{__('Always: when they unsubscribe, their email bounces, or someone takes them out from the CRM.')}</p>
    <label className="flex cursor-pointer items-start gap-2.5"><input type="checkbox" className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-[var(--color-accent)]" checked={!!exit.condition} onChange={e=>set({condition:e.target.checked?{field:'trigger.status',operator:'is',value:''}:undefined})}/><span><span className="text-white">{__('When the record matches')}</span><span className="block text-xs text-neutral-500">{__('For example: status is Qualified. Checked before every step.')}</span></span></label>
