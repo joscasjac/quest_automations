@@ -1032,9 +1032,6 @@ msgstr "Correcto"
 msgid "Failed"
 msgstr "Falló"
 
-msgid "New Workflow : {0}"
-msgstr "Nueva automatización : {0}"
-
 msgid "Outgoing webhook"
 msgstr "Webhook saliente"
 
@@ -4068,3 +4065,6 @@ msgstr "Sus automatizaciones siguen funcionando. Recargue la página para intent
 
 msgid "Reload"
 msgstr "Recargar"
+
+msgid "New workflow, {0}"
+msgstr "Nueva automatización, {0}"

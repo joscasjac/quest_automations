@@ -363,7 +363,7 @@ ES = {
 	"Running": "En ejecución",
 	"Succeeded": "Correcto",
 	"Failed": "Falló",
-	"New Workflow : {0}": "Nueva automatización : {0}",
+	"New workflow, {0}": "Nueva automatización, {0}",
 	"Outgoing webhook": "Webhook saliente",
 	"Workflow note": "Nota de la automatización",
 	"Workflow task": "Tarea de la automatización",

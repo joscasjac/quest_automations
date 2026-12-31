@@ -4303,7 +4303,8 @@ function RunStatusBadge({ status }: { status: WorkflowRun["status"] }) {
 }
 
 function createInitialWorkflowName() {
-  return __("New Workflow : {0}", [Date.now()]);
+  const when = new Date().toLocaleString(document.documentElement.lang || undefined, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  return __("New workflow, {0}", [when]);
 }
 
 function defaultTriggerFilter(entityType: EntityType): TriggerFilter {

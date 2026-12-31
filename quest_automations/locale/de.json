@@ -2557,8 +2557,8 @@
   "de": "Neuer Ablauf"
  },
  {
-  "en": "New Workflow : {0}",
-  "de": "Neuer Ablauf : {0}"
+  "en": "New workflow, {0}",
+  "de": "Neue Automatisierung, {0}"
  },
  {
   "en": "Next month",

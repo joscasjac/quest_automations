@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: quest-automations-release VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-31 16:41+0100\n"
+"POT-Creation-Date: 2026-12-31 17:25+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -1073,10 +1073,6 @@ msgstr "Erfolgreich"
 
 msgid "Failed"
 msgstr "Fehlgeschlagen"
-
-#, python-brace-format
-msgid "New Workflow : {0}"
-msgstr "Neuer Ablauf : {0}"
 
 msgid "Outgoing webhook"
 msgstr "Ausgehender Webhook"
@@ -4262,4 +4258,8 @@ msgstr "Ihre Automatisierungen laufen weiter. Laden Sie die Seite neu, um es ern
 
 msgid "Reload"
 msgstr "Neu laden"
+
+#, python-brace-format
+msgid "New workflow, {0}"
+msgstr "Neue Automatisierung, {0}"
 
