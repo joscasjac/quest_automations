@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: quest-automations-release VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-31 15:35+0100\n"
+"POT-Creation-Date: 2026-12-31 16:41+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -4253,4 +4253,13 @@ msgstr "Workflow «{0}» löschen? Seine Webhook-Endpunkte, erfassten Beispiele,
 
 msgid "People join from the CRM (a lead or deal, ticked rows or a filtered list), from an AI agent or the API. Someone already in this workflow is not added twice."
 msgstr "Personen kommen aus dem CRM hinzu (ein Lead oder Deal, angehakte Zeilen oder eine gefilterte Liste), über einen KI-Agenten oder die API. Wer schon in diesem Workflow ist, wird nicht doppelt hinzugefügt."
+
+msgid "This page could not be shown"
+msgstr "Diese Seite konnte nicht angezeigt werden"
+
+msgid "Your automations keep running. Reload to try again."
+msgstr "Ihre Automatisierungen laufen weiter. Laden Sie die Seite neu, um es erneut zu versuchen."
+
+msgid "Reload"
+msgstr "Neu laden"
 

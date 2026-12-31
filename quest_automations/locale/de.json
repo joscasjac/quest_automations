@@ -3565,6 +3565,10 @@
   "de": "Registrierungs-ID:"
  },
  {
+  "en": "Reload",
+  "de": "Neu laden"
+ },
+ {
   "en": "Remaining contact name",
   "de": "Restlicher Kontaktname"
  },
@@ -4505,6 +4509,10 @@
   "de": "Diese Nachricht wurde bereits in die Warteschlange gestellt."
  },
  {
+  "en": "This page could not be shown",
+  "de": "Diese Seite konnte nicht angezeigt werden"
+ },
+ {
   "en": "This proposal expired. Ask again.",
   "de": "Dieser Vorschlag ist abgelaufen. Fragen Sie erneut."
  },
@@ -5119,6 +5127,10 @@
  {
   "en": "You approved this message. It has been queued for delivery; this does not confirm inbox delivery.",
   "de": "Sie haben diese Nachricht genehmigt. Sie wurde zur Zustellung eingereiht; dies bestätigt nicht die Zustellung im Posteingang."
+ },
+ {
+  "en": "Your automations keep running. Reload to try again.",
+  "de": "Ihre Automatisierungen laufen weiter. Laden Sie die Seite neu, um es erneut zu versuchen."
  },
  {
   "en": "Your connections",

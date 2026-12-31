@@ -4852,7 +4852,8 @@ function eventLabel(event: RecordEvent) {
   return EVENT_OPTIONS.find((option) => option.value === event)?.label ?? event;
 }
 
-function triggerIcon(trigger: DraftTrigger): WorkflowCatalogIcon {
+function triggerIcon(trigger: DraftTriggerState): WorkflowCatalogIcon {
+  if (!trigger) return "manual"; // a draft can have no trigger yet
   if(trigger.kind==="crm")return trigger.doctype==="CRM Deal"?"deal":"contact";
   if(isReservasTrigger(trigger))return "calendar";
   if(trigger.kind==="incoming_webhook")return "go_to";

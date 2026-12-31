@@ -4059,3 +4059,12 @@ msgstr "¿Eliminar la automatización «{0}»? También se eliminan sus webhooks
 
 msgid "People join from the CRM (a lead or deal, ticked rows or a filtered list), from an AI agent or the API. Someone already in this workflow is not added twice."
 msgstr "Las personas entran desde el CRM (un cliente potencial o trato, filas marcadas o una lista filtrada), desde un agente IA o la API. Nadie que ya esté en esta automatización se agrega dos veces."
+
+msgid "This page could not be shown"
+msgstr "No se pudo mostrar esta página"
+
+msgid "Your automations keep running. Reload to try again."
+msgstr "Sus automatizaciones siguen funcionando. Recargue la página para intentarlo de nuevo."
+
+msgid "Reload"
+msgstr "Recargar"
