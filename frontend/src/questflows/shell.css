@@ -22,6 +22,12 @@ body {
   font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
 }
+/* A scrolling area holds what is inside it. Without this, text kept for screen readers (.sr-only is
+   position: absolute) is placed on the whole page, which then scrolls past the app into blank space.
+   :where() weighs nothing, so absolute, fixed and sticky areas stay as they are. */
+:where(.overflow-y-auto, .overflow-auto, .overflow-y-scroll) {
+  position: relative;
+}
 ::selection {
   background: color-mix(in srgb, var(--accent-mark) 22%, transparent);
 }

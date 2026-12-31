@@ -96,7 +96,8 @@
     {
       "fieldname": "published_definition",
       "label": "Published definition",
-      "fieldtype": "Long Text",
+      "fieldtype": "Code",
+      "options": "JSON",
       "read_only": 1,
       "hidden": 1
     }

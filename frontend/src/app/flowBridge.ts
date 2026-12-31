@@ -1,12 +1,21 @@
-// The link to Frappe Flow (the app qf_flow), which replaces the AI sidebar where it is installed.
+// The link to Frappe Flow (the app qf_flow), the AI chat beside every page. Without it on the page
+// (qf_flow is not installed) the editor has no AI button.
 //
 // While the editor is open, the workflow as it is right now (unsaved edits included), whether it has
 // unsaved changes and the selected trigger or step go to qf_flow (qf_flow.editor.push), so Flow can
 // read "this workflow" and "this step". Flow's proposals come back through the side panel, which
 // applies them with window.qfFlowEditor: AI steps are prepared first (quest_automations.copilot.prepare),
-// then the editor's own apply, like the sidebar did; Undo puts the workflow back as it was.
+// then the editor's own apply; Undo puts the workflow back as it was.
 import { useEffect, useRef } from "react";
-import type { CopilotContext, CopilotWorkflow } from "./Copilot";
+
+export type FlowWorkflow = { name: string; description?: string; triggers: any[]; steps: any[] };
+export type FlowContext = {
+  key: string; // the workflow id, or "new"
+  get: () => FlowWorkflow;
+  selected: { type: string; index?: number; stepIndex?: number };
+  selectedLabel: string | null;
+  apply: (proposal: FlowWorkflow) => void;
+};
 
 export const flowAvailable = () => !!document.querySelector('script[src*="flow_launcher"]');
 
@@ -23,7 +32,7 @@ function post(method: string, args: Record<string, unknown>) {
 }
 
 /** Keep Flow linked to the editor while it is mounted. `ctx` changes every render; the latest is used. */
-export function useFlowLink(ctx: CopilotContext, dirty: boolean) {
+export function useFlowLink(ctx: FlowContext, dirty: boolean) {
   const latest = useRef({ ctx, dirty });
   latest.current = { ctx, dirty };
   useEffect(() => {
@@ -31,7 +40,7 @@ export function useFlowLink(ctx: CopilotContext, dirty: boolean) {
     let last: string | null = null;
     let lastAt = 0;
     let missing = false;
-    const before = new Map<string, CopilotWorkflow>();
+    const before = new Map<string, FlowWorkflow>();
     const push = () => {
       if (missing) return;
       const { ctx, dirty } = latest.current;
@@ -48,7 +57,7 @@ export function useFlowLink(ctx: CopilotContext, dirty: boolean) {
     (window as any).qfFlowEditor = {
       app: "automations",
       target: () => latest.current.ctx.key,
-      apply: async (proposal: CopilotWorkflow, card: { id: string; token?: string }) => {
+      apply: async (proposal: FlowWorkflow, card: { id: string; token?: string }) => {
         const r = await post("quest_automations.copilot.prepare", { token: card.token ?? null });
         if (!r.ok) {
           const data = await r.json().catch(() => ({}));

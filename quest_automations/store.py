@@ -34,11 +34,16 @@ def ensure_indexes():
     frappe.db.add_index(TYPE,['kind','status','due'],'kind_status_due')
     frappe.db.add_index(TYPE,['parent_record','kind'],'parent_kind')
 def encode(v):return json.dumps(json.loads(frappe.as_json(v)),allow_nan=False,separators=(',',':'))
+class DamagedRecord(DefinitionError):
+    """A stored record that is no longer JSON. One of them must never stop the others."""
+def decode(name,payload):
+    try:return json.loads(payload)
+    except (TypeError,ValueError):raise DamagedRecord('Record '+name+' could not be read') from None
 def identity(*parts):return hashlib.sha256(encode(parts).encode()).hexdigest()
 def load(name,lock=False):
     if lock:frappe.db.sql('select name from `tabAutomation Record` where name=%s for update',(name,))
     if not frappe.db.exists(TYPE,name):raise KeyError('Record not found')
-    return json.loads(frappe.db.get_value(TYPE,name,'payload',for_update=lock))
+    return decode(name,frappe.db.get_value(TYPE,name,'payload',for_update=lock))
 def put(name,kind,value,parent=None):
     fields={'payload':encode(value),'kind':kind,'parent_record':parent,'status':value.get('status'),'due':value.get('due',0)}
     if frappe.db.exists(TYPE,name):frappe.db.set_value(TYPE,name,fields,update_modified=True)
@@ -53,7 +58,12 @@ class Store:
         row=load(name)
         if row.get('_kind')!='Workflow':raise KeyError('Workflow not found')
         return {**row,'recentRuns':[{'status':r['status']} for r in self.runs(name)]}
-    def list(self):return [self.workflow(n) for n in names('Workflow')]
+    def list(self):
+        out=[]
+        for n in names('Workflow'):
+            try:out.append(self.workflow(n))
+            except DamagedRecord:frappe.log_error(title='Automation could not be read',message='Automation Record '+n)
+        return out
     def save(self,draft,identifier=None,revision=None):
         if not isinstance(draft,dict) or not draft.get('name'):raise DefinitionError('Draft needs a name')
         check_author(draft)
@@ -90,7 +100,7 @@ class Store:
     def _cleanup_triggers(self,row,removed):
         # Completed run history remains an audit trail; pending work is canceled.
         for name in names('Run',{'parent_record':row['id']},limit=0):
-            run=load(name)
+            run=self.run(name)
             if run.get('trigger_id') not in removed:continue
             if run['status']=='running':raise DefinitionError('This trigger is running. Wait for it to finish before deleting.')
             if run['status'] in ('queued','waiting'):
@@ -153,7 +163,7 @@ class Store:
         run_id=identity('run',identifier,event_key)
         existing = frappe.db.get_value(TYPE,run_id,'payload',for_update=True)
         if existing:
-            return json.loads(existing)
+            return self.run(run_id)
         run={'id':run_id,'workflow_id':identifier,'version':row['version'],'definition':row['published'],'input':payload,'outputs':{},'logs':[],'cursor':0,'status':'queued','due':time.time(),'created':time.time(),'event_key':event_key,'trigger_id':t['id'] if t else None,'run_as':row['run_as'],'ancestry':ancestry}
         put(run_id,'Run',run,identifier);return run
     def enroll(self,identifier,doctype,name,payload,trigger_id=None,enrolled_by=None):
@@ -165,7 +175,7 @@ class Store:
         if not matches:raise DefinitionError('This workflow does not take '+doctype+' from the CRM')
         trigger=matches[0]
         for active in names('Run',{'parent_record':identifier,'status':['in',list(ACTIVE)]},limit=0):
-            current=load(active)
+            current=self.run(active)
             if current.get('input',{}).get('doctype')==doctype and current['input'].get('name')==name:
                 return {**current,'already':True}
         now=time.time();event_key=trigger['id']+':crm:'+doctype+':'+name+':'+repr(now)
@@ -180,16 +190,31 @@ class Store:
         from .core.extensions import finished
         finished(run);return run
     def run(self,identifier):
-        if frappe.db.get_value(TYPE,identifier,'kind')!='Run':raise KeyError('Run not found')
-        return load(identifier)
+        row=frappe.db.get_value(TYPE,identifier,['kind','parent_record','payload','due'],as_dict=True)
+        if not row or row.kind!='Run':raise KeyError('Run not found')
+        try:return decode(identifier,row.payload)
+        except DamagedRecord:
+            return {'id':identifier,'workflow_id':row.parent_record,'version':0,'definition':{'name':'','triggers':[],'steps':[]},'input':{},'outputs':{},'logs':[],'cursor':0,'status':'needs_attention','due':row.due,'created':row.due,'event_key':'','trigger_id':None,'ancestry':[],'damaged':True,'error':'This run could not be read, so it did not run.'}
     def runs(self,workflow_id):return [self.run(n) for n in names('Run',{'parent_record':workflow_id},limit=100)]
     def claim(self):
-        rows=frappe.db.sql("select name from `tabAutomation Record` where kind='Run' and status in ('queued','waiting') and due<=%s order by due limit 1 for update skip locked",(time.time(),))
-        if not rows:return None
-        run=self.run(rows[0][0]);run.update(status='running',claimed_at=time.time());put(run['id'],'Run',run,run['workflow_id']);frappe.db.commit();return run
+        while True:
+            rows=frappe.db.sql("select name from `tabAutomation Record` where kind='Run' and status in ('queued','waiting') and due<=%s order by due limit 1 for update skip locked",(time.time(),))
+            if not rows:return None
+            run=self.run(rows[0][0])
+            if run.get('damaged'):self.set_aside(run);continue
+            run.update(status='running',claimed_at=time.time());put(run['id'],'Run',run,run['workflow_id']);frappe.db.commit();return run
+    def set_aside(self,run):
+        """A run that can't be read stops here, stored as it was, and the runs behind it still go out."""
+        frappe.db.set_value(TYPE,run['id'],'status','needs_attention');frappe.db.commit()
+        frappe.log_error(title='Automation run could not be read',message='Automation Record '+run['id'])
     def checkpoint(self,run,status,delay=0,error=None):
         run.update(status=status,due=time.time()+delay,error=error,claimed_at=time.time());put(run['id'],'Run',run,run['workflow_id']);frappe.db.commit()
-    def versions(self,identifier):return [load(n) for n in names('Version',{'parent_record':identifier},limit=100)]
+    def versions(self,identifier):
+        out=[]
+        for n in names('Version',{'parent_record':identifier},limit=100):
+            try:out.append(load(n))
+            except DamagedRecord:pass
+        return out
     def record_preview(self,identifier,payload,result):
         row=self.workflow(identifier);run_id=str(uuid.uuid4());now=time.time();run={'id':run_id,'workflow_id':identifier,'version':row['revision'],'definition':row['draft'],'input':payload,'outputs':result.get('outputs',{}),'logs':result.get('steps',[]),'cursor':0,'status':result.get('status','succeeded'),'due':now,'created':now,'error':result.get('error'),'trigger_id':'Preview'};put(run_id,'Run',run,identifier);return run
     def enqueue_schedules(self):

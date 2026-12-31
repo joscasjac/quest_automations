@@ -9,6 +9,7 @@ import icon from './questflows/icons/automations.svg';
 import {request} from './adapter/api';
 import {__,loadTranslations} from './lib/i18n';
 import './index.css';
+import './questflows/dialog.js';
 function Appearance(){
  const [theme,setTheme]=useState<'light'|'dark'>(()=>{
   try{return localStorage.getItem('quest-automations-theme')==='dark'?'dark':'light'}catch{return 'light'}

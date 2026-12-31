@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: quest-automations-release VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-28 18:58+0100\n"
+"POT-Creation-Date: 2026-12-31 15:35+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -18,8 +18,8 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-msgid "AI assistant"
-msgstr "KI-Assistent"
+msgid "Open Flow"
+msgstr "Flow öffnen"
 
 msgid "Working on"
 msgstr "Arbeit an"
@@ -27,51 +27,11 @@ msgstr "Arbeit an"
 msgid "this workflow"
 msgstr "diesem Ablauf"
 
-msgid "New conversation"
-msgstr "Neue Unterhaltung"
-
-msgid "Close (Esc)"
-msgstr "Schließen (Esc)"
-
 msgid "Close"
 msgstr "Schließen"
 
-msgid "Conversation with the AI assistant"
-msgstr "Unterhaltung mit dem KI-Assistenten"
-
-msgid "The assistant uses your AI models. No model is available to you yet."
-msgstr "Der Assistent verwendet Ihre KI-Modelle. Für Sie ist noch kein Modell verfügbar."
-
-msgid "The assistant needs FAC Model Bridge. Ask your administrator to install it."
-msgstr "Der Assistent benötigt FAC Model Bridge. Bitten Sie Ihren Administrator, es zu installieren."
-
 msgid "Open AI Command Center"
 msgstr "KI-Zentrale öffnen"
-
-msgid "Describe it and I will build it"
-msgstr "Beschreiben Sie es, und ich baue es"
-
-msgid "Ask for any change to this workflow"
-msgstr "Bitten Sie um jede Änderung an diesem Ablauf"
-
-msgid "Triggers, steps, wording, waits, conditions. You see the list of changes first, and one click on Undo takes the whole thing back. Nothing is saved until you press Save."
-msgstr "Auslöser, Schritte, Formulierungen, Wartezeiten, Bedingungen. Sie sehen zuerst die Liste der Änderungen, und ein Klick auf „Rückgängig“ nimmt alles zurück. Nichts wird gespeichert, bis Sie auf „Speichern“ klicken."
-
-msgid "Stopped, nothing changed"
-msgstr "Gestoppt, nichts wurde geändert"
-
-msgid "A newer request replaced this question"
-msgstr "Eine neuere Anfrage hat diese Frage ersetzt"
-
-#, python-brace-format
-msgid "Apply ({0})"
-msgstr "Anwenden ({0})"
-
-msgid "Discard"
-msgstr "Verwerfen"
-
-msgid "The workflow changed since this was proposed. Ask again."
-msgstr "Der Ablauf hat sich seit diesem Vorschlag geändert. Fragen Sie erneut."
 
 #, python-brace-format
 msgid "Applied ({0})"
@@ -80,71 +40,11 @@ msgstr "Angewendet ({0})"
 msgid "Undo"
 msgstr "Rückgängig"
 
-msgid "Press Save to keep it."
-msgstr "Klicken Sie auf „Speichern“, um es zu behalten."
-
-msgid "Discarded, nothing changed"
-msgstr "Verworfen, nichts wurde geändert"
-
-msgid "Undone, the workflow is back as it was"
-msgstr "Rückgängig gemacht, der Ablauf ist wieder wie zuvor"
-
-msgid "A newer request replaced this proposal, nothing changed"
-msgstr "Eine neuere Anfrage hat diesen Vorschlag ersetzt, nichts wurde geändert"
-
-msgid "From an earlier visit, nothing changed"
-msgstr "Von einem früheren Besuch, nichts wurde geändert"
-
 msgid "Cancel"
 msgstr "Abbrechen"
 
-msgid "Message to the AI assistant"
-msgstr "Nachricht an den KI-Assistenten"
-
-msgid "Send (Enter)"
-msgstr "Senden (Eingabe)"
-
-msgid "Type your answer…"
-msgstr "Geben Sie Ihre Antwort ein…"
-
-msgid "What should change here?"
-msgstr "Was soll sich hier ändern?"
-
-msgid "Describe the automation you want…"
-msgstr "Beschreiben Sie die gewünschte Automatisierung…"
-
-msgid "Ask for any change to this workflow…"
-msgstr "Bitten Sie um jede Änderung an diesem Ablauf…"
-
 msgid "Something went wrong. Try again."
 msgstr "Etwas ist schiefgelaufen. Versuchen Sie es erneut."
-
-msgid "The AI took too long. Try again."
-msgstr "Die KI hat zu lange gebraucht. Versuchen Sie es erneut."
-
-msgid "Reading the workflow…"
-msgstr "Ablauf wird gelesen…"
-
-msgid "When a new lead comes in, create a call task for its owner"
-msgstr "Wenn ein neuer Interessent eingeht, eine Anrufaufgabe für den Verantwortlichen erstellen"
-
-msgid "Every Monday, remind me of deals with no activity"
-msgstr "Jeden Montag an Deals ohne Aktivität erinnern"
-
-msgid "When a booking is completed, have the AI summarize the notes"
-msgstr "Wenn eine Buchung abgeschlossen ist, die Notizen von der KI zusammenfassen lassen"
-
-msgid "Explain what this workflow does"
-msgstr "Erklären, was dieser Ablauf tut"
-
-msgid "Add a reminder one day later"
-msgstr "Eine Erinnerung einen Tag später hinzufügen"
-
-msgid "Notify me when it finishes"
-msgstr "Mich benachrichtigen, wenn er fertig ist"
-
-msgid "Make the messages friendlier"
-msgstr "Die Nachrichten freundlicher formulieren"
 
 msgid "Model"
 msgstr "Modell"
@@ -153,14 +53,8 @@ msgstr "Modell"
 msgid "Model: {0}"
 msgstr "Modell: {0}"
 
-msgid "Use the default model"
-msgstr "Standardmodell verwenden"
-
 msgid "Thinking"
 msgstr "Denken"
-
-msgid "Could not switch models. Try again."
-msgstr "Das Modell konnte nicht gewechselt werden. Versuchen Sie es erneut."
 
 msgid "Default"
 msgstr "Standard"
@@ -185,27 +79,6 @@ msgstr "Für alle freigegeben"
 
 msgid "Your connections"
 msgstr "Ihre Verbindungen"
-
-msgid "Choose a model that is available to you."
-msgstr "Wählen Sie ein Modell, das Ihnen zur Verfügung steht."
-
-msgid "This model does not offer that thinking level."
-msgstr "Dieses Modell bietet diese Denkstufe nicht."
-
-msgid "Choose an AI model in the AI Command Center (/ai) first."
-msgstr "Wählen Sie zuerst ein KI-Modell in der KI-Zentrale (/ai)."
-
-msgid "Your model provider says the usage limit is reached. Try again later or pick another model."
-msgstr "Ihr Modellanbieter meldet, dass das Nutzungslimit erreicht ist. Versuchen Sie es später erneut oder wählen Sie ein anderes Modell."
-
-msgid "Your model provider rejected the connection. Reconnect it in the AI Command Center (/ai)."
-msgstr "Ihr Modellanbieter hat die Verbindung abgelehnt. Verbinden Sie sie in der KI-Zentrale (/ai) erneut."
-
-msgid "Your model provider did not answer. Wait a minute and try again."
-msgstr "Ihr Modellanbieter hat nicht geantwortet. Warten Sie eine Minute und versuchen Sie es erneut."
-
-msgid "The AI returned an unreadable answer. Try rephrasing."
-msgstr "Die KI hat eine unlesbare Antwort zurückgegeben. Formulieren Sie es anders."
 
 #, python-brace-format
 msgid "Added {0} steps"
@@ -249,33 +122,9 @@ msgstr "In {0} umbenannt"
 msgid "Changed the description"
 msgstr "Die Beschreibung geändert"
 
-msgid "Type a request first."
-msgstr "Geben Sie zuerst eine Anfrage ein."
-
-msgid "That message is too long. Keep it under 4,000 characters."
-msgstr "Diese Nachricht ist zu lang. Halten Sie sie unter 4.000 Zeichen."
-
-msgid "Writing…"
-msgstr "Wird geschrieben…"
-
-msgid "Thinking…"
-msgstr "Denkt nach…"
-
-msgid "Fixing the changes…"
-msgstr "Änderungen werden korrigiert…"
-
-msgid "Checking the changes…"
-msgstr "Änderungen werden geprüft…"
-
 #, python-brace-format
 msgid "Not done: {0}"
 msgstr "Nicht erledigt: {0}"
-
-msgid "Waiting for the AI…"
-msgstr "Warten auf die KI…"
-
-msgid "This answer expired. Ask again."
-msgstr "Diese Antwort ist abgelaufen. Fragen Sie erneut."
 
 msgid "This proposal expired. Ask again."
 msgstr "Dieser Vorschlag ist abgelaufen. Fragen Sie erneut."
@@ -816,10 +665,6 @@ msgstr "Diesen Ablauf und alle zugehörigen gespeicherten Automatisierungsdatens
 
 msgid "Delete workflow"
 msgstr "Ablauf löschen"
-
-#, python-brace-format
-msgid "Delete the workflow «{0}» with its webhook endpoints, captured samples, schedules, versions and run history? This cannot be undone."
-msgstr "Den Ablauf „{0}“ mit seinen Webhook-Endpunkten, erfassten Beispielen, Zeitplänen, Versionen und dem Ausführungsverlauf löschen? Dies kann nicht rückgängig gemacht werden."
 
 #, python-brace-format
 msgid "Delete the workflow «{0}»"
@@ -2006,9 +1851,6 @@ msgstr "Interessenten"
 
 msgid "Deals"
 msgstr "Deals"
-
-msgid "People join from the CRM (a lead or deal, ticked rows or a filtered list), from an agent (FAC) or the API. Someone already in this workflow is not added twice."
-msgstr "Personen kommen aus dem CRM (ein Interessent oder Deal, markierte Zeilen oder eine gefilterte Liste), von einem Agenten (FAC) oder über die API in den Ablauf. Wer bereits in diesem Ablauf ist, wird nicht doppelt hinzugefügt."
 
 msgid "Leave the workflow"
 msgstr "Den Ablauf verlassen"
@@ -4321,10 +4163,6 @@ msgstr "commercial_proposal"
 msgid "no_follow_up"
 msgstr "no_follow_up"
 
-msgctxt "Thinking level"
-msgid "Light"
-msgstr "Leicht"
-
 msgid "Uses the capability's Model Connection, or the default model from the AI Command Center (/ai). Map only the data this job needs. New published instructions apply to future runs."
 msgstr "Verwendet die Modellverbindung der Funktion oder das Standardmodell aus der KI-Zentrale (/ai). Ordnen Sie nur die Daten zu, die diese Aufgabe benötigt. Neue veröffentlichte Anweisungen gelten für künftige Ausführungen."
 
@@ -4385,11 +4223,34 @@ msgstr "Auswählen"
 msgid "Every day"
 msgstr "Jeden Tag"
 
+#, python-brace-format
 msgid "Every {0} days"
 msgstr "Alle {0} Tage"
 
 msgid "Every hour"
 msgstr "Jede Stunde"
 
+#, python-brace-format
 msgid "Every {0} hours"
 msgstr "Alle {0} Stunden"
+
+msgctxt "Thinking level"
+msgid "Light"
+msgstr "Leicht"
+
+msgid "Remove"
+msgstr "Entfernen"
+
+msgid "Discard"
+msgstr "Verwerfen"
+
+msgid "When a booking is completed, have the AI summarize the notes"
+msgstr "Wenn eine Buchung abgeschlossen ist, die Notizen von der KI zusammenfassen lassen"
+
+#, python-brace-format
+msgid "Delete the workflow «{0}»? Its webhook endpoints, captured samples, schedules, versions and run history are deleted too. This cannot be undone."
+msgstr "Workflow «{0}» löschen? Seine Webhook-Endpunkte, erfassten Beispiele, Zeitpläne, Versionen und der Ausführungsverlauf werden ebenfalls gelöscht. Das lässt sich nicht rückgängig machen."
+
+msgid "People join from the CRM (a lead or deal, ticked rows or a filtered list), from an AI agent or the API. Someone already in this workflow is not added twice."
+msgstr "Personen kommen aus dem CRM hinzu (ein Lead oder Deal, angehakte Zeilen oder eine gefilterte Liste), über einen KI-Agenten oder die API. Wer schon in diesem Workflow ist, wird nicht doppelt hinzugefügt."
+

@@ -1,25 +1,19 @@
-"""The AI sidebar in the workflow editor, a copilot for the workflow on screen.
+"""What Flow, the AI chat, needs to work on the workflow in the editor (qf_flow/editor.py).
 
-One turn is the person's message plus the workflow exactly as the editor holds it, unsaved
-edits included. The model answers with a short reply and a list of typed operations. Every
-operation is checked here and simulated on a copy of the workflow, and what comes back is the
-workflow it would produce. The editor applies that in one step, so one Undo takes the whole
-turn back. Nothing is saved here.
+The person asks Flow, which reads the workflow exactly as the editor holds it, unsaved edits
+included, and answers with a list of typed operations. Every operation is checked here and
+simulated on a copy of the workflow, and what comes back is the workflow it would produce. The
+editor applies that in one step once the person approves it, so one Undo takes the whole change
+back. Nothing is saved here.
 
 The model never writes workflow JSON. New triggers and steps are written in the builder's plan
 language (builder.PLAN_GUIDE) and compiled by builder.Compiler, so they get the same checks,
 the same "AI text goes to a person first" rule and the same AI steps as the Build with AI page.
-Existing steps get stable handles (s1, s2…) for this turn, and references between steps are
-renumbered when steps move, so an earlier AI result keeps reaching the steps that use it.
-
-Model calls go through FAC Model Bridge. The person picks the model (and its effort) in the
-sidebar; otherwise the app's default model answers. Turns run as background jobs (the "ai"
-queue when the bench has one, else "long") because production cuts HTTP requests at 120s; the
-browser polls for the result and sees the reply as it streams when the provider streams."""
+Existing steps get stable handles (s1, s2…), and references between steps are renumbered when
+steps move, so an earlier AI result keeps reaching the steps that use it."""
 import copy
 import json
 import re
-import time
 
 import frappe
 from frappe import _
@@ -28,161 +22,12 @@ from . import builder
 from .core.definition import DefinitionError
 
 MAX_OPS = 20
-HISTORY_TURNS = 10
 CACHE_TTL = 1800
-PREF_MODEL = 'quest_automations_copilot_model'
-PREF_EFFORT = 'quest_automations_copilot_effort'
 REF = re.compile(r'(steps\.step_)(\d+)')
-TRANSIENT = (None, 500, 502, 503, 504, 529)
 
 
 class OpError(DefinitionError):
 	"""An operation can't be applied; the message goes back to the model or to the person."""
-
-
-# ------------------------------------------------------------------ models
-
-
-def _bridge():
-	try:
-		return 'fac_model_bridge' in frappe.get_installed_apps() and bool(frappe.db.exists('DocType', 'Model Connection'))
-	except Exception:
-		return False
-
-
-def _choices():
-	if not _bridge() or frappe.session.user == 'Guest':
-		return []
-	from fac_model_bridge.choices import available_choices
-
-	try:
-		return available_choices()
-	except frappe.PermissionError:
-		frappe.clear_last_message()
-		return []
-
-
-def _app_default():
-	"""The app's default model (Quest ChatGPT Connection), else the site's (Model Bridge Settings)."""
-	name = None
-	settings = 'Quest ChatGPT Connection'
-	try:
-		if frappe.db.exists('DocType', settings) and frappe.get_meta(settings).has_field('model_connection'):
-			name = frappe.db.get_single_value(settings, 'model_connection')
-		if not name:
-			from fac_model_bridge.connections import default_connection
-
-			name = default_connection()
-	except Exception:
-		name = None
-	return name
-
-
-def _pick(choices=None):
-	"""(the choice that answers, the one the person pinned or '')."""
-	choices = _choices() if choices is None else choices
-	by_name = {c['name']: c for c in choices}
-	pinned = frappe.defaults.get_user_default(PREF_MODEL) or ''
-	if pinned not in by_name:
-		pinned = ''
-	for name in (pinned, _app_default()):
-		if name and name in by_name:
-			return by_name[name], pinned
-	return (choices[0] if choices else None), pinned
-
-
-def _effort(choice):
-	effort = frappe.defaults.get_user_default(PREF_EFFORT) or 'default'
-	return effort if choice and effort in (choice.get('reasoning_efforts') or []) else 'default'
-
-
-def _public(choice):
-	keys = ('name', 'label', 'model', 'provider', 'reasoning_efforts', 'tier')
-	return {k: choice.get(k) for k in keys} if choice else None
-
-
-@frappe.whitelist(methods=['GET'])
-def status():
-	"""What the sidebar shows about its model. Never returns a credential."""
-	builder._guard()
-	choices = _choices()
-	active, pinned = _pick(choices)
-	return {
-		'configured': active is not None,
-		'bridge_installed': _bridge(),
-		'setup_url': '/ai',
-		'models': [_public(c) for c in choices],
-		'selected': pinned,
-		'active': _public(active),
-		'effort': _effort(active),
-		'lang': builder._lang(),
-	}
-
-
-@frappe.whitelist(methods=['POST'])
-def set_model(connection='', reasoning_effort='default'):
-	"""Change only this person's sidebar model, never a connection or its credentials."""
-	builder._guard()
-	name = str(connection or '')
-	choices = _choices()
-	if name and name not in {c['name'] for c in choices}:
-		frappe.throw(_('Choose a model that is available to you.'), frappe.PermissionError)
-	frappe.defaults.set_user_default(PREF_MODEL, name)
-	active, _pinned = _pick(choices)
-	effort = str(reasoning_effort or 'default')
-	if effort != 'default' and effort not in ((active or {}).get('reasoning_efforts') or []):
-		frappe.throw(_('This model does not offer that thinking level.'))
-	frappe.defaults.set_user_default(PREF_EFFORT, effort)
-	return status()
-
-
-def _ask(system, user, on_text=None):
-	"""One JSON object from the person's model."""
-	from fac_model_bridge.choices import resolve_choice
-	from fac_model_bridge.connections import credentials
-	from fac_model_bridge.providers import ProviderError, request_completion
-	from fac_model_bridge.usage import source as usage_source
-
-	choice, _pinned = _pick()
-	if not choice:
-		raise DefinitionError(_('Choose an AI model in the AI Command Center (/ai) first.'))
-	effort = _effort(choice)
-	conn = resolve_choice(choice['name'])  # the bridge's own access rules
-	messages = [{'role': 'system', 'content': system}, {'role': 'user', 'content': user}]
-	problem = None
-	for wait in (1.5, 4.0, None):
-		try:
-			with usage_source('Quest Automations: AI sidebar'):
-				token, account_id = credentials(conn.name)
-				reply = request_completion(conn.provider, conn.model, token, messages, [],
-					subscription=conn.authentication == 'Subscription', account_id=account_id,
-					on_text=on_text, reasoning_effort=None if effort == 'default' else effort)
-			break
-		except ProviderError as error:
-			problem = error
-			if error.status in TRANSIENT and wait:
-				time.sleep(wait)
-				continue
-			if error.status == 429:
-				raise DefinitionError(_('Your model provider says the usage limit is reached. Try again later or pick another model.')) from None
-			if error.status in (401, 403):
-				raise DefinitionError(_('Your model provider rejected the connection. Reconnect it in the AI Command Center (/ai).')) from None
-			raise DefinitionError(_('Your model provider did not answer. Wait a minute and try again.')) from None
-		except Exception as error:
-			if error.__class__.__name__ == 'UsageLimitReached':
-				raise DefinitionError(str(error)[:300]) from None
-			raise
-	else:
-		raise DefinitionError(_('Your model provider did not answer. Wait a minute and try again.')) from problem
-	text = (reply.text or '').strip()
-	start, end = text.find('{'), text.rfind('}')
-	try:
-		value = json.loads(text[start:end + 1])
-	except ValueError:
-		raise DefinitionError(_('The AI returned an unreadable answer. Try rephrasing.')) from None
-	if not isinstance(value, dict):
-		raise DefinitionError(_('The AI returned an unreadable answer. Try rephrasing.'))
-	return value
 
 
 # ------------------------------------------------------------------ the workflow on screen
@@ -652,11 +497,10 @@ OPERATIONS = {
 	'remove_trigger': _op_remove_trigger,
 	'rename': _op_rename,
 	'describe': _op_describe,
-	'explain': lambda turn, op: None,
 }
 
 
-# ------------------------------------------------------------------ prompt
+# ------------------------------------------------------------------ what the model reads
 
 
 def _vocabulary():
@@ -676,7 +520,6 @@ GUIDE = '''OPERATIONS (use only these; each is a JSON object with "op" and "labe
 - {"op":"add_trigger","trigger":{<plan trigger>}}  Another way to start it, same record type.
 - {"op":"remove_trigger","trigger_handle":"t2"}
 - {"op":"rename","name":"..."}   {"op":"describe","description":"..."}
-- {"op":"explain"}  They asked a question about the workflow, not for a change: answer it in "reply".
 
 Steps and triggers are written in the PLAN language below. In plan text, {{record.<field>}} is the record
 that started the workflow, and an existing AI step's results are {{<its handle>.<result>}} (only steps before it).
@@ -684,47 +527,15 @@ that started the workflow, and an existing AI step's results are {{<its handle>.
 RULES
 - "label" on every operation: one short line telling the person what it does, in THEIR language. Name steps by
   what they do, never by handle, and never mention handles, JSON, capabilities or schemas to the person.
-- "reply": one to three short sentences in THEIR language. THEIR language is Spanish (neutral, "usted") when they
+- THEIR language is Spanish (neutral, "usted") when they
   wrote Spanish, English when they wrote English, German (formal "Sie") when they wrote German, and FALLBACK otherwise. Never use the em dash.
 - Change only what they asked. Keep every other step exactly as it is.
 - Use only handles from the workflow. Never invent one.
 - Words like this, it, esto, este, esta mean the selected step or trigger when one is selected.
-- When the message is ambiguous in a way that changes the result, return instead
-  {"clarify":"<one short question in their language>","options":["<2 to 4 short answers>"]}.
-- A greeting or thanks needs no operations: an empty list and a reply.
-- Add 2 or 3 "suggestions": short next requests, in their language, that would genuinely improve THIS workflow.
-
-Respond with ONLY JSON: {"reply":"...","operations":[...],"suggestions":[...]}
+- When the message is ambiguous in a way that changes the result, ask one short question first.
 
 PLAN LANGUAGE
 '''
-
-
-def _prompt(w, prompt, history, selected, answered, error=None):
-	fallback = builder.FALLBACK_LANGUAGES[builder._lang()]
-	knowledge = builder._knowledge(prompt + ' ' + (w.doctype() or ''), {'trigger': {'doctype': w.doctype()}} if w.doctype() else None)
-	system = ('You are the AI assistant inside Quest Automations, the automation builder of a Frappe/ERPNext business '
-		'system. The person is editing the workflow below in the visual editor. Turn their message into a short reply and '
-		'a list of operations that the editor applies once they confirm.\n\n' + GUIDE.replace('FALLBACK', fallback) + _vocabulary())
-	focus = ''
-	if selected:
-		focus = 'The person has selected %s. ' % selected
-	message = {
-		'today': frappe.utils.nowdate(),
-		'workflow': w.digest(),
-		'what_you_can_use': knowledge,
-	}
-	text = json.dumps(message, ensure_ascii=False, default=str)
-	if history:
-		text += '\n\nConversation so far:\n' + '\n'.join('%s: %s' % (h.get('role', 'user'), str(h.get('text', ''))[:400]) for h in history)
-	if focus:
-		text += '\n\n' + focus + 'Change only it unless they clearly mean the whole workflow.'
-	if answered:
-		text += '\n\nThe person has just answered your question. Act on it now and do not ask again.'
-	text += '\n\nMessage: ' + prompt
-	if error:
-		text += '\n\nYour last operations could not be used: ' + error + ' Fix them and answer again with the whole list.'
-	return system, text
 
 
 def _selected(w, raw):
@@ -745,7 +556,7 @@ def _selected(w, raw):
 	return None
 
 
-# ------------------------------------------------------------------ one turn
+# ------------------------------------------------------------------ one change
 
 
 def _simulate(raw, plan):
@@ -780,156 +591,32 @@ def _simulate(raw, plan):
 	return turn, first
 
 
-def run_turn(prompt, workflow, history=None, selected=None, answered=False, progress=None):
-	progress = progress or (lambda **kw: None)
-	prompt = str(prompt or '').strip()
-	if not prompt:
-		raise DefinitionError(_('Type a request first.'))
-	if len(prompt) > 4000:
-		raise DefinitionError(_('That message is too long. Keep it under 4,000 characters.'))
-	raw = frappe.parse_json(workflow) if isinstance(workflow, str) else (workflow or {})
+def propose(workflow, operations):
+	"""What these operations would make of the workflow on screen: {changes, notes, proposal, token}, or
+	{changes: [], notes, error} when nothing would change."""
+	raw = workflow or {}
 	before = Workflow(raw)
-	history = [h for h in (frappe.parse_json(history or '[]') or []) if isinstance(h, dict)][-HISTORY_TURNS:]
-	answered = frappe.parse_json(answered) if isinstance(answered, str) else bool(answered)
-	focus = _selected(before, selected)
-
-	streamed = {'text': '', 'at': 0.0}
-
-	def on_text(chunk):
-		streamed['text'] += chunk or ''
-		now = time.monotonic()
-		if now - streamed['at'] > 0.35:
-			streamed['at'] = now
-			partial = _partial_reply(streamed['text'])
-			if partial:
-				progress(stage=_('Writing…'), partial=partial)
-
-	error = None
-	for attempt in range(2):
-		progress(stage=_('Thinking…') if not attempt else _('Fixing the changes…'))
-		system, user = _prompt(before, prompt, history, focus, answered, error)
-		streamed['text'] = ''
-		plan = _ask(system, user, on_text)
-		if plan.get('clarify') and not answered:
-			return {'clarify': _plain(plan['clarify'], 300),
-				'options': [_plain(o, 80) for o in plan.get('options') or [] if isinstance(o, str)][:4]}
-		progress(stage=_('Checking the changes…'), partial=_plain(plan.get('reply'), 600))
-		turn, error = _simulate(raw, plan)
-		if not error:
-			break
-	invalid = getattr(turn, 'invalid', False)
+	turn, error = _simulate(raw, {'operations': operations})
 	notes = list(dict.fromkeys(turn.notes))
 	if turn.errors:
 		notes += [_('Not done: {0}').format(e) for e in turn.errors]
 	if turn.capabilities and not builder.ai_ready():
 		notes.append(builder._t('ai_needs_update'))
-	changed = not invalid and json.dumps(before.definition(), sort_keys=True, default=str) != json.dumps(turn.w.definition(), sort_keys=True, default=str)
+	definition = turn.w.definition()
+	invalid = getattr(turn, 'invalid', False)
+	if invalid or json.dumps(before.definition(), sort_keys=True, default=str) == json.dumps(definition, sort_keys=True, default=str):
+		return {'changes': [], 'notes': notes, 'error': error or 'Nothing would change.'}
 	token = None
-	if changed and turn.capabilities:
+	if turn.capabilities:  # the AI steps are created by prepare(token), right before the editor applies
 		token = frappe.generate_hash(length=16)
 		frappe.cache.set_value('qa-copilot-caps:' + token, {'user': frappe.session.user, 'specs': turn.capabilities}, expires_in_sec=CACHE_TTL)
-	definition = turn.w.definition()
 	return {
-		'reply': _plain(plan.get('reply'), 600),
-		'changes': turn.changes if changed else [],
+		'changes': turn.changes,
 		'notes': notes,
-		'suggestions': [_plain(s, 100) for s in plan.get('suggestions') or [] if isinstance(s, str)][:3],
-		'proposal': {k: definition[k] for k in ('name', 'description', 'triggers', 'steps')} if changed else None,
+		'error': error,
+		'proposal': {k: definition[k] for k in ('name', 'description', 'triggers', 'steps')},
 		'token': token,
-		'ai_steps': len(turn.capabilities) if changed else 0,
 	}
-
-
-def _partial_reply(text):
-	"""The "reply" string of a JSON answer that is still arriving."""
-	m = re.search(r'"reply"\s*:\s*"((?:\\.|[^"\\])*)', text or '')
-	if not m:
-		return ''
-	raw = m[1]
-	if raw.endswith('\\'):
-		raw = raw[:-1]
-	try:
-		return json.loads('"' + raw + '"')
-	except ValueError:
-		return raw.replace('\\n', '\n').replace('\\"', '"')
-
-
-# ------------------------------------------------------------------ jobs
-
-
-def _job_key(job):
-	return 'qa-copilot-job:' + job
-
-
-def _queue():
-	try:
-		from fac_model_bridge.runtime import ai_queue
-
-		return ai_queue()
-	except ImportError:
-		return 'ai' if 'ai' in (frappe.conf.get('workers') or {}) else 'long'
-
-
-def _has_worker(queue):
-	try:
-		from frappe.utils.background_jobs import generate_qname, get_workers
-
-		name = generate_qname(queue)
-		return any(name in w.queue_names() for w in get_workers())
-	except Exception:
-		return False
-
-
-@frappe.whitelist(methods=['POST'])
-def start(prompt, workflow, history=None, selected=None, answered=0):
-	"""Start one sidebar turn. Returns a job id to poll."""
-	builder._guard()
-	if not str(prompt or '').strip():
-		frappe.throw(_('Type a request first.'))
-	job = frappe.generate_hash(length=16)
-	frappe.cache.set_value(_job_key(job), {'user': frappe.session.user, 'state': 'queued', 'stage': _('Waiting for the AI…')}, expires_in_sec=CACHE_TTL)
-	kwargs = {'job': job, 'prompt': prompt, 'workflow': workflow, 'history': history, 'selected': selected,
-		'answered': answered, 'lang': frappe.local.lang}
-	queue = _queue()
-	if frappe.flags.in_test or not _has_worker(queue):
-		# no worker on this bench (a laptop): answer in this request instead of waiting forever
-		execute(**kwargs)
-	else:
-		frappe.enqueue('quest_automations.copilot.execute', queue=queue, timeout=600, job_id='qa-copilot-' + job, **kwargs)
-	return {'job': job}
-
-
-def execute(job, prompt, workflow, history=None, selected=None, answered=0, lang=None):
-	if lang:
-		frappe.local.lang = lang
-	key = _job_key(job)
-	state = frappe.cache.get_value(key) or {}
-	owner = state.get('user') or frappe.session.user
-
-	def progress(**values):
-		frappe.cache.set_value(key, {**(frappe.cache.get_value(key) or {}), 'user': owner, 'state': 'working', **values}, expires_in_sec=CACHE_TTL)
-
-	try:
-		result = run_turn(prompt, workflow, history, selected, answered, progress)
-		frappe.cache.set_value(key, {'user': owner, 'state': 'done', 'result': result}, expires_in_sec=CACHE_TTL)
-	except (DefinitionError, frappe.ValidationError, frappe.PermissionError) as error:
-		frappe.db.rollback()
-		message = str(error) or _('Something went wrong. Try again.')
-		frappe.clear_last_message()
-		frappe.cache.set_value(key, {'user': owner, 'state': 'failed', 'error': _plain(message, 400)}, expires_in_sec=CACHE_TTL)
-	except Exception:
-		frappe.db.rollback()
-		frappe.log_error('Quest Automations AI sidebar')
-		frappe.cache.set_value(key, {'user': owner, 'state': 'failed', 'error': _('Something went wrong. Try again.')}, expires_in_sec=CACHE_TTL)
-
-
-@frappe.whitelist(methods=['GET'])
-def poll(job):
-	builder._guard()
-	state = frappe.cache.get_value(_job_key(str(job or '')))
-	if not state or state.get('user') != frappe.session.user:
-		return {'state': 'failed', 'error': _('This answer expired. Ask again.')}
-	return {k: v for k, v in state.items() if k != 'user'}
 
 
 @frappe.whitelist(methods=['POST'])

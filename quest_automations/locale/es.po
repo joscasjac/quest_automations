@@ -3,8 +3,8 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: es\n"
 
-msgid "AI assistant"
-msgstr "Asistente de IA"
+msgid "Open Flow"
+msgstr "Abrir Flow"
 
 msgid "Working on"
 msgstr "Trabajando en"
@@ -12,50 +12,11 @@ msgstr "Trabajando en"
 msgid "this workflow"
 msgstr "esta automatización"
 
-msgid "New conversation"
-msgstr "Nueva conversación"
-
-msgid "Close (Esc)"
-msgstr "Cerrar (Esc)"
-
 msgid "Close"
 msgstr "Cerrar"
 
-msgid "Conversation with the AI assistant"
-msgstr "Conversación con el asistente de IA"
-
-msgid "The assistant uses your AI models. No model is available to you yet."
-msgstr "El asistente usa sus modelos de IA. Todavía no tiene ningún modelo disponible."
-
-msgid "The assistant needs FAC Model Bridge. Ask your administrator to install it."
-msgstr "El asistente necesita FAC Model Bridge. Pida a su administrador que lo instale."
-
 msgid "Open AI Command Center"
 msgstr "Abrir Centro de IA"
-
-msgid "Describe it and I will build it"
-msgstr "Descríbala y yo la armo"
-
-msgid "Ask for any change to this workflow"
-msgstr "Pida cualquier cambio a esta automatización"
-
-msgid "Triggers, steps, wording, waits, conditions. You see the list of changes first, and one click on Undo takes the whole thing back. Nothing is saved until you press Save."
-msgstr "Disparadores, pasos, textos, esperas, condiciones. Primero ve la lista de cambios, y con un clic en Deshacer todo vuelve a como estaba. No se guarda nada hasta que pulse Guardar."
-
-msgid "Stopped, nothing changed"
-msgstr "Detenido, no cambió nada"
-
-msgid "A newer request replaced this question"
-msgstr "Una solicitud más reciente reemplazó esta pregunta"
-
-msgid "Apply ({0})"
-msgstr "Aplicar ({0})"
-
-msgid "Discard"
-msgstr "Descartar"
-
-msgid "The workflow changed since this was proposed. Ask again."
-msgstr "La automatización cambió desde esta propuesta. Pida de nuevo."
 
 msgid "Applied ({0})"
 msgstr "Aplicado ({0})"
@@ -63,71 +24,11 @@ msgstr "Aplicado ({0})"
 msgid "Undo"
 msgstr "Deshacer"
 
-msgid "Press Save to keep it."
-msgstr "Pulse Guardar para conservarlo."
-
-msgid "Discarded, nothing changed"
-msgstr "Descartado, no cambió nada"
-
-msgid "Undone, the workflow is back as it was"
-msgstr "Deshecho, la automatización volvió a como estaba"
-
-msgid "A newer request replaced this proposal, nothing changed"
-msgstr "Una solicitud más reciente reemplazó esta propuesta, no cambió nada"
-
-msgid "From an earlier visit, nothing changed"
-msgstr "De una visita anterior, no cambió nada"
-
 msgid "Cancel"
 msgstr "Cancelar"
 
-msgid "Message to the AI assistant"
-msgstr "Mensaje para el asistente de IA"
-
-msgid "Send (Enter)"
-msgstr "Enviar (Enter)"
-
-msgid "Type your answer…"
-msgstr "Escriba su respuesta…"
-
-msgid "What should change here?"
-msgstr "¿Qué debe cambiar aquí?"
-
-msgid "Describe the automation you want…"
-msgstr "Describa la automatización que quiere…"
-
-msgid "Ask for any change to this workflow…"
-msgstr "Pida cualquier cambio a esta automatización…"
-
 msgid "Something went wrong. Try again."
 msgstr "Algo salió mal. Intente de nuevo."
-
-msgid "The AI took too long. Try again."
-msgstr "La IA tardó demasiado. Intente de nuevo."
-
-msgid "Reading the workflow…"
-msgstr "Leyendo la automatización…"
-
-msgid "When a new lead comes in, create a call task for its owner"
-msgstr "Cuando entre un prospecto nuevo, crea una tarea de llamada para su responsable"
-
-msgid "Every Monday, remind me of deals with no activity"
-msgstr "Cada lunes, recuérdame los negocios sin actividad"
-
-msgid "When a booking is completed, have the AI summarize the notes"
-msgstr "Cuando se complete una reserva, que la IA resuma las notas"
-
-msgid "Explain what this workflow does"
-msgstr "Explica qué hace esta automatización"
-
-msgid "Add a reminder one day later"
-msgstr "Agrega un recordatorio un día después"
-
-msgid "Notify me when it finishes"
-msgstr "Avísame cuando termine"
-
-msgid "Make the messages friendlier"
-msgstr "Haz los mensajes más amables"
 
 msgid "Model"
 msgstr "Modelo"
@@ -135,14 +36,8 @@ msgstr "Modelo"
 msgid "Model: {0}"
 msgstr "Modelo: {0}"
 
-msgid "Use the default model"
-msgstr "Usar el modelo predeterminado"
-
 msgid "Thinking"
 msgstr "Razonamiento"
-
-msgid "Could not switch models. Try again."
-msgstr "No se pudo cambiar de modelo. Intente de nuevo."
 
 msgid "Default"
 msgstr "Predeterminado"
@@ -167,27 +62,6 @@ msgstr "Compartido con todos"
 
 msgid "Your connections"
 msgstr "Sus conexiones"
-
-msgid "Choose a model that is available to you."
-msgstr "Elija un modelo que tenga disponible."
-
-msgid "This model does not offer that thinking level."
-msgstr "Este modelo no ofrece ese nivel de razonamiento."
-
-msgid "Choose an AI model in the AI Command Center (/ai) first."
-msgstr "Primero elija un modelo de IA en el Centro de IA (/ai)."
-
-msgid "Your model provider says the usage limit is reached. Try again later or pick another model."
-msgstr "Su proveedor de modelos dice que se alcanzó el límite de uso. Intente más tarde o elija otro modelo."
-
-msgid "Your model provider rejected the connection. Reconnect it in the AI Command Center (/ai)."
-msgstr "Su proveedor de modelos rechazó la conexión. Vuelva a conectarla en el Centro de IA (/ai)."
-
-msgid "Your model provider did not answer. Wait a minute and try again."
-msgstr "Su proveedor de modelos no respondió. Espere un minuto e intente de nuevo."
-
-msgid "The AI returned an unreadable answer. Try rephrasing."
-msgstr "La IA devolvió una respuesta ilegible. Intente decirlo de otra forma."
 
 msgid "Added {0} steps"
 msgstr "Se agregaron {0} pasos"
@@ -225,38 +99,14 @@ msgstr "Se renombró a {0}"
 msgid "Changed the description"
 msgstr "Se cambió la descripción"
 
-msgid "Type a request first."
-msgstr "Primero escriba una solicitud."
-
-msgid "That message is too long. Keep it under 4,000 characters."
-msgstr "Ese mensaje es demasiado largo. Use menos de 4.000 caracteres."
-
-msgid "Writing…"
-msgstr "Escribiendo…"
-
-msgid "Thinking…"
-msgstr "Pensando…"
-
-msgid "Fixing the changes…"
-msgstr "Corrigiendo los cambios…"
-
-msgid "Checking the changes…"
-msgstr "Revisando los cambios…"
-
 msgid "Not done: {0}"
 msgstr "No se hizo: {0}"
-
-msgid "Waiting for the AI…"
-msgstr "Esperando a la IA…"
-
-msgid "This answer expired. Ask again."
-msgstr "Esta respuesta venció. Pida de nuevo."
 
 msgid "This proposal expired. Ask again."
 msgstr "Esta propuesta venció. Pida de nuevo."
 
 msgid "Deal"
-msgstr "Negocio"
+msgstr "Trato"
 
 msgid "Project"
 msgstr "Proyecto"
@@ -373,7 +223,7 @@ msgid "Tags"
 msgstr "Etiquetas"
 
 msgid "Deal name"
-msgstr "Nombre del negocio"
+msgstr "Nombre del trato"
 
 msgid "Stage"
 msgstr "Etapa"
@@ -643,10 +493,10 @@ msgid "Start from a permission-checked Sales Order event."
 msgstr "Inicia con un evento de Orden de venta con permisos verificados."
 
 msgid "CRM deal updated"
-msgstr "Negocio del CRM actualizado"
+msgstr "Trato del CRM actualizado"
 
 msgid "Start from a permission-checked CRM Deal event."
-msgstr "Inicia con un evento de Negocio del CRM con permisos verificados."
+msgstr "Inicia con un evento de Trato del CRM con permisos verificados."
 
 msgid "Incoming webhook"
 msgstr "Webhook entrante"
@@ -724,7 +574,7 @@ msgid "Opportunity Stage Changed"
 msgstr "Cambió la etapa de la oportunidad"
 
 msgid "Runs when a deal moves to another stage."
-msgstr "Se ejecuta cuando un negocio pasa a otra etapa."
+msgstr "Se ejecuta cuando un trato pasa a otra etapa."
 
 msgid "Workflows"
 msgstr "Automatizaciones"
@@ -791,9 +641,6 @@ msgstr "¿Eliminar esta automatización y todos sus registros guardados? No se p
 
 msgid "Delete workflow"
 msgstr "Eliminar automatización"
-
-msgid "Delete the workflow «{0}» with its webhook endpoints, captured samples, schedules, versions and run history? This cannot be undone."
-msgstr "¿Eliminar la automatización «{0}» con sus webhooks, las muestras capturadas, las programaciones, las versiones y el historial de ejecuciones? No se puede deshacer."
 
 msgid "Delete the workflow «{0}»"
 msgstr "Eliminar la automatización «{0}»"
@@ -1132,7 +979,7 @@ msgid "Notification message"
 msgstr "Mensaje de la notificación"
 
 msgid "Deal stage"
-msgstr "Etapa del negocio"
+msgstr "Etapa del trato"
 
 msgid "Project status"
 msgstr "Estado del proyecto"
@@ -1240,7 +1087,7 @@ msgid "{0} schedule interval must be at least 5 minutes."
 msgstr "{0}: el intervalo debe ser de al menos 5 minutos."
 
 msgid "{0} stage/status changes only apply to deals, projects, or tasks."
-msgstr "{0}: los cambios de etapa o estado solo aplican a negocios, proyectos o tareas."
+msgstr "{0}: los cambios de etapa o estado solo aplican a tratos, proyectos o tareas."
 
 msgid "{0} supports up to 10 filters."
 msgstr "{0}: admite hasta 10 filtros."
@@ -1336,7 +1183,7 @@ msgid "Select or create a workflow to test."
 msgstr "Seleccione o cree una automatización para probar."
 
 msgid "Update deal"
-msgstr "Actualizar negocio"
+msgstr "Actualizar trato"
 
 msgid "Update project"
 msgstr "Actualizar proyecto"
@@ -1762,13 +1609,13 @@ msgid "CRM: send campaign email"
 msgstr "CRM: enviar correo de campaña"
 
 msgid "Email the lead or deal, as a campaign or from the owner’s mailbox. Opens, clicks and replies can steer later steps."
-msgstr "Envíe un correo al prospecto o negocio, como campaña o desde el buzón del responsable. Las aperturas, los clics y las respuestas pueden guiar los pasos siguientes."
+msgstr "Envíe un correo al cliente potencial o trato, como campaña o desde el buzón del responsable. Las aperturas, los clics y las respuestas pueden guiar los pasos siguientes."
 
 msgid "CRM: send WhatsApp template"
 msgstr "CRM: enviar plantilla de WhatsApp"
 
 msgid "Send an approved WhatsApp template. It shows in the lead’s Conversations."
-msgstr "Envíe una plantilla de WhatsApp aprobada. Se muestra en las Conversaciones del prospecto."
+msgstr "Envíe una plantilla de WhatsApp aprobada. Se muestra en las Conversaciones del cliente potencial."
 
 msgid "Send WhatsApp"
 msgstr "Enviar WhatsApp"
@@ -1777,22 +1624,22 @@ msgid "CRM: send SMS"
 msgstr "CRM: enviar SMS"
 
 msgid "Send an SMS with the opt-out line. It shows in the lead’s Conversations."
-msgstr "Envíe un SMS con la línea para darse de baja. Se muestra en las Conversaciones del prospecto."
+msgstr "Envíe un SMS con la línea para darse de baja. Se muestra en las Conversaciones del cliente potencial."
 
 msgid "Send SMS"
 msgstr "Enviar mensaje SMS"
 
 msgid "Lead added from the CRM"
-msgstr "Prospecto agregado desde el CRM"
+msgstr "Cliente potencial agregado desde el CRM"
 
 msgid "Start when someone adds a lead from the CRM, an agent or the API."
-msgstr "Empieza cuando alguien agrega un prospecto desde el CRM, un agente o la API."
+msgstr "Empieza cuando alguien agrega un cliente potencial desde el CRM, un agente o la API."
 
 msgid "Deal added from the CRM"
-msgstr "Negocio agregado desde el CRM"
+msgstr "Trato agregado desde el CRM"
 
 msgid "Start when someone adds a deal from the CRM, an agent or the API."
-msgstr "Empieza cuando alguien agrega un negocio desde el CRM, un agente o la API."
+msgstr "Empieza cuando alguien agrega un trato desde el CRM, un agente o la API."
 
 msgid "Write the person’s fields the ERPNext way, such as {{ first_name }}, or pick them from Custom values."
 msgstr "Escriba los campos de la persona al estilo de ERPNext, como {{ first_name }}, o elíjalos en Valores personalizados."
@@ -1879,13 +1726,13 @@ msgid "Field for {0}"
 msgstr "Campo para {0}"
 
 msgid "It shows in the lead’s Conversations. People who opted out of WhatsApp are skipped."
-msgstr "Se muestra en las Conversaciones del prospecto. Se omite a quienes se dieron de baja de WhatsApp."
+msgstr "Se muestra en las Conversaciones del cliente potencial. Se omite a quienes se dieron de baja de WhatsApp."
 
 msgid "The line “{0}” is added at the end."
 msgstr "Al final se agrega la línea “{0}”."
 
 msgid "About {0} characters ({1} SMS per person). It shows in the lead’s Conversations."
-msgstr "Unos {0} caracteres ({1} SMS por persona). Se muestra en las Conversaciones del prospecto."
+msgstr "Unos {0} caracteres ({1} SMS por persona). Se muestra en las Conversaciones del cliente potencial."
 
 msgid "Who can be added"
 msgstr "Quién se puede agregar"
@@ -1897,10 +1744,7 @@ msgid "Leads"
 msgstr "Clientes potenciales"
 
 msgid "Deals"
-msgstr "Negocios"
-
-msgid "People join from the CRM (a lead or deal, ticked rows or a filtered list), from an agent (FAC) or the API. Someone already in this workflow is not added twice."
-msgstr "Las personas entran desde el CRM (un prospecto o negocio, filas marcadas o una lista filtrada), desde un agente (FAC) o la API. Nadie que ya esté en esta automatización se agrega dos veces."
+msgstr "Tratos"
 
 msgid "Leave the workflow"
 msgstr "Salir de la automatización"
@@ -1921,7 +1765,7 @@ msgid "For example: status is Qualified. Checked before every step."
 msgstr "Por ejemplo: el estado es Calificado. Se revisa antes de cada paso."
 
 msgid "When the lead or deal matches, it leaves before its next step."
-msgstr "Cuando el prospecto o negocio cumpla, sale antes de su siguiente paso."
+msgstr "Cuando el cliente potencial o trato cumpla, sale antes de su siguiente paso."
 
 msgid "Keeps going after a reply"
 msgstr "Sigue después de una respuesta"
@@ -2764,10 +2608,10 @@ msgid "Opportunity name"
 msgstr "Nombre de la oportunidad"
 
 msgid "Current deal stage"
-msgstr "Etapa actual del negocio"
+msgstr "Etapa actual del trato"
 
 msgid "Deal amount"
-msgstr "Monto del negocio"
+msgstr "Monto del trato"
 
 msgid "Formatted amount and currency"
 msgstr "Monto con formato y moneda"
@@ -3055,7 +2899,7 @@ msgid "Say what should happen. The AI builds the automation; you review and test
 msgstr "Cuéntele qué quiere que pase. La IA arma la automatización, usted la revisa y la prueba antes de activarla."
 
 msgid "E.g. When a new lead comes in, create a call task for the lead owner and let me know if it came from the website."
-msgstr "Ej.: Cuando entre un prospecto nuevo, crea una tarea de llamada para su responsable y avísame si viene de la web."
+msgstr "Ej.: Cuando entre un cliente potencial nuevo, crea una tarea de llamada para su responsable y avísame si viene de la web."
 
 msgid "Or start from one of these"
 msgstr "O empiece con una de estas"
@@ -3253,7 +3097,7 @@ msgid "{0} has no email field to send to."
 msgstr "{0} no tiene un campo de correo al cual enviar."
 
 msgid "SMS can only be sent to CRM leads or deals."
-msgstr "Los SMS solo se pueden enviar a prospectos o negocios del CRM."
+msgstr "Los SMS solo se pueden enviar a clientes potenciales o tratos del CRM."
 
 msgid "AI never emails customers on its own: AI-written messages become a task with the draft, for someone to review and send."
 msgstr "La IA nunca escribe a clientes por su cuenta: los mensajes que redacta quedan como tarea con el borrador, para que alguien los revise y envíe."
@@ -3412,10 +3256,10 @@ msgid "gets its reminder"
 msgstr "recibe su recordatorio"
 
 msgid "a lead"
-msgstr "un prospecto"
+msgstr "un cliente potencial"
 
 msgid "a deal"
-msgstr "un negocio"
+msgstr "un trato"
 
 msgid "a booking"
 msgstr "una reserva"
@@ -3445,16 +3289,16 @@ msgid "a support ticket"
 msgstr "un ticket de soporte"
 
 msgid "Welcome new leads"
-msgstr "Dar la bienvenida a prospectos"
+msgstr "Dar la bienvenida a clientes potenciales"
 
 msgid "When a new lead comes in, assign a call task to the lead owner for today and email the lead a short welcome from the owner."
-msgstr "Cuando entre un prospecto nuevo, crea una tarea de llamada para su responsable y envíale al prospecto un correo corto de bienvenida."
+msgstr "Cuando entre un cliente potencial nuevo, crea una tarea de llamada para su responsable y envíale al cliente potencial un correo corto de bienvenida."
 
 msgid "Sort incoming leads"
-msgstr "Clasificar prospectos"
+msgstr "Clasificar clientes potenciales"
 
 msgid "When a new lead comes in, have the AI read their message and decide if it is urgent. If it is urgent, notify the lead owner right away."
-msgstr "Cuando entre un prospecto nuevo, que la IA lea su mensaje y decida si es urgente. Si es urgente, avisa de inmediato a su responsable."
+msgstr "Cuando entre un cliente potencial nuevo, que la IA lea su mensaje y decida si es urgente. Si es urgente, avisa de inmediato a su responsable."
 
 msgid "After a meeting"
 msgstr "Después de una reunión"
@@ -3469,10 +3313,10 @@ msgid "When someone doesn’t show up to their booking, wait one hour and send t
 msgstr "Cuando alguien no asista a su reserva, espera una hora y envíale el enlace para volver a reservar."
 
 msgid "Follow up on deals"
-msgstr "Dar seguimiento a negocios"
+msgstr "Dar seguimiento a tratos"
 
 msgid "When a deal moves to Proposal, wait 3 days and create a follow-up task for the deal owner."
-msgstr "Cuando un negocio pase a Propuesta, espera 3 días y crea una tarea de seguimiento para su responsable."
+msgstr "Cuando un trato pase a Propuesta, espera 3 días y crea una tarea de seguimiento para su responsable."
 
 msgid "Expected a ready plan."
 msgstr "Se esperaba un plan listo."
@@ -3550,7 +3394,7 @@ msgid "This cancellation is no longer current. Review the meeting before followi
 msgstr "Esta cancelación ya no está vigente. Revise la reunión antes de dar seguimiento."
 
 msgid "The meeting must link to a CRM Lead or Contact."
-msgstr "La reunión debe estar vinculada a un prospecto o contacto del CRM."
+msgstr "La reunión debe estar vinculada a un cliente potencial o contacto del CRM."
 
 msgid "Internal bookings do not receive customer cancellation follow-ups."
 msgstr "Las reservas internas no reciben seguimientos de cancelación para clientes."
@@ -4128,10 +3972,6 @@ msgstr "Propuesta comercial"
 msgid "no_follow_up"
 msgstr "Sin seguimiento"
 
-msgctxt "Thinking level"
-msgid "Light"
-msgstr "Ligero"
-
 msgid "Uses the capability's Model Connection, or the default model from the AI Command Center (/ai). Map only the data this job needs. New published instructions apply to future runs."
 msgstr "Usa la conexión de modelo de la capacidad, o el modelo predeterminado del Centro de mando de IA (/ai). Asigna solo los datos que este trabajo necesita. Las instrucciones publicadas nuevas se aplican a las próximas ejecuciones."
 
@@ -4200,3 +4040,22 @@ msgstr "Cada hora"
 
 msgid "Every {0} hours"
 msgstr "Cada {0} horas"
+
+msgctxt "Thinking level"
+msgid "Light"
+msgstr "Ligero"
+
+msgid "Remove"
+msgstr "Quitar"
+
+msgid "Discard"
+msgstr "Descartar"
+
+msgid "When a booking is completed, have the AI summarize the notes"
+msgstr "Cuando se complete una reserva, que la IA resuma las notas"
+
+msgid "Delete the workflow «{0}»? Its webhook endpoints, captured samples, schedules, versions and run history are deleted too. This cannot be undone."
+msgstr "¿Eliminar la automatización «{0}»? También se eliminan sus webhooks, las muestras capturadas, las programaciones, las versiones y el historial de ejecuciones. No se puede deshacer."
+
+msgid "People join from the CRM (a lead or deal, ticked rows or a filtered list), from an AI agent or the API. Someone already in this workflow is not added twice."
+msgstr "Las personas entran desde el CRM (un cliente potencial o trato, filas marcadas o una lista filtrada), desde un agente IA o la API. Nadie que ya esté en esta automatización se agrega dos veces."

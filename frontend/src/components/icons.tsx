@@ -1,6 +1,12 @@
 // Small line icons (Lucide, ISC licence) for buttons, rows and menus, drawn in the current colour.
 // App tiles are the QuestFlows icons in questflows/icons, never drawn here.
 const PATHS = {
+  // Frappe Flow's icon, as Desk shows it (the dots are small circles filled by the stroke)
+  flow: [
+    "M3 3H14.84A6.16 6.16 0 0 1 21 9.16V14.84A6.16 6.16 0 0 1 14.84 21H9.16A6.16 6.16 0 0 1 3 14.84V8.1",
+    "M8.17 11.35a.4.4 0 1 0 .8 0a.4.4 0 1 0-.8 0",
+    "M14.56 11.35a.4.4 0 1 0 .8 0a.4.4 0 1 0-.8 0",
+  ],
   ai: [
     "M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z",
     "M20 3v4",

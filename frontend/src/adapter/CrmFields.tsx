@@ -100,7 +100,7 @@ export function CrmTriggerFields({trigger,onChange}:{trigger:Trigger&{kind:'crm'
   <Label name={__('Who can be added')}>
    <Select ariaLabel={__('Record type')} value={trigger.doctype} options={[{value:'CRM Lead',label:__('Leads')},{value:'CRM Deal',label:__('Deals')}]} onChange={doctype=>onChange({...trigger,doctype} as Trigger)}/>
   </Label>
-  <p className="text-xs text-neutral-500">{__('People join from the CRM (a lead or deal, ticked rows or a filtered list), from an agent (FAC) or the API. Someone already in this workflow is not added twice.')}</p>
+  <p className="text-xs text-neutral-500">{__('People join from the CRM (a lead or deal, ticked rows or a filtered list), from an AI agent or the API. Someone already in this workflow is not added twice.')}</p>
   <div className="space-y-3 border-t border-edge pt-4">
    <div className="text-sm font-semibold text-white">{__('Leave the workflow')}</div>
    <label className="flex cursor-pointer items-start gap-2.5"><input type="checkbox" className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-[var(--color-accent)]" checked={exit.onReply!==false} onChange={e=>set({onReply:e.target.checked})}/><span><span className="text-white">{__('When they reply')}</span><span className="block text-xs text-neutral-500">{__('A WhatsApp, SMS or email from them ends it, even during a wait, so a person takes over.')}</span></span></label>

@@ -1,6 +1,6 @@
 {
   "index.html": {
-    "file": "assets/index-BpNyJ6kk.js",
+    "file": "assets/index-CvohDoVR.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
@@ -11,7 +11,7 @@
       "node_modules/prettier/plugins/html.mjs"
     ],
     "css": [
-      "assets/index-zkLdEe7A.css"
+      "assets/index-D5u2Q4up.css"
     ],
     "assets": [
       "assets/geist-latin-ext-wght-normal-DC-KSUi6.woff2",

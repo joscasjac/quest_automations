@@ -76,14 +76,6 @@
   "de": "ein Interessent"
  },
  {
-  "en": "A newer request replaced this proposal, nothing changed",
-  "de": "Eine neuere Anfrage hat diesen Vorschlag ersetzt, nichts wurde geändert"
- },
- {
-  "en": "A newer request replaced this question",
-  "de": "Eine neuere Anfrage hat diese Frage ersetzt"
- },
- {
   "en": "a payment",
   "de": "eine Zahlung"
  },
@@ -166,10 +158,6 @@
  {
   "en": "Add a field to the incoming document",
   "de": "Ein Feld zum eingehenden Dokument hinzufügen"
- },
- {
-  "en": "Add a reminder one day later",
-  "de": "Eine Erinnerung einen Tag später hinzufügen"
  },
  {
   "en": "Add a Trigger",
@@ -272,10 +260,6 @@
   "de": "KI"
  },
  {
-  "en": "AI assistant",
-  "de": "KI-Assistent"
- },
- {
   "en": "AI capability",
   "de": "KI-Funktion"
  },
@@ -364,6 +348,10 @@
   "de": "eine Rechnung"
  },
  {
+  "en": "AND",
+  "de": "UND"
+ },
+ {
   "en": "AND filters: all conditions must match.",
   "de": "UND-Filter: Alle Bedingungen müssen zutreffen."
  },
@@ -434,10 +422,6 @@
  {
   "en": "Apply",
   "de": "Anwenden"
- },
- {
-  "en": "Apply ({0})",
-  "de": "Anwenden ({0})"
  },
  {
   "en": "Apply an approval action",
@@ -514,14 +498,6 @@
  {
   "en": "Ask a clarifying question",
   "de": "Eine klärende Frage stellen"
- },
- {
-  "en": "Ask for any change to this workflow",
-  "de": "Bitten Sie um jede Änderung an diesem Ablauf"
- },
- {
-  "en": "Ask for any change to this workflow…",
-  "de": "Bitten Sie um jede Änderung an diesem Ablauf…"
  },
  {
   "en": "Assigned teammate email",
@@ -844,10 +820,6 @@
   "de": "Prüfen Sie den Hinweis unten und versuchen Sie dann erneut, den Entwurf vorzubereiten."
  },
  {
-  "en": "Checking the changes…",
-  "de": "Änderungen werden geprüft…"
- },
- {
   "en": "Child table",
   "de": "Untergeordnete Tabelle"
  },
@@ -884,10 +856,6 @@
   "de": "Wählen Sie ein Modell, das für Ihr verbundenes ChatGPT-Konto verfügbar ist."
  },
  {
-  "en": "Choose a model that is available to you.",
-  "de": "Wählen Sie ein Modell, das Ihnen zur Verfügung steht."
- },
- {
   "en": "Choose a template",
   "de": "Vorlage auswählen"
  },
@@ -906,10 +874,6 @@
  {
   "en": "Choose an AI model first",
   "de": "Wählen Sie zuerst ein KI-Modell"
- },
- {
-  "en": "Choose an AI model in the AI Command Center (/ai) first.",
-  "de": "Wählen Sie zuerst ein KI-Modell in der KI-Zentrale (/ai)."
  },
  {
   "en": "Choose an ERPNext file…",
@@ -982,10 +946,6 @@
  {
   "en": "Close",
   "de": "Schließen"
- },
- {
-  "en": "Close (Esc)",
-  "de": "Schließen (Esc)"
  },
  {
   "en": "Close a confirmed booking as completed or as a no-show.",
@@ -1200,10 +1160,6 @@
   "de": "Weiter mit ChatGPT"
  },
  {
-  "en": "Conversation with the AI assistant",
-  "de": "Unterhaltung mit dem KI-Assistenten"
- },
- {
   "en": "Copy",
   "de": "Kopieren"
  },
@@ -1238,10 +1194,6 @@
  {
   "en": "Could not start workflow run.",
   "de": "Die Ablaufausführung konnte nicht gestartet werden."
- },
- {
-  "en": "Could not switch models. Try again.",
-  "de": "Das Modell konnte nicht gewechselt werden. Versuchen Sie es erneut."
  },
  {
   "en": "Create a document",
@@ -1452,8 +1404,8 @@
   "de": "Den Ablauf „{0}“ löschen"
  },
  {
-  "en": "Delete the workflow «{0}» with its webhook endpoints, captured samples, schedules, versions and run history? This cannot be undone.",
-  "de": "Den Ablauf „{0}“ mit seinen Webhook-Endpunkten, erfassten Beispielen, Zeitplänen, Versionen und dem Ausführungsverlauf löschen? Dies kann nicht rückgängig gemacht werden."
+  "en": "Delete the workflow «{0}»? Its webhook endpoints, captured samples, schedules, versions and run history are deleted too. This cannot be undone.",
+  "de": "Workflow «{0}» löschen? Seine Webhook-Endpunkte, erfassten Beispiele, Zeitpläne, Versionen und der Ausführungsverlauf werden ebenfalls gelöscht. Das lässt sich nicht rückgängig machen."
  },
  {
   "en": "Delete this workflow and all its stored automation records? This cannot be undone.",
@@ -1474,14 +1426,6 @@
  {
   "en": "Delivered",
   "de": "Zugestellt"
- },
- {
-  "en": "Describe it and I will build it",
-  "de": "Beschreiben Sie es, und ich baue es"
- },
- {
-  "en": "Describe the automation you want…",
-  "de": "Beschreiben Sie die gewünschte Automatisierung…"
  },
  {
   "en": "Describe what should happen in a sentence or two.",
@@ -1506,10 +1450,6 @@
  {
   "en": "Discard",
   "de": "Verwerfen"
- },
- {
-  "en": "Discarded, nothing changed",
-  "de": "Verworfen, nichts wurde geändert"
  },
  {
   "en": "Disconnect ChatGPT",
@@ -1852,8 +1792,20 @@
   "de": "Alle"
  },
  {
-  "en": "Every Monday, remind me of deals with no activity",
-  "de": "Jeden Montag an Deals ohne Aktivität erinnern"
+  "en": "Every day",
+  "de": "Jeden Tag"
+ },
+ {
+  "en": "Every hour",
+  "de": "Jede Stunde"
+ },
+ {
+  "en": "Every {0} days",
+  "de": "Alle {0} Tage"
+ },
+ {
+  "en": "Every {0} hours",
+  "de": "Alle {0} Stunden"
  },
  {
   "en": "Every {0} {1}",
@@ -1886,10 +1838,6 @@
  {
   "en": "expires unpaid",
   "de": "unbezahlt abläuft"
- },
- {
-  "en": "Explain what this workflow does",
-  "de": "Erklären, was dieser Ablauf tut"
  },
  {
   "en": "Extra high",
@@ -1968,10 +1916,6 @@
   "de": "Feste Datensatz-ID"
  },
  {
-  "en": "Fixing the changes…",
-  "de": "Änderungen werden korrigiert…"
- },
- {
   "en": "Flow",
   "de": "Flow"
  },
@@ -2014,10 +1958,6 @@
  {
   "en": "From",
   "de": "Von"
- },
- {
-  "en": "From an earlier visit, nothing changed",
-  "de": "Von einem früheren Besuch, nichts wurde geändert"
  },
  {
   "en": "From date (YYYY-MM-DD, empty for today)",
@@ -2465,10 +2405,6 @@
   "de": "E-Mail"
  },
  {
-  "en": "Make the messages friendlier",
-  "de": "Die Nachrichten freundlicher formulieren"
- },
- {
   "en": "Manage capabilities",
   "de": "Funktionen verwalten"
  },
@@ -2515,10 +2451,6 @@
  {
   "en": "Message",
   "de": "Nachricht"
- },
- {
-  "en": "Message to the AI assistant",
-  "de": "Nachricht an den KI-Assistenten"
  },
  {
   "en": "Method",
@@ -2611,10 +2543,6 @@
  {
   "en": "Negotiation",
   "de": "Verhandlung"
- },
- {
-  "en": "New conversation",
-  "de": "Neue Unterhaltung"
  },
  {
   "en": "New field name",
@@ -2793,10 +2721,6 @@
   "de": "Benachrichtigungen an Sie kommen von {0}."
  },
  {
-  "en": "Notify me when it finishes",
-  "de": "Mich benachrichtigen, wenn er fertig ist"
- },
- {
   "en": "Notify {0}: «{1}»",
   "de": "{0} benachrichtigen: „{1}“"
  },
@@ -2867,6 +2791,10 @@
  {
   "en": "Open capability",
   "de": "Funktion öffnen"
+ },
+ {
+  "en": "Open Flow",
+  "de": "Flow öffnen"
  },
  {
   "en": "Open in the advanced editor",
@@ -3025,8 +2953,8 @@
   "de": "Payload"
  },
  {
-  "en": "People join from the CRM (a lead or deal, ticked rows or a filtered list), from an agent (FAC) or the API. Someone already in this workflow is not added twice.",
-  "de": "Personen kommen aus dem CRM (ein Interessent oder Deal, markierte Zeilen oder eine gefilterte Liste), von einem Agenten (FAC) oder über die API in den Ablauf. Wer bereits in diesem Ablauf ist, wird nicht doppelt hinzugefügt."
+  "en": "People join from the CRM (a lead or deal, ticked rows or a filtered list), from an AI agent or the API. Someone already in this workflow is not added twice.",
+  "de": "Personen kommen aus dem CRM hinzu (ein Lead oder Deal, angehakte Zeilen oder eine gefilterte Liste), über einen KI-Agenten oder die API. Wer schon in diesem Workflow ist, wird nicht doppelt hinzugefügt."
  },
  {
   "en": "People who unsubscribed from email are skipped.",
@@ -3087,10 +3015,6 @@
  {
   "en": "Preparing the draft",
   "de": "Entwurf wird vorbereitet"
- },
- {
-  "en": "Press Save to keep it.",
-  "de": "Klicken Sie auf „Speichern“, um es zu behalten."
  },
  {
   "en": "Preview email",
@@ -3557,10 +3481,6 @@
   "de": "Ein Dokument lesen, erstellen, aktualisieren oder genehmigen."
  },
  {
-  "en": "Reading the workflow…",
-  "de": "Ablauf wird gelesen…"
- },
- {
   "en": "Ready for your review",
   "de": "Bereit zur Prüfung"
  },
@@ -3655,6 +3575,10 @@
  {
   "en": "Remote revocation was not confirmed. Disconnect the app in ChatGPT Settings too.",
   "de": "Der Widerruf auf der Gegenseite wurde nicht bestätigt. Trennen Sie die App auch in den ChatGPT-Einstellungen."
+ },
+ {
+  "en": "Remove",
+  "de": "Entfernen"
  },
  {
   "en": "Remove attachment {0}",
@@ -4009,6 +3933,10 @@
   "de": "Den Datensatz der ausgehenden E-Mail ansehen"
  },
  {
+  "en": "Select",
+  "de": "Auswählen"
+ },
+ {
   "en": "Select a trigger or action to edit its settings.",
   "de": "Wählen Sie einen Auslöser oder eine Aktion, um die Einstellungen zu bearbeiten."
  },
@@ -4023,10 +3951,6 @@
  {
   "en": "Select or create a workflow to test.",
   "de": "Wählen oder erstellen Sie einen Ablauf zum Testen."
- },
- {
-  "en": "Send (Enter)",
-  "de": "Senden (Eingabe)"
  },
  {
   "en": "Send a one-recipient notification email.",
@@ -4265,10 +4189,6 @@
   "de": "Schrittname"
  },
  {
-  "en": "Stopped, nothing changed",
-  "de": "Gestoppt, nichts wurde geändert"
- },
- {
   "en": "Strike",
   "de": "Durchgestrichen"
  },
@@ -4405,10 +4325,6 @@
   "de": "Textfarbe"
  },
  {
-  "en": "That message is too long. Keep it under 4,000 characters.",
-  "de": "Diese Nachricht ist zu lang. Halten Sie sie unter 4.000 Zeichen."
- },
- {
   "en": "The address in Quest Automations settings",
   "de": "Die Adresse in den Einstellungen von Quest Automations"
  },
@@ -4421,28 +4337,12 @@
   "de": "Die KI empfiehlt, diese Nachfassnachricht zu schließen. Lesen Sie die Begründung und die unterstützenden Datensätze daneben und wählen Sie dann „Ohne Senden schließen“."
  },
  {
-  "en": "The AI returned an unreadable answer. Try rephrasing.",
-  "de": "Die KI hat eine unlesbare Antwort zurückgegeben. Formulieren Sie es anders."
- },
- {
   "en": "The AI step \"{1}\" has no result called \"{0}\".",
   "de": "Der KI-Schritt \"{1}\" hat kein Ergebnis namens \"{0}\"."
  },
  {
-  "en": "The AI took too long. Try again.",
-  "de": "Die KI hat zu lange gebraucht. Versuchen Sie es erneut."
- },
- {
   "en": "The approved email needs a subject and message.",
   "de": "Die genehmigte E-Mail benötigt einen Betreff und eine Nachricht."
- },
- {
-  "en": "The assistant needs FAC Model Bridge. Ask your administrator to install it.",
-  "de": "Der Assistent benötigt FAC Model Bridge. Bitten Sie Ihren Administrator, es zu installieren."
- },
- {
-  "en": "The assistant uses your AI models. No model is available to you yet.",
-  "de": "Der Assistent verwendet Ihre KI-Modelle. Für Sie ist noch kein Modell verfügbar."
  },
  {
   "en": "The booking that started the workflow",
@@ -4549,10 +4449,6 @@
   "de": "Der Termin muss frei sein, genau wie auf der Buchungsseite. Eine kostenpflichtige Leistung reserviert den Termin; senden Sie payment_url an den Kunden. url ist seine Buchungsseite."
  },
  {
-  "en": "The workflow changed since this was proposed. Ask again.",
-  "de": "Der Ablauf hat sich seit diesem Vorschlag geändert. Fragen Sie erneut."
- },
- {
   "en": "There are no «{0}» records yet to try this on. Create one and try again.",
   "de": "Es gibt noch keine Datensätze „{0}“, an denen dies ausprobiert werden kann. Legen Sie einen an und versuchen Sie es erneut."
  },
@@ -4561,20 +4457,12 @@
   "de": "Denken"
  },
  {
-  "en": "Thinking…",
-  "de": "Denkt nach…"
- },
- {
   "en": "This action has an unreadable configuration. Its content is preserved below so you can repair it.",
   "de": "Diese Aktion hat eine unlesbare Konfiguration. Ihr Inhalt bleibt unten erhalten, damit Sie sie reparieren können."
  },
  {
   "en": "This action requires no inputs.",
   "de": "Diese Aktion benötigt keine Eingaben."
- },
- {
-  "en": "This answer expired. Ask again.",
-  "de": "Diese Antwort ist abgelaufen. Fragen Sie erneut."
  },
  {
   "en": "This automation was edited in the advanced editor. Open it there to change it.",
@@ -4615,10 +4503,6 @@
  {
   "en": "This message has already been queued.",
   "de": "Diese Nachricht wurde bereits in die Warteschlange gestellt."
- },
- {
-  "en": "This model does not offer that thinking level.",
-  "de": "Dieses Modell bietet diese Denkstufe nicht."
  },
  {
   "en": "This proposal expired. Ask again.",
@@ -4733,10 +4617,6 @@
   "de": "Auslöser · {0}"
  },
  {
-  "en": "Triggers, steps, wording, waits, conditions. You see the list of changes first, and one click on Undo takes the whole thing back. Nothing is saved until you press Save.",
-  "de": "Auslöser, Schritte, Formulierungen, Wartezeiten, Bedingungen. Sie sehen zuerst die Liste der Änderungen, und ein Klick auf „Rückgängig“ nimmt alles zurück. Nichts wird gespeichert, bis Sie auf „Speichern“ klicken."
- },
- {
   "en": "true or false",
   "de": "wahr oder falsch"
  },
@@ -4765,24 +4645,12 @@
   "de": "Wird eingeschaltet…"
  },
  {
-  "en": "Type a request first.",
-  "de": "Geben Sie zuerst eine Anfrage ein."
- },
- {
-  "en": "Type your answer…",
-  "de": "Geben Sie Ihre Antwort ein…"
- },
- {
   "en": "Underline",
   "de": "Unterstrichen"
  },
  {
   "en": "Undo",
   "de": "Rückgängig"
- },
- {
-  "en": "Undone, the workflow is back as it was",
-  "de": "Rückgängig gemacht, der Ablauf ist wieder wie zuvor"
  },
  {
   "en": "Unit",
@@ -4887,10 +4755,6 @@
  {
   "en": "Use the connection buttons to change ChatGPT settings.",
   "de": "Verwenden Sie die Verbindungsschaltflächen, um die ChatGPT-Einstellungen zu ändern."
- },
- {
-  "en": "Use the default model",
-  "de": "Standardmodell verwenden"
  },
  {
   "en": "Use the follow-up actions to change {0}.",
@@ -5005,10 +4869,6 @@
   "de": "Warten auf ChatGPT"
  },
  {
-  "en": "Waiting for the AI…",
-  "de": "Warten auf die KI…"
- },
- {
   "en": "Webhook endpoint",
   "de": "Webhook-Endpunkt"
  },
@@ -5043,10 +4903,6 @@
  {
   "en": "Welcome new leads",
   "de": "Neue Interessenten begrüßen"
- },
- {
-  "en": "What should change here?",
-  "de": "Was soll sich hier ändern?"
  },
  {
   "en": "What should happen?",
@@ -5087,10 +4943,6 @@
  {
   "en": "When a new lead comes in, assign a call task to the lead owner for today and email the lead a short welcome from the owner.",
   "de": "Wenn ein neuer Interessent eingeht, dem Verantwortlichen für heute eine Anrufaufgabe zuweisen und dem Interessenten eine kurze Begrüßung im Namen des Verantwortlichen per E-Mail senden."
- },
- {
-  "en": "When a new lead comes in, create a call task for its owner",
-  "de": "Wenn ein neuer Interessent eingeht, eine Anrufaufgabe für den Verantwortlichen erstellen"
  },
  {
   "en": "When a new lead comes in, have the AI read their message and decide if it is urgent. If it is urgent, notify the lead owner right away.",
@@ -5257,10 +5109,6 @@
   "de": "Schreiben Sie die Felder der Person auf ERPNext-Art, etwa {{ first_name }}, oder wählen Sie sie unter „Eigene Werte“ aus."
  },
  {
-  "en": "Writing…",
-  "de": "Wird geschrieben…"
- },
- {
   "en": "Yes",
   "de": "Ja"
  },
@@ -5275,18 +5123,6 @@
  {
   "en": "Your connections",
   "de": "Ihre Verbindungen"
- },
- {
-  "en": "Your model provider did not answer. Wait a minute and try again.",
-  "de": "Ihr Modellanbieter hat nicht geantwortet. Warten Sie eine Minute und versuchen Sie es erneut."
- },
- {
-  "en": "Your model provider rejected the connection. Reconnect it in the AI Command Center (/ai).",
-  "de": "Ihr Modellanbieter hat die Verbindung abgelehnt. Verbinden Sie sie in der KI-Zentrale (/ai) erneut."
- },
- {
-  "en": "Your model provider says the usage limit is reached. Try again later or pick another model.",
-  "de": "Ihr Modellanbieter meldet, dass das Nutzungslimit erreicht ist. Versuchen Sie es später erneut oder wählen Sie ein anderes Modell."
  },
  {
   "en": "Your {0} account is the default, but no model is picked for it yet. Choose one in the AI Command Center → Models and spending.",
@@ -5571,29 +5407,5 @@
  {
   "en": "{0}m ago",
   "de": "vor {0} Min."
- },
- {
-  "en": "AND",
-  "de": "UND"
- },
- {
-  "en": "Select",
-  "de": "Auswählen"
- },
- {
-  "en": "Every day",
-  "de": "Jeden Tag"
- },
- {
-  "en": "Every {0} days",
-  "de": "Alle {0} Tage"
- },
- {
-  "en": "Every hour",
-  "de": "Jede Stunde"
- },
- {
-  "en": "Every {0} hours",
-  "de": "Alle {0} Stunden"
  }
 ]

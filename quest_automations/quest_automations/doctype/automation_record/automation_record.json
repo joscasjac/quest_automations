@@ -30,7 +30,8 @@
     {
       "fieldname": "payload",
       "label": "Payload",
-      "fieldtype": "Long Text"
+      "fieldtype": "Code",
+      "options": "JSON"
     },
     {
       "fieldname": "secret",

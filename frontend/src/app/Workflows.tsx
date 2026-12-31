@@ -1,7 +1,6 @@
 import {PULSE_ACTION_LIBRARY,createPulseStep,isPulseOperation} from '../adapter/pulseCatalog';
-import {CopilotPanel} from './Copilot';
-import type {CopilotContext} from './Copilot';
 import {flowAvailable, useFlowLink} from './flowBridge';
+import type {FlowContext} from './flowBridge';
 import {__} from '../lib/i18n';
 import automationsIcon from '../questflows/icons/automations.svg';
 import {Icon} from '../components/icons';
@@ -523,7 +522,7 @@ export function Workflows() {
   const [hidden, setHidden] = useState<string[]>([]);
   const rows = (workflows ?? []).filter((w) => !hidden.includes(w._id));
   const remove = async (workflow: { _id: string; name: string }) => {
-    if (!window.confirm(__("Delete the workflow «{0}» with its webhook endpoints, captured samples, schedules, versions and run history? This cannot be undone.", [workflow.name]))) return;
+    if (!(await window.qfDialog.confirm(__("Delete the workflow «{0}»? Its webhook endpoints, captured samples, schedules, versions and run history are deleted too. This cannot be undone.", [workflow.name]), { action: __("Delete"), danger: true }))) return;
     setDeleting(workflow._id);
     try {
       await deleteWorkflow({ definitionId: workflow._id });
@@ -687,13 +686,6 @@ export function WorkflowBuilderPage({ mode }: { mode: "new" | "detail" }) {
   const [gotoPickerFor, setGotoPickerFor] = useState<GotoPickerSource>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [formError, setFormError] = useState("");
-  const [copilotOpen, setCopilotOpen] = useState(() => {
-    // reopened on wide screens only; on a phone it would cover the canvas on every visit
-    try { return localStorage.getItem("quest-automations-copilot-open") === "1" && window.matchMedia("(min-width: 1280px)").matches; } catch { return false; }
-  });
-  useEffect(() => {
-    try { localStorage.setItem("quest-automations-copilot-open", copilotOpen ? "1" : "0"); } catch { /* still works without storage */ }
-  }, [copilotOpen]);
   const selected = creating ? undefined : workflow ?? undefined;
   const runs = useQuery(
     api.workflows.runsForDefinition,
@@ -885,9 +877,9 @@ export function WorkflowBuilderPage({ mode }: { mode: "new" | "detail" }) {
   const removeTrigger = async (index: number) => {
     const target=draftTriggers[index];
     const saved=Boolean(selected && target?.id && workflowTriggerList(selected).some(t=>t.id===target.id));
-    if(target&&!window.confirm(saved
+    if(target&&!(await window.qfDialog.confirm(saved
       ?__("Remove the trigger «{0}»? Its webhook address, captured samples and schedule are deleted too. This cannot be undone.",[triggerLabel(target)])
-      :__("Remove the trigger «{0}»?",[triggerLabel(target)])))return;
+      :__("Remove the trigger «{0}»?",[triggerLabel(target)]),{action:__("Remove"),danger:true})))return;
     if(selected && saved){
       setBusy('delete-trigger');
       try{await deleteSavedTrigger({definitionId:selected._id,triggerId:target.id})}
@@ -1220,7 +1212,7 @@ export function WorkflowBuilderPage({ mode }: { mode: "new" | "detail" }) {
     }
   };
 
-  const copilotSelection =
+  const flowSelection =
     selectedNode.type === "trigger" && draftTriggers[selectedNode.index]
       ? triggerTitle(draftTriggers[selectedNode.index])
       : selectedNode.type === "step" && draftSteps[selectedNode.index]
@@ -1228,11 +1220,11 @@ export function WorkflowBuilderPage({ mode }: { mode: "new" | "detail" }) {
         : selectedNode.type === "branchStep"
           ? branchStepsFor(draftSteps[selectedNode.stepIndex], selectedNode.branch)[selectedNode.actionIndex]?.label ?? null
           : null;
-  const copilotContext: CopilotContext = {
+  const flowContext: FlowContext = {
     key: creating ? "new" : String(routeWorkflowId ?? "new"),
     get: () => ({ name: draftName, description: draftDescription, triggers: draftTriggers, steps: draftSteps }),
-    selected: selectedNode as CopilotContext["selected"],
-    selectedLabel: copilotSelection ? String(copilotSelection) : null,
+    selected: selectedNode as FlowContext["selected"],
+    selectedLabel: flowSelection ? String(flowSelection) : null,
     apply: (proposal) => {
       setDraftName(proposal.name);
       setDraftDescription(proposal.description ?? "");
@@ -1247,8 +1239,9 @@ export function WorkflowBuilderPage({ mode }: { mode: "new" | "detail" }) {
       setGotoPickerFor(null);
       setActiveTab("builder");
     },
-  };  // Frappe Flow on the page (qf_flow) works on this workflow like the AI sidebar did
-  useFlowLink(copilotContext, dirty);
+  };
+  // Frappe Flow on the page (qf_flow), the AI chat, works on this workflow
+  useFlowLink(flowContext, dirty);
 
 
   return (
@@ -1286,8 +1279,6 @@ export function WorkflowBuilderPage({ mode }: { mode: "new" | "detail" }) {
             activeTab={activeTab}
             onTab={setActiveTab}
             onRun={() => void startRun()}
-            copilotOpen={copilotOpen}
-            onCopilot={() => setCopilotOpen((open) => !open)}
             onSave={() => void saveBuilder()}
             onBack={() => navigate("/app/workflows")}
             onEditSettings={() => setActiveTab("settings")}
@@ -1356,7 +1347,7 @@ export function WorkflowBuilderPage({ mode }: { mode: "new" | "detail" }) {
               formError={formError}
               onName={setDraftName}
               onDescription={setDraftDescription}
-            />{selected&&<div className="px-4"><div className="mx-auto max-w-2xl border-t border-edge pt-5"><p className="mb-3 text-sm text-neutral-500">{__("Deleting removes this workflow, its webhook endpoints, captured samples, schedules, versions, and run history.")}</p><Button variant="danger" disabled={busy!==null} onClick={async()=>{if(!window.confirm(__('Delete this workflow and all its stored automation records? This cannot be undone.')))return;setBusy('delete');try{await deleteWorkflow({definitionId:selected._id});navigate('/app/workflows')}catch(error){setFormError((error as Error).message)}finally{setBusy(null)}}}>{__("Delete workflow")}</Button></div></div>}</div>
+            />{selected&&<div className="px-4"><div className="mx-auto max-w-2xl border-t border-edge pt-5"><p className="mb-3 text-sm text-neutral-500">{__("Deleting removes this workflow, its webhook endpoints, captured samples, schedules, versions, and run history.")}</p><Button variant="danger" disabled={busy!==null} onClick={async()=>{if(!(await window.qfDialog.confirm(__('Delete this workflow and all its stored automation records? This cannot be undone.'),{action:__('Delete'),danger:true})))return;setBusy('delete');try{await deleteWorkflow({definitionId:selected._id});navigate('/app/workflows')}catch(error){setFormError((error as Error).message)}finally{setBusy(null)}}}>{__("Delete workflow")}</Button></div></div>}</div>
           ) : activeTab === "enrollment" ? (
             <div className="min-h-0 flex-1 overflow-y-auto"><RunHistory workflow={selected} runs={runs} title={__("Enrollment History")} /></div>
           ) : (
@@ -1370,14 +1361,6 @@ export function WorkflowBuilderPage({ mode }: { mode: "new" | "detail" }) {
         </main>
       )}
     </div>
-      {copilotOpen && (
-        <>
-          <div className="fixed inset-0 z-[999] bg-(--qf-scrim) xl:hidden" aria-hidden="true" onClick={() => setCopilotOpen(false)} />
-          <div className="fixed inset-y-0 right-0 z-[1000] w-full max-w-[420px] xl:static xl:z-auto xl:h-full xl:w-[380px] xl:max-w-none xl:shrink-0">
-            <CopilotPanel ctx={copilotContext} onClose={() => setCopilotOpen(false)} />
-          </div>
-        </>
-      )}
     </div></FieldSourcesProvider></WorkflowDraftContext.Provider>
   );
 }
@@ -1393,8 +1376,6 @@ function BuilderTopBar({
   activeTab,
   onTab,
   onRun,
-  copilotOpen,
-  onCopilot,
   onSave,
   onBack,
   onEditSettings,
@@ -1410,8 +1391,6 @@ function BuilderTopBar({
   activeTab: BuilderTab;
   onTab: (tab: BuilderTab) => void;
   onRun: () => void;
-  copilotOpen: boolean;
-  onCopilot: () => void;
   onSave: () => void;
   onBack: () => void;
   onEditSettings: () => void;
@@ -1459,19 +1438,17 @@ function BuilderTopBar({
           >
             <Icon name="refresh" />
           </button>
-          <button
-            type="button"
-            onClick={flowAvailable() ? undefined : onCopilot}
-            data-flow-toggle={flowAvailable() ? "" : undefined}
-            aria-pressed={flowAvailable() ? undefined : copilotOpen}
-            aria-controls={flowAvailable() ? undefined : "copilot-title"}
-            className={`inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full border bg-panel px-4 text-sm font-semibold text-white transition-colors ${
-              copilotOpen ? "border-mark" : "border-edge-strong hover:border-neutral-600"
-            }`}
-          >
-            <Icon name="ai" className={copilotOpen ? "text-mark" : ""} />
-            {__("AI assistant")}
-          </button>
+          {flowAvailable() ? (
+            <button
+              type="button"
+              data-flow-toggle=""
+              title={__("Open Flow")}
+              className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full border border-edge-strong bg-panel px-4 text-sm font-semibold text-white transition-colors hover:border-neutral-600"
+            >
+              <Icon name="flow" />
+              Flow
+            </button>
+          ) : null}
           <div className="relative">
             <Button variant="primary" onClick={onSave} disabled={busy !== null}>
               {__("Save")}

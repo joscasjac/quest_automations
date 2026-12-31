@@ -15,7 +15,7 @@ def event_triggers():
     out={}
     for name in names('Workflow',{'status':'active'},limit=10000):
         try:published=load(name).get('published')
-        except KeyError:continue
+        except (KeyError,DefinitionError):continue
         if not published:continue
         for t in trigger_list(published):
             e=event_trigger(t)
@@ -57,7 +57,8 @@ def receive_document(payload, ancestry=None):
     original=frappe.session.user;store=Store()
     try:
         for name in names('Workflow',{'status':'active'},limit=10000):
-            workflow=store.workflow(name)
+            try:workflow=store.workflow(name)
+            except DefinitionError:continue
             for trigger in trigger_list(workflow['published']):
                 event=event_trigger(trigger)
                 if event.get('kind')!='document_event' or event.get('doctype')!=payload['doctype'] or event.get('event')!=payload['event']:continue
@@ -80,7 +81,9 @@ def drain():
         store=Store();original=frappe.session.user;started=time.monotonic()
         # A previous worker holding this lock cannot still be executing.
         for name in names('Run',{'status':'running'},limit=10000):
-            r=load(name);r.update(status='needs_attention',error='Worker stopped during execution. Inspect destination before retrying.');put(name,'Run',r,r['workflow_id'])
+            r=store.run(name)
+            if r.get('damaged'):store.set_aside(r);continue
+            r.update(status='needs_attention',error='Worker stopped during execution. Inspect destination before retrying.');put(name,'Run',r,r['workflow_id'])
         frappe.db.commit()
         while time.monotonic()-started<600:
             store.enqueue_schedules();run=store.claim()

@@ -122,7 +122,8 @@
     },
     {
       "fieldname": "playbook_snapshot",
-      "fieldtype": "Long Text",
+      "fieldtype": "Code",
+      "options": "JSON",
       "label": "Draft playbook snapshot",
       "read_only": 1
     }
